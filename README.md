@@ -1,5 +1,7 @@
 # Paperwork Desk
 
+![Paperwork Desk icon](icon.png)
+
 A Claude plugin that helps you understand and act on official, financial and contractual paperwork: tax notices, benefit decisions, fines, court payment orders, service charge statements, a landlord's notice, debt collection letters.
 
 Attach or paste a letter and the skill will:
