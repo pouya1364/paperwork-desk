@@ -1,14 +1,22 @@
 {
   "country": "de",
   "name": "Germany",
-  "languages": ["de", "en"],
+  "languages": [
+    "de",
+    "en"
+  ],
   "version": "1.0.0",
   "last_verified": "2026-12-13",
-  "maintainers": ["pouya1364"],
+  "maintainers": [
+    "pouya1364"
+  ],
   "currency": "EUR",
   "date_format": "DD.MM.YYYY",
   "holiday_file": "holidays.json",
-  "weekend_rule": ["saturday", "sunday"],
+  "weekend_rule": [
+    "saturday",
+    "sunday"
+  ],
   "deadline_rollover": "If the last day of a period falls on a Saturday, Sunday or public holiday, the period ends at the end of the next working day. Each deadline names the provision that applies (for example § 193 BGB, § 222 Abs. 2 ZPO, § 108 Abs. 3 AO, § 64 Abs. 3 SGG, § 43 Abs. 2 StPO). Periods counted backwards (\"two months before\") do not move.",
   "period_counting": "The day of the triggering event is not counted (§ 187 Abs. 1 BGB). Week and month periods end on the day with the same name or number; if the last month has no such day, on its last day (§ 188 Abs. 2 and 3 BGB).",
   "disclaimer_key": "disclaimer",
@@ -16,45 +24,67 @@
     {
       "id": "verbraucherzentrale",
       "name": "Verbraucherzentrale (consumer advice centres, one per state)",
-      "topics": ["contracts", "debt collection", "insurance", "energy", "debt advice"],
-      "cost": "often a small fee; some services free",
-      "url": "https://www.verbraucherzentrale.de/beratung"
+      "topics": [
+        "contracts",
+        "debt collection",
+        "insurance",
+        "energy",
+        "debt advice"
+      ],
+      "cost": "often a small fee; some services free"
     },
     {
       "id": "mieterverein",
       "name": "Mieterverein (local tenants' association, member of Deutscher Mieterbund)",
-      "topics": ["rent", "service charges", "termination of tenancy"],
-      "cost": "membership fee; legal advice for members",
-      "url": "https://www.mieterbund.de/"
+      "topics": [
+        "rent",
+        "service charges",
+        "termination of tenancy"
+      ],
+      "cost": "membership fee; legal advice for members"
     },
     {
       "id": "berliner_mieterverein",
       "name": "Berliner Mieterverein",
-      "topics": ["rent", "service charges", "termination of tenancy"],
+      "topics": [
+        "rent",
+        "service charges",
+        "termination of tenancy"
+      ],
       "cost": "membership fee",
-      "url": "https://www.berliner-mieterverein.de/",
-      "states": ["BE"]
+      "states": [
+        "BE"
+      ]
     },
     {
       "id": "beratungshilfe",
       "name": "Beratungshilfe (state-funded legal advice for people with low income; apply at the local Amtsgericht)",
-      "topics": ["any legal matter outside court"],
-      "cost": "free or small fee if eligible",
-      "url": "https://www.gesetze-im-internet.de/berathig/__1.html"
+      "topics": [
+        "any legal matter outside court"
+      ],
+      "cost": "free or small fee if eligible"
     },
     {
       "id": "vdk",
       "name": "Sozialverband VdK",
-      "topics": ["pension", "health insurance", "disability", "Jobcenter"],
-      "cost": "membership fee; advice and representation for members",
-      "url": "https://www.vdk.de/"
+      "topics": [
+        "pension",
+        "health insurance",
+        "disability",
+        "Jobcenter"
+      ],
+      "cost": "membership fee; advice and representation for members"
     },
     {
       "id": "sovd",
       "name": "Sozialverband Deutschland (SoVD)",
-      "topics": ["pension", "health insurance", "disability", "Jobcenter"],
-      "cost": "membership fee; advice and representation for members",
-      "url": "https://www.sovd.de/"
+      "topics": [
+        "pension",
+        "health insurance",
+        "disability",
+        "Jobcenter"
+      ],
+      "cost": "membership fee; advice and representation for members"
     }
   ]
 }

@@ -2,11 +2,30 @@
   "id": "sozialbescheid",
   "name": "Bescheid from a social insurance or benefits body (gesetzliche Krankenkasse, Jobcenter, Agentur für Arbeit, Deutsche Rentenversicherung, Pflegekasse)",
   "recognize": {
-    "phrases": ["Bescheid", "Widerspruch", "Rechtsbehelfsbelehrung", "Bürgergeld", "Grundsicherung", "Aufhebungs- und Erstattungsbescheid", "Rentenbescheid", "Ablehnung", "Leistungen", "SGB"],
-    "sender_types": ["Jobcenter", "Agentur für Arbeit", "Krankenkasse (AOK, TK, Barmer, DAK, IKK, BKK)", "Pflegekasse", "Deutsche Rentenversicherung"],
+    "phrases": [
+      "Bescheid",
+      "Widerspruch",
+      "Rechtsbehelfsbelehrung",
+      "Bürgergeld",
+      "Grundsicherung",
+      "Aufhebungs- und Erstattungsbescheid",
+      "Rentenbescheid",
+      "Ablehnung",
+      "Leistungen",
+      "SGB"
+    ],
+    "sender_types": [
+      "Jobcenter",
+      "Agentur für Arbeit",
+      "Krankenkasse (AOK, TK, Barmer, DAK, IKK, BKK)",
+      "Pflegekasse",
+      "Deutsche Rentenversicherung"
+    ],
     "form_numbers": []
   },
-  "languages_seen": ["de"],
+  "languages_seen": [
+    "de"
+  ],
   "what_it_is": "An official decision under German social law: it grants, refuses, reduces, ends or reclaims a benefit, or sets contributions. It becomes final if you do not file a Widerspruch (objection) in time.",
   "what_it_wants": "Usually nothing if it grants what you asked for. If it refuses, cuts or reclaims money, you can object within one month. A reclaim (Erstattung) asks you to pay money back.",
   "typical_consequences_of_ignoring": "After one month the decision is final; reclaimed amounts can be enforced or set off against benefits. A late correction is still possible through a review request (Überprüfungsantrag, § 44 SGB X), but it is slower and limited.",
@@ -18,18 +37,15 @@
       "fiction": {
         "from": "document_date",
         "days": 4,
-        "legal_basis": "§ 37 Abs. 2 SGB X",
-        "source_url": "https://www.gesetze-im-internet.de/sgb_10/__37.html"
+        "legal_basis": "§ 37 Abs. 2 SGB X"
       },
       "rule": "months",
       "amount": 1,
       "rollover": {
         "type": "next_working_day",
-        "legal_basis": "§ 64 Abs. 3 SGG",
-        "source_url": "https://www.gesetze-im-internet.de/sgg/__64.html"
+        "legal_basis": "§ 64 Abs. 3 SGG"
       },
       "legal_basis": "§ 84 Abs. 1 SGG",
-      "source_url": "https://www.gesetze-im-internet.de/sgg/__84.html",
       "notes": "The document date is assumed to be the posting date; a letter posted in Germany counts as delivered on the 4th day after posting (from 2025; before it was the 3rd day). This pack's calculation does not move that 4th day off a weekend, so a computed date is the safe (earlier) one. If the Rechtsbehelfsbelehrung is missing or wrong, the period is one year (§ 66 Abs. 2 SGG). If notified abroad, three months (§ 84 Abs. 1 Satz 2 SGG), not computed here. Filing at another German authority or social insurance body also keeps the deadline (§ 84 Abs. 2 SGG).",
       "can_be_extended": false
     }
@@ -56,11 +72,27 @@
     "Evidence for the facts you dispute (payslips, rent contract, medical certificates)."
   ],
   "reply_options": [
-    {"id": "widerspruch", "label": "Objection (Widerspruch)", "template": "widerspruch_sozialbescheid"},
-    {"id": "akteneinsicht", "label": "Request for file access (Akteneinsicht)", "template": "akteneinsicht"},
-    {"id": "ratenzahlung", "label": "Request to repay a reclaim in instalments", "template": "ratenzahlung"}
+    {
+      "id": "widerspruch",
+      "label": "Objection (Widerspruch)",
+      "template": "widerspruch_sozialbescheid"
+    },
+    {
+      "id": "akteneinsicht",
+      "label": "Request for file access (Akteneinsicht)",
+      "template": "akteneinsicht"
+    },
+    {
+      "id": "ratenzahlung",
+      "label": "Request to repay a reclaim in instalments",
+      "template": "ratenzahlung"
+    }
   ],
-  "refer_to": ["vdk", "sovd", "beratungshilfe"],
+  "refer_to": [
+    "vdk",
+    "sovd",
+    "beratungshilfe"
+  ],
   "risk_flags": [
     "Benefits stopped completely, or a cut that leaves you without money for rent or food: get help the same week; urgent court protection (Eilantrag at the Sozialgericht) exists.",
     "Allegation of fraud (Sozialleistungsbetrug) or a hearing as an accused person: get a lawyer before answering.",
@@ -68,5 +100,5 @@
     "Health insurance refusing a treatment that is urgent."
   ],
   "last_verified": "2026-12-13",
-  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+  "verified_by": "pouya1364 (against the official federal law texts)"
 }

@@ -2,11 +2,27 @@
   "id": "bussgeldbescheid",
   "name": "Bußgeldbescheid (administrative fine notice, for example for speeding)",
   "recognize": {
-    "phrases": ["Bußgeldbescheid", "Ordnungswidrigkeit", "OWiG", "Geldbuße", "Fahrverbot", "Punkte", "Fahreignungsregister", "Einspruch"],
-    "sender_types": ["Bußgeldstelle", "Ordnungsamt", "Polizeiverwaltungsamt", "Zentrale Bußgeldstelle"],
+    "phrases": [
+      "Bußgeldbescheid",
+      "Ordnungswidrigkeit",
+      "OWiG",
+      "Geldbuße",
+      "Fahrverbot",
+      "Punkte",
+      "Fahreignungsregister",
+      "Einspruch"
+    ],
+    "sender_types": [
+      "Bußgeldstelle",
+      "Ordnungsamt",
+      "Polizeiverwaltungsamt",
+      "Zentrale Bußgeldstelle"
+    ],
     "form_numbers": []
   },
-  "languages_seen": ["de"],
+  "languages_seen": [
+    "de"
+  ],
   "what_it_is": "A formal decision imposing a fine for a regulatory offence (Ordnungswidrigkeit), often with fees, penalty points or a driving ban. It is usually delivered by formal service (Zustellung): the yellow envelope shows the delivery date.",
   "what_it_wants": "Pay the fine and costs, or file an Einspruch (objection) within two weeks of service. It is not the same as an earlier Anhörungsbogen (hearing form) or Verwarnungsgeld offer.",
   "typical_consequences_of_ignoring": "After two weeks the notice becomes final: the fine can be enforced, points are entered, and a driving ban takes effect.",
@@ -19,11 +35,9 @@
       "amount": 2,
       "rollover": {
         "type": "next_working_day",
-        "legal_basis": "§ 43 Abs. 2 StPO i.V.m. § 46 Abs. 1 OWiG",
-        "source_url": "https://www.gesetze-im-internet.de/stpo/__43.html"
+        "legal_basis": "§ 43 Abs. 2 StPO i.V.m. § 46 Abs. 1 OWiG"
       },
       "legal_basis": "§ 67 Abs. 1 OWiG",
-      "source_url": "https://www.gesetze-im-internet.de/owig_1968/__67.html",
       "notes": "The period runs from service (Zustellung). With a Postzustellungsurkunde the delivery date is written on the envelope; keep the envelope. Two weeks end on the same weekday two weeks later.",
       "can_be_extended": false
     }
@@ -47,15 +61,25 @@
     "Your written Einspruch quoting the file number (Aktenzeichen). A reason is not required to keep the deadline."
   ],
   "reply_options": [
-    {"id": "einspruch", "label": "Objection (Einspruch)", "template": "einspruch_bussgeldbescheid"},
-    {"id": "akteneinsicht", "label": "Request for file access", "template": "akteneinsicht"}
+    {
+      "id": "einspruch",
+      "label": "Objection (Einspruch)",
+      "template": "einspruch_bussgeldbescheid"
+    },
+    {
+      "id": "akteneinsicht",
+      "label": "Request for file access",
+      "template": "akteneinsicht"
+    }
   ],
-  "refer_to": ["beratungshilfe"],
+  "refer_to": [
+    "beratungshilfe"
+  ],
   "risk_flags": [
     "A driving ban, many points, or a risk of losing the licence: get a traffic lawyer; legal-expenses insurance often covers this.",
     "The letter mentions a criminal offence (Straftat), not only an Ordnungswidrigkeit.",
     "You were not the driver and are asked to name who was."
   ],
   "last_verified": "2026-12-13",
-  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+  "verified_by": "pouya1364 (against the official federal law texts)"
 }

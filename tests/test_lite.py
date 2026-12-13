@@ -1,5 +1,6 @@
 """The directory edition must stay in sync with the full edition and hold only files the directory
 accepts from non-Verified publishers: Markdown, JSON, the PNG icon, LICENSE. No code, no commands."""
+import json
 import os
 import re
 import sys
@@ -46,6 +47,24 @@ class Lite(unittest.TestCase):
             self.assertFalse(text.startswith("#!"), p)
             self.assertIsNone(command.search(text), "%s: %s" % (p, command.search(text)))
         self.assertLess(total, 500 * 1024)
+
+    def test_no_web_addresses_or_install_words(self):
+        # The directory's word check refuses these outside link fields of plugin.json.
+        flagged = re.compile(
+            r"https?://|www\.|\b[\w-]+\.(de|com|org|net|io|eu|dev)\b|[\w.+-]+@[\w-]+\.\w|"
+            r"\b(install\w*|download\w*|upload\w*|npm|pip|curl|wget|brew|marketplace|setup)\b|"
+            r"\$\{?[A-Za-z_]|settings(\.local)?\.json|\.mcp\.json|CLAUDE\.md|AGENTS\.md|"
+            r"SessionStart|PreToolUse|PostToolUse|&#\w+;|(?<![\w-])--[a-z]|/plugin\b", re.I)
+        link_fields = {"homepage", "repository", "url", "documentationUrl", "supportUrl", "privacyPolicyUrl"}
+        for p in files(B.LITE):
+            if p.endswith(".png") or os.path.basename(p) == "LICENSE":
+                continue
+            with open(p, encoding="utf-8") as f:
+                text = f.read()
+            if p.endswith("plugin.json"):
+                text = json.dumps({k: v for k, v in json.loads(text).items() if k not in link_fields | {"author"}})
+            m = flagged.search(text)
+            self.assertIsNone(m, "%s: %r" % (p, m and text[max(0, m.start() - 40):m.end() + 20]))
 
     def test_skill_lists_every_doctype(self):
         with open(os.path.join(B.LITE, "skills", "paperwork-desk-lite", "SKILL.md"), encoding="utf-8") as f:

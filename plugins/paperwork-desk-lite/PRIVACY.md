@@ -19,4 +19,4 @@ None by the plugin. Your conversation is kept or deleted according to the settin
 Paperwork Desk Lite is not intended for people under 18.
 
 ## Contact
-Questions: https://github.com/pouya1364/paperwork-desk/issues. Security issues: see SECURITY.md.
+Questions and security reports: use the support page shown on this plugin's listing.

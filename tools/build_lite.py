@@ -32,6 +32,17 @@ def doctype_index(packs_dir):
     return "\n".join(lines)
 
 
+URL_KEYS = {"source_url", "url"}  # the directory refuses web addresses in plugin files
+
+
+def strip_urls(node):
+    if isinstance(node, dict):
+        return {k: strip_urls(v) for k, v in node.items() if k not in URL_KEYS}
+    if isinstance(node, list):
+        return [strip_urls(v) for v in node]
+    return node
+
+
 def build(out):
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -40,14 +51,22 @@ def build(out):
     os.makedirs(os.path.join(skill, "references"))
     shutil.copy(os.path.join(OVERLAY, "plugin.json"), os.path.join(out, ".claude-plugin", "plugin.json"))
     shutil.copy(os.path.join(FULL, ".claude-plugin", "icon.png"), os.path.join(out, ".claude-plugin", "icon.png"))
-    for fn in ("LICENSE", "SECURITY.md"):
-        shutil.copy(os.path.join(FULL, fn), os.path.join(out, fn))
+    shutil.copy(os.path.join(FULL, "LICENSE"), os.path.join(out, "LICENSE"))
     for fn in ("README.md", "PRIVACY.md"):
         shutil.copy(os.path.join(OVERLAY, fn), os.path.join(out, fn))
     for fn in REFERENCES:
         shutil.copy(os.path.join(FULL_SKILL, "references", fn), os.path.join(skill, "references", fn))
     shutil.copytree(os.path.join(FULL_SKILL, "packs"), os.path.join(skill, "packs"),
-                    ignore=shutil.ignore_patterns("_template", "*.py", "__pycache__", ".DS_Store"))
+                    ignore=shutil.ignore_patterns("_template", "*.py", "__pycache__", ".DS_Store", "sources.md"))
+    for d, _, fs in os.walk(os.path.join(skill, "packs")):
+        for fn in fs:
+            if fn.endswith(".json"):
+                p = os.path.join(d, fn)
+                with open(p, encoding="utf-8") as f:
+                    doc = strip_urls(json.load(f))
+                with open(p, "w", encoding="utf-8") as f:
+                    json.dump(doc, f, ensure_ascii=False, indent=2)
+                    f.write("\n")
     with open(os.path.join(OVERLAY, "SKILL.md"), encoding="utf-8") as f:
         text = f.read().replace("{{DOCTYPES}}", doctype_index(os.path.join(skill, "packs")))
     with open(os.path.join(skill, "SKILL.md"), "w", encoding="utf-8") as f:

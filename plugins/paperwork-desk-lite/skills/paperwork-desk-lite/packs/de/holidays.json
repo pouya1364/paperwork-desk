@@ -4,8 +4,9 @@
   "federal": [
     {
       "name": "Tag der Deutschen Einheit",
-      "rule": "fixed", "month": 10, "day": 3,
-      "source_url": "https://www.berlin.de/sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.1435639.php",
+      "rule": "fixed",
+      "month": 10,
+      "day": 3,
       "legal_basis": "Art. 2 Abs. 2 Einigungsvertrag"
     }
   ],
@@ -13,18 +14,58 @@
     "BE": {
       "name": "Berlin",
       "legal_basis": "§ 1 Feiertagsgesetz Berlin (FTG), Art. 35 Verfassung von Berlin, Art. 2 Einigungsvertrag",
-      "source_url": "https://www.berlin.de/sen/inneres/buerger-und-staat/verfassungs-und-verwaltungsrecht/artikel.1435639.php",
       "last_verified": "2026-12-13",
       "holidays": [
-        {"name": "Neujahrstag", "rule": "fixed", "month": 1, "day": 1},
-        {"name": "Frauentag", "rule": "fixed", "month": 3, "day": 8},
-        {"name": "Karfreitag", "rule": "easter", "offset": -2},
-        {"name": "Ostermontag", "rule": "easter", "offset": 1},
-        {"name": "1. Mai", "rule": "fixed", "month": 5, "day": 1},
-        {"name": "Christi Himmelfahrt", "rule": "easter", "offset": 39},
-        {"name": "Pfingstmontag", "rule": "easter", "offset": 50},
-        {"name": "Erster Weihnachtstag", "rule": "fixed", "month": 12, "day": 25},
-        {"name": "Zweiter Weihnachtstag", "rule": "fixed", "month": 12, "day": 26}
+        {
+          "name": "Neujahrstag",
+          "rule": "fixed",
+          "month": 1,
+          "day": 1
+        },
+        {
+          "name": "Frauentag",
+          "rule": "fixed",
+          "month": 3,
+          "day": 8
+        },
+        {
+          "name": "Karfreitag",
+          "rule": "easter",
+          "offset": -2
+        },
+        {
+          "name": "Ostermontag",
+          "rule": "easter",
+          "offset": 1
+        },
+        {
+          "name": "1. Mai",
+          "rule": "fixed",
+          "month": 5,
+          "day": 1
+        },
+        {
+          "name": "Christi Himmelfahrt",
+          "rule": "easter",
+          "offset": 39
+        },
+        {
+          "name": "Pfingstmontag",
+          "rule": "easter",
+          "offset": 50
+        },
+        {
+          "name": "Erster Weihnachtstag",
+          "rule": "fixed",
+          "month": 12,
+          "day": 25
+        },
+        {
+          "name": "Zweiter Weihnachtstag",
+          "rule": "fixed",
+          "month": 12,
+          "day": 26
+        }
       ]
     }
   }

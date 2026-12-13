@@ -2,11 +2,24 @@
   "id": "mahnbescheid",
   "name": "Mahnbescheid (court payment order in the dunning procedure)",
   "recognize": {
-    "phrases": ["Mahnbescheid", "Amtsgericht", "Mahngericht", "Zentrales Mahngericht", "Widerspruch", "Antragsteller", "Antragsgegner", "Vollstreckungsbescheid"],
-    "sender_types": ["Amtsgericht (Mahngericht)"],
+    "phrases": [
+      "Mahnbescheid",
+      "Amtsgericht",
+      "Mahngericht",
+      "Zentrales Mahngericht",
+      "Widerspruch",
+      "Antragsteller",
+      "Antragsgegner",
+      "Vollstreckungsbescheid"
+    ],
+    "sender_types": [
+      "Amtsgericht (Mahngericht)"
+    ],
     "form_numbers": []
   },
-  "languages_seen": ["de"],
+  "languages_seen": [
+    "de"
+  ],
   "what_it_is": "A payment order issued by a court at the request of a creditor. The court has NOT checked whether the claim is justified. It comes in a yellow envelope with a Widerspruch form.",
   "what_it_wants": "Within two weeks of service, either pay the claim (if you agree it is owed) or tell the court, using the enclosed form, that you object (Widerspruch) to all or part of it.",
   "typical_consequences_of_ignoring": "The creditor can apply for a Vollstreckungsbescheid, which works like a judgment: they can then enforce (bailiff, wage or account garnishment).",
@@ -19,11 +32,9 @@
       "amount": 2,
       "rollover": {
         "type": "next_working_day",
-        "legal_basis": "§ 222 Abs. 2 ZPO",
-        "source_url": "https://www.gesetze-im-internet.de/zpo/__222.html"
+        "legal_basis": "§ 222 Abs. 2 ZPO"
       },
       "legal_basis": "§ 692 Abs. 1 Nr. 3 ZPO",
-      "source_url": "https://www.gesetze-im-internet.de/zpo/__692.html",
       "notes": "Strictly, an objection is still accepted until the Vollstreckungsbescheid has been issued (§ 694 Abs. 1 ZPO), but the creditor may apply for it as soon as the two weeks are over (§ 699 Abs. 1 ZPO). Treat the two weeks as the real deadline. Use the official form enclosed with the Mahnbescheid.",
       "can_be_extended": false
     }
@@ -47,15 +58,26 @@
     "The completed official Widerspruch form, sent to the court that issued the Mahnbescheid (not to the creditor). No reasons are needed on the form."
   ],
   "reply_options": [
-    {"id": "widerspruch", "label": "Objection using the official form, plus a cover note", "template": "widerspruch_mahnbescheid"},
-    {"id": "forderungsnachweis", "label": "Ask the creditor for proof of the claim", "template": "forderungsnachweis"}
+    {
+      "id": "widerspruch",
+      "label": "Objection using the official form, plus a cover note",
+      "template": "widerspruch_mahnbescheid"
+    },
+    {
+      "id": "forderungsnachweis",
+      "label": "Ask the creditor for proof of the claim",
+      "template": "forderungsnachweis"
+    }
   ],
-  "refer_to": ["verbraucherzentrale", "beratungshilfe"],
+  "refer_to": [
+    "verbraucherzentrale",
+    "beratungshilfe"
+  ],
   "risk_flags": [
     "This is a court procedure: if the two weeks are nearly over, object first and ask questions later.",
     "Several Mahnbescheide or over-indebtedness: contact debt advice (Schuldnerberatung) via the Verbraucherzentrale.",
     "You already received a Vollstreckungsbescheid: see that document type, the deadline is also two weeks."
   ],
   "last_verified": "2026-12-13",
-  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+  "verified_by": "pouya1364 (against the official federal law texts)"
 }

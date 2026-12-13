@@ -2,11 +2,22 @@
   "id": "vollstreckungsbescheid",
   "name": "Vollstreckungsbescheid (enforcement order after a Mahnbescheid)",
   "recognize": {
-    "phrases": ["Vollstreckungsbescheid", "Einspruch", "Zwangsvollstreckung", "Mahngericht", "vorläufig vollstreckbar"],
-    "sender_types": ["Amtsgericht (Mahngericht)", "creditor or bailiff serving it"],
+    "phrases": [
+      "Vollstreckungsbescheid",
+      "Einspruch",
+      "Zwangsvollstreckung",
+      "Mahngericht",
+      "vorläufig vollstreckbar"
+    ],
+    "sender_types": [
+      "Amtsgericht (Mahngericht)",
+      "creditor or bailiff serving it"
+    ],
     "form_numbers": []
   },
-  "languages_seen": ["de"],
+  "languages_seen": [
+    "de"
+  ],
   "what_it_is": "A court order issued because no objection was filed against the Mahnbescheid in time. It has the effect of a default judgment that is provisionally enforceable: the creditor can enforce it immediately.",
   "what_it_wants": "Pay, or file an Einspruch (objection) with the court within two weeks of service. Without an Einspruch it becomes final.",
   "typical_consequences_of_ignoring": "It becomes final and can be enforced for many years: bailiff visits, garnishment of wages or bank accounts.",
@@ -19,11 +30,9 @@
       "amount": 2,
       "rollover": {
         "type": "next_working_day",
-        "legal_basis": "§ 222 Abs. 2 ZPO",
-        "source_url": "https://www.gesetze-im-internet.de/zpo/__222.html"
+        "legal_basis": "§ 222 Abs. 2 ZPO"
       },
       "legal_basis": "§ 700 Abs. 1 i.V.m. § 339 Abs. 1 ZPO",
-      "source_url": "https://www.gesetze-im-internet.de/zpo/__339.html",
       "notes": "This is a Notfrist (strict deadline) that cannot be extended. If served abroad the period is one month (§ 339 Abs. 2 ZPO), not computed here. An Einspruch does not automatically stop enforcement.",
       "can_be_extended": false
     }
@@ -44,13 +53,20 @@
     "A written Einspruch to the court named in the order, quoting the court file number (Geschäftsnummer)."
   ],
   "reply_options": [
-    {"id": "einspruch", "label": "Objection (Einspruch)", "template": "einspruch_vollstreckungsbescheid"}
+    {
+      "id": "einspruch",
+      "label": "Objection (Einspruch)",
+      "template": "einspruch_vollstreckungsbescheid"
+    }
   ],
-  "refer_to": ["beratungshilfe", "verbraucherzentrale"],
+  "refer_to": [
+    "beratungshilfe",
+    "verbraucherzentrale"
+  ],
   "risk_flags": [
     "Always: this is an enforceable court title. Get legal advice now, and file the Einspruch first if the deadline is close.",
     "Enforcement already started (bailiff letter, account blocked): ask about a protected account (P-Konto) and debt advice immediately."
   ],
   "last_verified": "2026-12-13",
-  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+  "verified_by": "pouya1364 (against the official federal law texts)"
 }

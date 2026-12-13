@@ -2,11 +2,24 @@
   "id": "steuerbescheid",
   "name": "Steuerbescheid (tax assessment notice from the Finanzamt)",
   "recognize": {
-    "phrases": ["Bescheid für", "Einkommensteuer", "Festsetzung", "Erläuterungen zur Festsetzung", "Rechtsbehelfsbelehrung", "Einspruch", "Steuernummer", "Abrechnung"],
-    "sender_types": ["Finanzamt"],
+    "phrases": [
+      "Bescheid für",
+      "Einkommensteuer",
+      "Festsetzung",
+      "Erläuterungen zur Festsetzung",
+      "Rechtsbehelfsbelehrung",
+      "Einspruch",
+      "Steuernummer",
+      "Abrechnung"
+    ],
+    "sender_types": [
+      "Finanzamt"
+    ],
     "form_numbers": []
   },
-  "languages_seen": ["de"],
+  "languages_seen": [
+    "de"
+  ],
   "what_it_is": "The tax office's official decision on how much tax you owe for a year or period, or how much you get back. It is an administrative act: it becomes final if you do not object in time.",
   "what_it_wants": "Pay any amount due by the date shown under 'Abrechnung', or receive a refund. Nothing to do if it matches your return. If it is wrong you can file an Einspruch (objection) within one month.",
   "typical_consequences_of_ignoring": "After the objection period the notice is final and can then only be changed in narrow cases. Unpaid amounts incur late-payment surcharges and can be enforced. An Einspruch does not by itself stop the payment being due.",
@@ -18,18 +31,15 @@
       "fiction": {
         "from": "document_date",
         "days": 4,
-        "legal_basis": "§ 122 Abs. 2 Nr. 1, Abs. 2a AO",
-        "source_url": "https://www.gesetze-im-internet.de/ao_1977/__122.html"
+        "legal_basis": "§ 122 Abs. 2 Nr. 1, Abs. 2a AO"
       },
       "rule": "months",
       "amount": 1,
       "rollover": {
         "type": "next_working_day",
-        "legal_basis": "§ 108 Abs. 3 AO",
-        "source_url": "https://www.gesetze-im-internet.de/ao_1977/__108.html"
+        "legal_basis": "§ 108 Abs. 3 AO"
       },
       "legal_basis": "§ 355 Abs. 1 AO",
-      "source_url": "https://www.gesetze-im-internet.de/ao_1977/__355.html",
       "notes": "The document date is assumed to be the day it was posted (or sent electronically). A notice posted in Germany counts as delivered on the 4th day after posting (from 2025; before it was the 3rd day). If that 4th day is a weekend or holiday, courts have moved it to the next working day; this pack's calculation does not, so a computed date is the safe (earlier) one. If the Rechtsbehelfsbelehrung is missing or wrong, the period is one year instead (§ 356 Abs. 2 AO). Notices posted abroad: one month deemed delivery (§ 122 Abs. 2 Nr. 2 AO), not computed here.",
       "can_be_extended": false
     }
@@ -57,11 +67,26 @@
     "Receipts or proof for any deduction that was not accepted."
   ],
   "reply_options": [
-    {"id": "einspruch", "label": "Objection (Einspruch)", "template": "einspruch_steuerbescheid"},
-    {"id": "aussetzung", "label": "Objection plus request to suspend payment (Aussetzung der Vollziehung, § 361 AO)", "template": "einspruch_steuerbescheid"},
-    {"id": "stundung", "label": "Request to defer payment or pay in instalments (Stundung, § 222 AO)", "template": "ratenzahlung"}
+    {
+      "id": "einspruch",
+      "label": "Objection (Einspruch)",
+      "template": "einspruch_steuerbescheid"
+    },
+    {
+      "id": "aussetzung",
+      "label": "Objection plus request to suspend payment (Aussetzung der Vollziehung, § 361 AO)",
+      "template": "einspruch_steuerbescheid"
+    },
+    {
+      "id": "stundung",
+      "label": "Request to defer payment or pay in instalments (Stundung, § 222 AO)",
+      "template": "ratenzahlung"
+    }
   ],
-  "refer_to": ["beratungshilfe", "verbraucherzentrale"],
+  "refer_to": [
+    "beratungshilfe",
+    "verbraucherzentrale"
+  ],
   "risk_flags": [
     "Large back-payment or a notice following a tax audit (Betriebsprüfung) or investigation.",
     "Any mention of Steuerstrafverfahren or Bußgeld (criminal or fine proceedings): stop and get a tax adviser or lawyer.",
@@ -69,5 +94,5 @@
     "The deadline is very close or already passed."
   ],
   "last_verified": "2026-12-13",
-  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+  "verified_by": "pouya1364 (against the official federal law texts)"
 }

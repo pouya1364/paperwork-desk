@@ -2,11 +2,25 @@
   "id": "kuendigung_vermieter",
   "name": "Kündigung des Mietvertrags durch den Vermieter (landlord's ordinary notice to end a residential lease)",
   "recognize": {
-    "phrases": ["Kündigung", "kündigen wir das Mietverhältnis", "ordentliche Kündigung", "Eigenbedarf", "berechtigtes Interesse", "Räumung", "Widerspruch nach § 574"],
-    "sender_types": ["Vermieter", "Hausverwaltung", "lawyer for the landlord"],
+    "phrases": [
+      "Kündigung",
+      "kündigen wir das Mietverhältnis",
+      "ordentliche Kündigung",
+      "Eigenbedarf",
+      "berechtigtes Interesse",
+      "Räumung",
+      "Widerspruch nach § 574"
+    ],
+    "sender_types": [
+      "Vermieter",
+      "Hausverwaltung",
+      "lawyer for the landlord"
+    ],
     "form_numbers": []
   },
-  "languages_seen": ["de"],
+  "languages_seen": [
+    "de"
+  ],
   "what_it_is": "A written notice from your landlord ending an open-ended residential tenancy with the statutory notice period, usually giving a reason such as own use (Eigenbedarf). A landlord needs a legitimate interest to give ordinary notice (§ 573 BGB).",
   "what_it_wants": "That you move out by the end date. You may object on grounds of hardship (Widerspruch, § 574 BGB) and ask for the tenancy to continue.",
   "typical_consequences_of_ignoring": "If you stay after the end date the landlord can sue for eviction (Räumungsklage). A hardship objection made too late can be rejected.",
@@ -21,13 +35,18 @@
         "karenz_working_days": 3,
         "saturday_is_working": false,
         "extensions": [
-          {"after_years": 5, "add_months": 3},
-          {"after_years": 8, "add_months": 3}
+          {
+            "after_years": 5,
+            "add_months": 3
+          },
+          {
+            "after_years": 8,
+            "add_months": 3
+          }
         ]
       },
       "rollover": "none",
       "legal_basis": "§ 573c Abs. 1 BGB",
-      "source_url": "https://www.gesetze-im-internet.de/bgb/__573c.html",
       "notes": "Statutory periods for unfurnished housing let for an open-ended term: notice given by the 3rd working day of a month ends the tenancy at the end of the month after next; for the landlord, three more months after 5 years and again after 8 years since you moved in. Saturdays are not counted as working days here, which gives the earliest possible end; if a court counted Saturday, the end could be one month later. Different rules apply to furnished rooms in the landlord's flat, temporary lets and immediate (fristlose) termination.",
       "can_be_extended": false
     },
@@ -36,10 +55,11 @@
       "label": "Hardship objection (Widerspruch) must reach the landlord by",
       "rule": "before",
       "amount": 2,
-      "params": {"ref": "mietende"},
+      "params": {
+        "ref": "mietende"
+      },
       "rollover": "none",
       "legal_basis": "§ 574b Abs. 2 Satz 1 BGB",
-      "source_url": "https://www.gesetze-im-internet.de/bgb/__574b.html",
       "notes": "Must be in text form (§ 574b Abs. 1 BGB). If the landlord did not tell you in time about the right to object, its form and deadline, you can still object at the first hearing of an eviction case (§ 574b Abs. 2 Satz 2 BGB). Counted back from the earliest end date, so it is the safe date.",
       "can_be_extended": false
     }
@@ -63,14 +83,22 @@
     "Your hardship objection in text form, with reasons (age, illness, children's school, no affordable replacement flat) and evidence."
   ],
   "reply_options": [
-    {"id": "widerspruch", "label": "Hardship objection (Widerspruch nach § 574 BGB)", "template": "widerspruch_kuendigung"}
+    {
+      "id": "widerspruch",
+      "label": "Hardship objection (Widerspruch nach § 574 BGB)",
+      "template": "widerspruch_kuendigung"
+    }
   ],
-  "refer_to": ["mieterverein", "berliner_mieterverein", "beratungshilfe"],
+  "refer_to": [
+    "mieterverein",
+    "berliner_mieterverein",
+    "beratungshilfe"
+  ],
   "risk_flags": [
     "Always for losing a home: contact a Mieterverein or a tenancy lawyer before replying.",
     "Immediate termination (fristlos), often for rent arrears: special rules and short time limits apply.",
     "An eviction lawsuit (Räumungsklage) or court letter has arrived: get help today."
   ],
   "last_verified": "2026-12-13",
-  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+  "verified_by": "pouya1364 (against the official federal law texts)"
 }
