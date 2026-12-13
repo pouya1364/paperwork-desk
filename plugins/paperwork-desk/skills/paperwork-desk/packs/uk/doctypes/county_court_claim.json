@@ -1,0 +1,88 @@
+{
+  "id": "county_court_claim",
+  "name": "County court claim form for money (for example from the Civil National Business Centre or Money Claims), with a response pack",
+  "recognize": {
+    "phrases": ["Claim Form", "County Court", "Civil National Business Centre", "Money Claims", "Claim number", "Particulars of Claim", "response pack", "acknowledgment of service", "defence", "admission", "default judgment", "Issue date"],
+    "sender_types": ["County Court", "Civil National Business Centre", "HM Courts & Tribunals Service"],
+    "form_numbers": []
+  },
+  "languages_seen": ["en"],
+  "what_it_is": "A court claim: someone has started proceedings against you in the County Court. When the particulars of claim are served, you can admit the claim (Part 14), file a defence (Part 15), or file an acknowledgment of service (Part 10), or admit part and defend the rest (CPR 9.2). The response pack sent with the claim contains the forms for this.",
+  "what_it_wants": "Respond within 14 days after service of the particulars of claim: admit, defend, or acknowledge service to get 28 days in total for the defence.",
+  "typical_consequences_of_ignoring": "If you file neither an acknowledgment of service nor a defence in time, the claimant can obtain judgment in default without a hearing (CPR 12.3(1)). A judgment for money can then be enforced.",
+  "deadlines": [
+    {
+      "name": "response",
+      "label": "Acknowledgment of service, admission or defence must be filed by",
+      "start_event": "document_date",
+      "fiction": {
+        "from": "document_date",
+        "working_days": 2,
+        "legal_basis": "CPR 6.14: a claim form served in the UK is deemed served on the second business day after the step required by CPR 7.5(1), which for first class post is posting; the issue date is used as the earliest possible posting date",
+        "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06"
+      },
+      "rule": "days",
+      "amount": 14,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "CPR 2.8(5): an act at the court office whose period ends on a day the office is closed is in time on the next day it is open",
+        "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02"
+      },
+      "legal_basis": "CPR 10.3(1)(b) and 15.4(1)(a), with clear days under CPR 2.8(2), (3)",
+      "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part10",
+      "notes": "14 clear days after service of the particulars of claim that came with the claim form. If the claim form says the particulars will follow, the period runs from service of the particulars instead (CPR 10.3(1)(a)). The issue date printed on the claim form is used as the posting date, which gives the earliest possible deadline; if the claim form or covering letter gives a later date of service, the deadline is later. Weekends and bank holidays are treated as days the court office is closed.",
+      "can_be_extended": false
+    },
+    {
+      "name": "defence_after_acknowledgment",
+      "label": "Defence must be filed by, if an acknowledgment of service was filed in time",
+      "start_event": "document_date",
+      "fiction": {
+        "from": "document_date",
+        "working_days": 2,
+        "legal_basis": "CPR 6.14 (deemed service on the second business day after posting)",
+        "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part06"
+      },
+      "rule": "days",
+      "amount": 28,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "CPR 2.8(5)",
+        "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02"
+      },
+      "legal_basis": "CPR 15.4(1)(b)",
+      "source_url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part15",
+      "notes": "28 days after service of the particulars of claim, only if the acknowledgment of service was filed within the first period. The parties can agree to extend the defence period by up to 28 days; the defendant must then tell the court in writing (CPR 15.5).",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "The claim number, the court and the issue date on the claim form.",
+    "Who the claimant is, and whether you recognise the debt or the claim.",
+    "The amount: the sum claimed, interest, court fee and legal representative's costs, shown separately.",
+    "Whether you had a Letter of Claim and Reply Form before the claim (Pre-Action Protocol for Debt Claims), if it is a debt claim from a business.",
+    "Whether the particulars of claim came with the claim form or are to follow (CPR 10.3(1)).",
+    "Whether you want to admit all, admit part, or dispute all of it (CPR 9.2)."
+  ],
+  "common_errors": [
+    "A claim for a debt already paid, or for more than is owed.",
+    "A claim against the wrong person or at an old address.",
+    "Interest claimed at a rate the agreement does not give."
+  ],
+  "documents_to_request": [
+    "Documents the claim relies on (the agreement, statements, assignment), which you can ask the claimant for."
+  ],
+  "documents_to_send": [
+    "The response forms from the response pack, filed with the court (or online if the claim was made online), within the deadline.",
+    "A copy of the defence is served on every other party (CPR 15.6)."
+  ],
+  "reply_options": [],
+  "refer_to": ["citizens_advice", "moneyhelper"],
+  "risk_flags": [
+    "This is a court claim: missing the deadline can lead to judgment without a hearing.",
+    "A judgment has already been entered, or enforcement has started.",
+    "The claim is large, or concerns your home."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official text of the Civil Procedure Rules, 2026-12-13)"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "council_tax_reminder",
+  "name": "Council tax reminder notice in England (missed instalment)",
+  "recognize": {
+    "phrases": ["council tax", "reminder notice", "instalment", "missed", "within 7 days", "seven days", "liability order", "magistrates", "summons", "billing authority", "balance"],
+    "sender_types": ["council", "borough council", "district council", "city council", "billing authority"],
+    "form_numbers": []
+  },
+  "languages_seen": ["en"],
+  "what_it_is": "A notice from the council (the billing authority) that one or more council tax instalments were not paid on time (reg. 23(1) Council Tax (Administration and Enforcement) Regulations 1992). In England the council must send it before it can ask for the whole year's balance (reg. 23(1), (3)).",
+  "what_it_wants": "Pay the missed instalments, and any instalment that falls due in the 7 days beginning with the day the notice was issued, within those 7 days.",
+  "typical_consequences_of_ignoring": "If you do not pay within the 7 days, the rest of the year's council tax becomes payable at the end of a further 7 days beginning with the day of that failure (reg. 23(3)). The council can then apply to the magistrates' court for a liability order; no order can be made until 14 days after the summons was served (reg. 35(2A)). If, after paying on a second reminder in the same year, you miss another instalment, the whole balance becomes payable the next day (reg. 23(4)).",
+  "deadlines": [
+    {
+      "name": "pay_instalments",
+      "label": "Missed instalments must be paid by",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 7,
+      "params": {"counting": "beginning_with"},
+      "rollover": "none",
+      "legal_basis": "reg. 23(1)(i), (ii) and (3) Council Tax (Administration and Enforcement) Regulations 1992 (S.I. 1992/613)",
+      "source_url": "https://www.legislation.gov.uk/uksi/1992/613/regulation/23",
+      "notes": "The 7 days begin with the day the reminder notice is issued (the date on it), which counts as day 1. The notice must state the amount to pay and what happens if you do not (reg. 23(1)). This is the rule for England; in Wales a reminder notice is optional and different rules apply (reg. 23(5), 33(4)-(6)).",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The amount stated: the unpaid instalments plus those due within the 7 days (reg. 23(1)(i)).",
+    "Whether a payment you made has been missed or credited to the wrong account.",
+    "Whether this is the first or second reminder this year (reg. 23(4)).",
+    "Whether discounts, exemptions or council tax reduction you may be entitled to were applied to the bill."
+  ],
+  "common_errors": [
+    "A payment made in time but not yet credited.",
+    "A bill for a property you had already left.",
+    "A single person discount or council tax reduction not applied."
+  ],
+  "documents_to_request": [
+    "A statement of the council tax account for the year.",
+    "A copy of the demand notice (bill) for the year."
+  ],
+  "documents_to_send": [
+    "Proof of payment, if you already paid.",
+    "A request for a payment arrangement, if you cannot pay the amount in time."
+  ],
+  "reply_options": [
+    {"id": "payment_arrangement", "label": "Request to the council for a payment arrangement", "template": "payment_arrangement"}
+  ],
+  "refer_to": ["citizens_advice", "moneyhelper"],
+  "risk_flags": [
+    "A summons to the magistrates' court or a liability order has arrived.",
+    "Enforcement agents (bailiffs) or deductions from wages or benefits are mentioned.",
+    "Other priority debts such as rent or energy are also in arrears."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official revised legislation, up to date to 2026-12-13)"
+}

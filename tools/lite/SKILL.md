@@ -1,10 +1,10 @@
 ---
 name: paperwork-desk-lite
 description: >-
-  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanslag, aanmaning) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
+  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Paperwork desk (lite)
@@ -24,9 +24,9 @@ Help a person understand one document: what it says, what it wants, which deadli
 3. **Classify.** Pick the matching type from the list above (its phrases and senders), then read only `packs/<cc>/doctypes/<id>.json` and `packs/<cc>/pack.json`. Do not load other packs or doctypes.
 4. **Explain** in the user's language, following `references/explain-style.md`: what it is, what it wants, what happens if ignored. Keep official terms in the original language with a translation, e.g. "Einspruch (objection)".
 5. **Extract** amounts, dates and obligations into a short table (identifiers masked).
-6. **Deadline rules, not dates.** For each entry in `deadlines`, state in words: what must happen, the start event, the period, any deemed-delivery rule (`fiction`), how the end moves on weekends and holidays (`rollover`), the `legal_basis` and the `notes`. Put the relevant dates from the letter next to the rule (for example "letter dated 02.03.2026"). **Do not compute the end date yourself and do not state one.** Say: "This edition does not calculate the calendar date. The deadline is usually also stated in the letter's Rechtsbehelfsbelehrung; an advice service can confirm it." If the letter states a date, quote it as the letter's own statement.
+6. **Deadline rules, not dates.** For each entry in `deadlines`, state in words: what must happen, the start event, the period, any deemed-delivery rule (`fiction`), how the end moves on weekends and holidays (`rollover`), the `legal_basis` and the `notes`. Put the relevant dates from the letter next to the rule (for example "letter dated 02.03.2026"). **Do not compute the end date yourself and do not state one.** Say: "This edition does not calculate the calendar date. The deadline is usually also stated in the letter (for example in the Rechtsbehelfsbelehrung or the appeal information); an advice service can confirm it." If the letter states a date, quote it as the letter's own statement.
 7. **Checklist.** From the doctype: points people commonly check in this kind of letter (`check_list`, `common_errors`), documents that can be requested, documents usually sent with a reply. Present them as general points ("the law also provides file access, § 49 OWiG"), never as suggestions ("you may want to", "worth", "I recommend").
-8. **Reply options and blank template** (only if the user asks how to reply): list the `reply_options` with their legal basis. Show the matching template from `packs/<cc>/templates/` **unchanged, with its placeholders**, and explain what each part is for and where such information is usually found on a letter, following `references/draft-style.md`. Do not fill the template or map its placeholders to the user's values: never write `[Aktenzeichen] → 501.98765.4` or name the recipient, date or amount from their letter next to a placeholder. Do not write the reasons, do not comment on which optional lines suit their case, and do not say which option to choose.
+8. **Reply options and blank template** (only if the user asks how to reply): list the `reply_options` with their legal basis. Show the matching template from `packs/<cc>/templates/` **unchanged, with its placeholders**, and explain what each part is for and where such information is usually found on a letter, following `references/draft-style.md`. Do not fill the template or map its placeholders to the user's values: never write `[Aktenzeichen] → 501.98765.4`, "(here: 501.98765.4)" or name the recipient, date or amount from their letter next to a placeholder. Do not write the reasons, do not comment on which optional lines suit their case, and do not say which option to choose.
 9. **Close** with the pack disclaimer (`packs/<cc>/<disclaimer_key>.md`, in the user's language; it says the explanation was produced with AI) and the matching free-help contacts (`refer_to`).
 
 ## Generic mode (no pack for the country, or doctype unknown)
@@ -36,9 +36,9 @@ Explain, extract, list questions to ask the sender, and suggest where to find of
 ## Stop and tell the user to get help now
 
 Say this before anything else if any of these apply:
-- Court papers: Mahnbescheid, Vollstreckungsbescheid, a lawsuit, a court summons.
-- Losing a home: termination of a tenancy, eviction (Räumung).
-- Enforcement: bailiff (Gerichtsvollzieher), garnishment, blocked account.
+- Court papers: Mahnbescheid, Vollstreckungsbescheid, a lawsuit, a court summons, a county court claim form.
+- Losing a home: termination of a tenancy, a notice seeking possession, eviction (Räumung).
+- Enforcement: bailiff (Gerichtsvollzieher, enforcement agent), garnishment, blocked account, liability order.
 - Criminal matters: police or prosecutor letters, accusations of fraud, tax evasion.
 - Benefits stopped entirely, or no money for rent or food.
 - The letter is weeks old, or the period in the rule is short (two weeks).
@@ -50,7 +50,7 @@ Name the matching free-help contacts and the deadline rule. Where the doctype no
 - **Unreadable scan:** say what is unreadable; do not fill gaps by guessing numbers or dates.
 - **Unknown receipt date:** explain that the period starts at receipt (or delivery), that the earliest possible start is the safe assumption, and where the date can be found (envelope, delivery slip).
 - **Unknown document type:** say so, run generic mode, and ask one question that would decide it (e.g. "Is there a Rechtsbehelfsbelehrung at the end?").
-- **No pack for the country:** generic mode, as above.
+- **No pack for the country:** generic mode, as above. The `uk` pack covers England and Wales only; for Scotland or Northern Ireland use generic mode.
 - **Conflicting dates** (letter date vs. envelope vs. user's memory): list them and say the earliest is the safe starting point.
 - **User asks you to calculate or write the letter:** explain that this edition shows rules and blank templates only, and name free help that can assist.
 

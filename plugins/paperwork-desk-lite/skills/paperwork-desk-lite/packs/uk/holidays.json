@@ -1,0 +1,250 @@
+{
+  "last_verified": "2026-12-13",
+  "years": [
+    2025,
+    2029
+  ],
+  "notes": "England and Wales only. Bank holidays come from Schedule 1 of the Banking and Financial Dealings Act 1971 plus dates set each year by royal proclamation (New Year's Day, the early May bank holiday, substitute days and one-off days), so they are listed as dates, copied from the government's official list for England and Wales. Christmas Day and Good Friday are not bank holidays under that Act but are named separately wherever working or business days are defined (CPR 6.2(b); reg. 3(4) S.I. 2022/71; s. 1(4) of the 1971 Act), and are in the government's list too. Outside 2025-2029 the engine warns that holidays were not skipped. Scotland and Northern Ireland have different bank holidays and different law; this pack does not cover them.",
+  "federal": [
+    {
+      "name": "New Year's Day",
+      "rule": "dated",
+      "date": "2025-01-01",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Good Friday",
+      "rule": "dated",
+      "date": "2025-04-18",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Easter Monday",
+      "rule": "dated",
+      "date": "2025-04-21",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Early May bank holiday",
+      "rule": "dated",
+      "date": "2025-05-05",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Spring bank holiday",
+      "rule": "dated",
+      "date": "2025-05-26",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Summer bank holiday",
+      "rule": "dated",
+      "date": "2025-08-25",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "dated",
+      "date": "2025-12-25",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Boxing Day",
+      "rule": "dated",
+      "date": "2025-12-26",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "dated",
+      "date": "2026-01-01",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Good Friday",
+      "rule": "dated",
+      "date": "2026-04-03",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Easter Monday",
+      "rule": "dated",
+      "date": "2026-04-06",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Early May bank holiday",
+      "rule": "dated",
+      "date": "2026-05-04",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Spring bank holiday",
+      "rule": "dated",
+      "date": "2026-05-25",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Summer bank holiday",
+      "rule": "dated",
+      "date": "2026-08-31",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "dated",
+      "date": "2026-12-25",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Boxing Day (substitute day)",
+      "rule": "dated",
+      "date": "2026-12-28",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "dated",
+      "date": "2027-01-01",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Good Friday",
+      "rule": "dated",
+      "date": "2027-03-26",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Easter Monday",
+      "rule": "dated",
+      "date": "2027-03-29",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Early May bank holiday",
+      "rule": "dated",
+      "date": "2027-05-03",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Spring bank holiday",
+      "rule": "dated",
+      "date": "2027-05-31",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Summer bank holiday",
+      "rule": "dated",
+      "date": "2027-08-30",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Christmas Day (substitute day)",
+      "rule": "dated",
+      "date": "2027-12-27",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Boxing Day (substitute day)",
+      "rule": "dated",
+      "date": "2027-12-28",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "New Year's Day (substitute day)",
+      "rule": "dated",
+      "date": "2028-01-03",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Good Friday",
+      "rule": "dated",
+      "date": "2028-04-14",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Easter Monday",
+      "rule": "dated",
+      "date": "2028-04-17",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Early May bank holiday",
+      "rule": "dated",
+      "date": "2028-05-01",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Spring bank holiday",
+      "rule": "dated",
+      "date": "2028-05-29",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Summer bank holiday",
+      "rule": "dated",
+      "date": "2028-08-28",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "dated",
+      "date": "2028-12-25",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Boxing Day",
+      "rule": "dated",
+      "date": "2028-12-26",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "dated",
+      "date": "2029-01-01",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Good Friday",
+      "rule": "dated",
+      "date": "2029-03-30",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Easter Monday",
+      "rule": "dated",
+      "date": "2029-04-02",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Early May bank holiday",
+      "rule": "dated",
+      "date": "2029-05-07",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Spring bank holiday",
+      "rule": "dated",
+      "date": "2029-05-28",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Summer bank holiday",
+      "rule": "dated",
+      "date": "2029-08-27",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "dated",
+      "date": "2029-12-25",
+      "legal_basis": "Christmas Day and Good Friday are not business days (CPR 6.2(b)) and not working days (reg. 3(4) S.I. 2022/71)"
+    },
+    {
+      "name": "Boxing Day",
+      "rule": "dated",
+      "date": "2029-12-26",
+      "legal_basis": "bank holiday in England and Wales: Banking and Financial Dealings Act 1971, Sch. 1, or royal proclamation under s. 1(2) or (3)"
+    }
+  ]
+}

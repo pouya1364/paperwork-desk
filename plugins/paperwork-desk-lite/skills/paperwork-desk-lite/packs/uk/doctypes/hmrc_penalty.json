@@ -1,0 +1,91 @@
+{
+  "id": "hmrc_penalty",
+  "name": "HMRC penalty notice for a late Self Assessment tax return (also covers the appeal rule for HMRC assessments and amendments)",
+  "recognize": {
+    "phrases": [
+      "HM Revenue and Customs",
+      "HMRC",
+      "Self Assessment",
+      "penalty",
+      "late filing penalty",
+      "Unique Taxpayer Reference",
+      "UTR",
+      "Schedule 55",
+      "reasonable excuse",
+      "appeal"
+    ],
+    "sender_types": [
+      "HMRC",
+      "HM Revenue and Customs"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "A notice that HMRC has assessed a penalty for not sending a tax return on time (Schedule 55 Finance Act 2009). HMRC must assess the penalty, notify you and state the period it is for (para. 18(1)). An appeal against the penalty is treated in the same way as an appeal against an assessment to the tax (para. 21(1)), which must be given in writing within 30 days after the date the notice was issued (s. 31A Taxes Management Act 1970).",
+  "what_it_wants": "Pay the penalty within 30 days beginning with the day the notice was issued, or appeal in writing within 30 days after that date.",
+  "typical_consequences_of_ignoring": "The penalty can be enforced as if it were an assessment to tax (para. 18(3)(b)). Further penalties can follow while the return is still missing (Schedule 55).",
+  "deadlines": [
+    {
+      "name": "appeal",
+      "label": "Written appeal to HMRC must be given by",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 30,
+      "rollover": "none",
+      "legal_basis": "s. 31A(1) and (4) Taxes Management Act 1970, applied by para. 21(1) Sch. 55 Finance Act 2009",
+      "notes": "Counted from the date the notice was issued (the date on it). The appeal must be in writing, go to the officer who gave the notice, and state the grounds (s. 31A(1), (5)). A later appeal is possible if HMRC agree, or the tribunal gives permission; HMRC must agree if there was a reasonable excuse and you asked without unreasonable delay after it ended (s. 49 TMA 1970). You do not have to pay the penalty before an appeal against it is decided (para. 21(2)(a) Sch. 55).",
+      "can_be_extended": true
+    },
+    {
+      "name": "payment",
+      "label": "Penalty must be paid by",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 30,
+      "params": {
+        "counting": "beginning_with"
+      },
+      "rollover": "none",
+      "legal_basis": "para. 18(2) Sch. 55 Finance Act 2009",
+      "notes": "The period of 30 days begins with the day the notice was issued, so that day counts as day 1. While an appeal against the penalty is open you are not required to pay it (para. 21(2)(a)).",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The tax year and the return the penalty is for (para. 18(1)(c) Sch. 55).",
+    "Whether the return was in fact sent on time, or whether you were asked to send one at all.",
+    "Whether you had a reasonable excuse: not having the money is not one unless it was caused by events outside your control; relying on someone else is not one unless you took reasonable care; an excuse that ended still counts if you fixed the failure without unreasonable delay (para. 23 Sch. 55).",
+    "The date the notice was issued and your Unique Taxpayer Reference."
+  ],
+  "common_errors": [
+    "A penalty for a year in which no return was needed.",
+    "The return was sent in time but recorded late.",
+    "The same penalty assessed twice."
+  ],
+  "documents_to_request": [
+    "HMRC's record of when the notice to file was sent and when the return was received."
+  ],
+  "documents_to_send": [
+    "Your written appeal with the grounds (s. 31A(5) TMA 1970).",
+    "Evidence for a reasonable excuse, for example hospital letters or proof of a postal or system failure."
+  ],
+  "reply_options": [
+    {
+      "id": "appeal",
+      "label": "Written appeal to HMRC, s. 31A TMA 1970",
+      "template": "hmrc_appeal"
+    }
+  ],
+  "refer_to": [
+    "citizens_advice"
+  ],
+  "risk_flags": [
+    "Daily penalties or further penalties are building up because the return is still missing.",
+    "HMRC has started enforcement or a debt collection agency is involved.",
+    "The appeal deadline has passed and no request for a late appeal was made."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official revised legislation, up to date to 2026-12-13)"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "council_pcn",
+  "name": "Council penalty charge notice (PCN) in England sent by post, or a notice to owner, for parking, a bus lane or moving traffic",
+  "recognize": {
+    "phrases": [
+      "Penalty Charge Notice",
+      "PCN",
+      "Notice to Owner",
+      "penalty charge",
+      "contravention",
+      "civil enforcement officer",
+      "Traffic Management Act 2004",
+      "representations",
+      "adjudicator",
+      "Traffic Penalty Tribunal",
+      "London Tribunals",
+      "charge certificate",
+      "discount"
+    ],
+    "sender_types": [
+      "council",
+      "borough council",
+      "city council",
+      "county council",
+      "Transport for London"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "A civil penalty from a council (the enforcement authority), not a criminal fine. It arrives by post either as a penalty charge notice based on camera evidence (or when a ticket could not be put on the car), or as a notice to owner after a ticket on the windscreen was not paid within 28 days (regs. 10 and 20 of S.I. 2022/71). Both are 'enforcement notices': the owner can make representations to the council and, if they are rejected, appeal to an independent adjudicator (S.I. 2022/576, regs. 5 and 7).",
+  "what_it_wants": "Pay the penalty charge (at a discount if paid by the date in the notice), or make representations within 28 days beginning with the date the notice is served.",
+  "typical_consequences_of_ignoring": "If neither payment nor representations are made within the 28 days, the council can serve a charge certificate, which raises the charge by the surcharge (reg. 21 S.I. 2022/71; outside London the surcharge is half again the charge, Sch. 3 Table 1), and then enforce it through the county court.",
+  "deadlines": [
+    {
+      "name": "representations",
+      "label": "Representations to the council must be made by",
+      "start_event": "document_date",
+      "fiction": {
+        "from": "document_date",
+        "working_days": 2,
+        "legal_basis": "reg. 3(3) S.I. 2022/71: a notice sent by first class post is served on the second working day after posting; the date of the notice is the date it was posted (reg. 20(3)(a); Sch. 2 para. 3(1)(a))"
+      },
+      "rule": "days",
+      "amount": 28,
+      "params": {
+        "counting": "beginning_with"
+      },
+      "rollover": "none",
+      "legal_basis": "reg. 3(2)(a) and reg. 5 Civil Enforcement of Road Traffic Contraventions (Representations and Appeals) (England) Regulations 2022 (S.I. 2022/576)",
+      "notes": "The 28 days (the 'payment period') begin with the day the notice is served, which counts as day 1. Representations made later may be disregarded, but are not automatically ignored (reg. 3(2)(a)). The grounds are listed in reg. 5(4) of S.I. 2022/576, and you can also ask the council to cancel for compelling reasons (reg. 5(2)(b)(ii)). For a camera-based notice you can ask, in writing, to see the recording or to get still images free of charge (reg. 3(3)). If the council rejects your representations, an appeal to the adjudicator must be made within 28 days beginning with the date the rejection is served (reg. 7(2)). This pack covers England; the London rules for bus lanes, lorry bans and moving traffic are different (reg. 1(5) S.I. 2022/71).",
+      "can_be_extended": false
+    },
+    {
+      "name": "discount",
+      "label": "Last day to pay at the discounted rate, as stated in the notice",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "Sch. 2 para. 2(e) and para. 3(1)(e) S.I. 2022/71; Sch. 3 para. 1(2), (3)",
+      "notes": "The notice must say that the charge is reduced if paid by the applicable date. Use the date printed in the notice. Outside London the discounted charge is half the full charge (Sch. 3 Table 1).",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "Date, time and place of the alleged contravention, the vehicle registration and the contravention described.",
+    "Whether you were the owner (registered keeper) at the time, or had sold or not yet bought the vehicle (reg. 5(4)(b) S.I. 2022/576).",
+    "Whether the vehicle was taken without your consent (reg. 5(4)(c)).",
+    "Whether the amount is the right level for that contravention (reg. 5(4)(e)).",
+    "Whether you had already paid, in full or at the discount in time (reg. 5(4)(i)).",
+    "Whether the signs or road markings and the traffic order were in place and valid (reg. 5(4)(g)).",
+    "The date of the notice (the posting date) and the discount date."
+  ],
+  "common_errors": [
+    "A misread number plate or the wrong vehicle.",
+    "A notice sent to someone who was no longer, or not yet, the keeper.",
+    "Missing or unclear signs or road markings.",
+    "A notice to owner served more than 6 months after the ticket was served (reg. 20(2) S.I. 2022/71)."
+  ],
+  "documents_to_request": [
+    "The photographs or camera recording (free of charge for camera-based notices, reg. 3(3) S.I. 2022/576).",
+    "The civil enforcement officer's notes and the traffic order for the location."
+  ],
+  "documents_to_send": [
+    "Your representations, on the council's form or in the way it specifies (reg. 5(2)(a)), naming the ground and the facts.",
+    "Evidence, for example photos of signs, a valid permit or ticket, a sale receipt or the hire agreement; when the ground is selling or buying the vehicle, the other person's name and address if you know them (reg. 5(5), (6))."
+  ],
+  "reply_options": [
+    {
+      "id": "representations",
+      "label": "Representations to the council, reg. 5 S.I. 2022/576",
+      "template": "pcn_representations"
+    }
+  ],
+  "refer_to": [
+    "citizens_advice"
+  ],
+  "risk_flags": [
+    "A charge certificate, an order for recovery or a letter from enforcement agents (bailiffs) has arrived.",
+    "The 28-day period has passed.",
+    "The vehicle has been clamped or removed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official revised legislation, up to date to 2026-12-13)"
+}

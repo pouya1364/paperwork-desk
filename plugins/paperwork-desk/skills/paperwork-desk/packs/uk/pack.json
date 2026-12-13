@@ -1,0 +1,31 @@
+{
+  "country": "uk",
+  "name": "United Kingdom: England and Wales",
+  "languages": ["en"],
+  "version": "1.0.0",
+  "last_verified": "2026-12-13",
+  "maintainers": ["pouya1364"],
+  "currency": "GBP",
+  "date_format": "DD/MM/YYYY",
+  "holiday_file": "holidays.json",
+  "weekend_rule": ["saturday", "sunday"],
+  "deadline_rollover": "There is no general rollover law. Each rule counts its own way: tax, benefit, parking and council tax periods do not move when they end on a weekend or bank holiday. In the civil courts, an act at the court office whose period ends on a day the office is closed is in time on the next day it is open (CPR 2.8(5)), and a period of five days or less skips Saturdays, Sundays, bank holidays, Christmas Day and Good Friday (CPR 2.8(4)).",
+  "period_counting": "Read the words of each rule. 'Within 30 days after' a date ends 30 days later. 'A period of 28 days beginning with' a day counts that day as day 1, so it ends 27 days later. 'Within one month of' a date is computed here as ending on the same day number in the next month (or the month's last day if there is no such day); this reading comes from case law that was not checked for this pack, so aim to send earlier. Court periods in days are clear days: the starting day is not counted (CPR 2.8(2), (3)). A document sent by first class post is often treated as served or given on the second working day after posting, where the rule says so.",
+  "disclaimer_key": "disclaimer",
+  "free_help": [
+    {
+      "id": "citizens_advice",
+      "name": "Citizens Advice (free, independent advice online, by phone and in person: money and debt, benefits, housing, consumer rights, work)",
+      "topics": ["benefits", "debt", "council tax", "parking", "housing", "court claims", "tax"],
+      "cost": "free",
+      "url": "https://www.citizensadvice.org.uk/"
+    },
+    {
+      "id": "moneyhelper",
+      "name": "MoneyHelper (government-backed; information about debt and a finder for free debt advice services)",
+      "topics": ["debt", "payment arrangements", "court claims for debts", "council tax arrears"],
+      "cost": "free information; points you to free debt advice",
+      "url": "https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator"
+    }
+  ]
+}

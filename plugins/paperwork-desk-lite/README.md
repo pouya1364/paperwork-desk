@@ -21,6 +21,7 @@ It contains only written instructions and reference data (Markdown and JSON), no
 |---|---|---|
 | Germany | 2026-12-13, against the official federal law texts | Steuerbescheid (tax assessment), Bescheid from Krankenkasse / Jobcenter / Rentenversicherung (social law), Bußgeldbescheid (fine), Mahnbescheid (court payment order), Vollstreckungsbescheid (enforcement order), Betriebskostenabrechnung (service charges), Kündigung by the landlord, Mahnung / Inkasso (payment reminder, debt collection) |
 | Netherlands | 2026-12-13, against the official law texts | Aanslag from the Belastingdienst (tax assessment), CJIB traffic fine (Wet Mulder), Dienst Toeslagen decision (allowances), decision of UWV / SVB / gemeente / DUO, aanmaning / incasso (payment reminder, debt collection), dagvaarding before the kantonrechter (court summons) |
+| UK: England and Wales | 2026-12-13, against the official law texts | HMRC late filing penalty, DWP benefit decision (mandatory reconsideration), council penalty charge notice, private parking charge, council tax reminder, debt Letter of Claim, county court money claim, landlord possession notice |
 | Any other country | generic mode | Explanation, extraction and questions to ask. No local rules are used, and the skill says so. |
 
 ## Example prompts

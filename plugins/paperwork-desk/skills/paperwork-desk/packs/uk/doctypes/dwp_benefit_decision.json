@@ -1,0 +1,57 @@
+{
+  "id": "dwp_benefit_decision",
+  "name": "DWP decision on Universal Credit, Personal Independence Payment, new-style JSA or ESA",
+  "recognize": {
+    "phrases": ["Department for Work and Pensions", "DWP", "Universal Credit", "Personal Independence Payment", "Employment and Support Allowance", "Jobseeker's Allowance", "mandatory reconsideration", "decision", "journal"],
+    "sender_types": ["DWP", "Department for Work and Pensions", "Jobcentre Plus"],
+    "form_numbers": []
+  },
+  "languages_seen": ["en"],
+  "what_it_is": "A decision by the Secretary of State (DWP) about your benefit. For these benefits you can only appeal to a tribunal after the DWP has looked at the decision again on your request (mandatory reconsideration), when the decision notice says so (reg. 7 of S.I. 2013/381).",
+  "what_it_wants": "If you disagree, ask for a mandatory reconsideration (a revision) within one month of the date you were notified of the decision.",
+  "typical_consequences_of_ignoring": "After the time limit the decision stands. A late request is possible only under reg. 6: special circumstances, and made within 12 months after the normal time limit.",
+  "deadlines": [
+    {
+      "name": "mandatory_reconsideration",
+      "label": "Request for mandatory reconsideration must be received by",
+      "start_event": "document_date",
+      "rule": "months",
+      "amount": 1,
+      "rollover": "none",
+      "legal_basis": "reg. 5(1)(b)(i) Universal Credit, Personal Independence Payment, Jobseeker's Allowance and Employment and Support Allowance (Decisions and Appeals) Regulations 2013 (S.I. 2013/381)",
+      "source_url": "https://www.legislation.gov.uk/uksi/2013/381/regulation/5",
+      "notes": "The request must be received at an appropriate office within one month of the date of notification. A decision the DWP sends by post counts as given on the day it was posted (reg. 3(2)); one you send by post counts on the day the DWP receives it (reg. 3(1)). The date on the letter is used as the start. If you ask for written reasons within that month, the time limit is extended by 14 days (reg. 5(1)(b)(ii), (iii)). A late request can be accepted if it explains why, is made within 12 months after the time limit, and special circumstances made it impracticable to apply in time (reg. 6).",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Which decision it is (award, amount, sanction, overpayment, Personal Independence Payment points) and the period it covers.",
+    "Whether the notice says you must ask for a mandatory reconsideration before appealing (reg. 7).",
+    "The facts the decision relies on, for example income, housing costs, or the activities and points in a Personal Independence Payment decision.",
+    "Whether written reasons were given; you can ask for them within one month (reg. 7(3)(b))."
+  ],
+  "common_errors": [
+    "Income or earnings counted twice or in the wrong assessment period.",
+    "Medical or other evidence that was sent but not taken into account.",
+    "A change of circumstances recorded with the wrong date."
+  ],
+  "documents_to_request": [
+    "A written statement of the reasons for the decision (reg. 7(3)(b)).",
+    "The assessment report or evidence the decision relied on."
+  ],
+  "documents_to_send": [
+    "Your request for mandatory reconsideration, saying which decision and why you disagree.",
+    "New or missing evidence, for example medical letters, payslips or rent statements."
+  ],
+  "reply_options": [
+    {"id": "mandatory_reconsideration", "label": "Request for mandatory reconsideration (revision), reg. 5 S.I. 2013/381", "template": "mandatory_reconsideration"}
+  ],
+  "refer_to": ["citizens_advice"],
+  "risk_flags": [
+    "The decision stops or sharply cuts your income, or concerns housing costs and rent.",
+    "An overpayment is being recovered.",
+    "The one-month limit is very close or has passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official revised legislation, up to date to 2026-12-13)"
+}

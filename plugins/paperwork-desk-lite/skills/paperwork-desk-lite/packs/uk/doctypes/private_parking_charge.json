@@ -1,0 +1,85 @@
+{
+  "id": "private_parking_charge",
+  "name": "Parking charge notice from a private car park operator (notice to keeper)",
+  "recognize": {
+    "phrases": [
+      "Parking Charge Notice",
+      "parking charge",
+      "Notice to Keeper",
+      "Protection of Freedoms Act 2012",
+      "Schedule 4",
+      "registered keeper",
+      "name of the driver",
+      "POPLA",
+      "Independent Appeals Service",
+      "car park"
+    ],
+    "sender_types": [
+      "parking company",
+      "car park operator"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "A demand from a private company that runs a car park, for a charge under the terms on its signs. It is not a fine or a council penalty. When the company does not know the driver, it can claim the charge from the keeper only if its notice to keeper meets the conditions of Schedule 4 to the Protection of Freedoms Act 2012 (para. 4). This applies in England and Wales.",
+  "what_it_wants": "Pay the charge, or, if you were not the driver, give the name and a current address for service of the driver, or use the operator's appeals process.",
+  "typical_consequences_of_ignoring": "After 28 days beginning with the day after the notice to keeper was given, the company may claim the unpaid charge from the keeper (paras. 4(4) and 9(2)(f)), as long as all the conditions of Schedule 4 are met. It can then go to court like any creditor.",
+  "deadlines": [
+    {
+      "name": "keeper_window",
+      "label": "End of the 28 days to pay or name the driver before keeper liability can apply",
+      "start_event": "document_date",
+      "fiction": {
+        "from": "document_date",
+        "working_days": 2,
+        "legal_basis": "para. 9(6) Sch. 4 Protection of Freedoms Act 2012: a posted notice is presumed given on the second working day after posting, unless the contrary is proved"
+      },
+      "rule": "days",
+      "amount": 28,
+      "rollover": "none",
+      "legal_basis": "paras. 4(4), 8(2)(f) and 9(2)(f) Sch. 4 Protection of Freedoms Act 2012",
+      "notes": "The 28 days begin with the day after the notice is given. The notice must state the date it was sent (para. 9(2)(i)); that date is used as the posting date. This date only says when the company may first claim from the keeper: the operator's own appeal or discount periods, and the independent appeal service named in the notice, have their own limits printed in the notice and are not set by law. The rules for a notice to keeper that follows a ticket on the windscreen are in para. 8.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The vehicle, the car park and the period of parking (para. 9(2)(a)).",
+    "Whether the notice reached you within 14 days beginning with the day after the parking ended, when there was no ticket on the windscreen (para. 9(4), (5)); otherwise the company cannot use Schedule 4 to claim from the keeper, though it may still pursue the driver.",
+    "Whether the notice states the amount, the date it was sent, the creditor, how to pay or name the driver, any discount and the dispute arrangements (para. 9(2)).",
+    "Whether the vehicle was stolen at the time (para. 4(2)(b)).",
+    "The maximum the company can claim from the keeper is the amount stated in the notice (para. 4(5))."
+  ],
+  "common_errors": [
+    "The notice arrived too late for keeper liability.",
+    "The amount claimed is higher than the amount stated in the notice to keeper.",
+    "A valid ticket or permit was not matched to the car.",
+    "The wrong vehicle or a misread number plate."
+  ],
+  "documents_to_request": [
+    "The photographs of the vehicle and of the signs at the entrance and the parking place.",
+    "The terms and conditions on the signs on the day."
+  ],
+  "documents_to_send": [
+    "Your dispute in the way the notice specifies, with your reference number.",
+    "Evidence, for example a parking ticket, payment record, permit, or photos of the signs."
+  ],
+  "reply_options": [
+    {
+      "id": "dispute",
+      "label": "Dispute to the parking company (operator's appeals process)",
+      "template": "parking_charge_dispute"
+    }
+  ],
+  "refer_to": [
+    "citizens_advice"
+  ],
+  "risk_flags": [
+    "A letter of claim from a debt collector or solicitor, or court papers, has arrived.",
+    "The company claims more than the amount in its notice to keeper.",
+    "The letter is presented as a fine or a police matter."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official revised legislation, up to date to 2026-12-13)"
+}

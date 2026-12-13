@@ -1,0 +1,55 @@
+{
+  "id": "landlord_possession_notice",
+  "name": "Landlord's notice seeking possession of a rented home in England (private tenancy)",
+  "recognize": {
+    "phrases": [
+      "notice seeking possession",
+      "section 8",
+      "section 21",
+      "Housing Act 1988",
+      "grounds for possession",
+      "possession order",
+      "Renters' Rights Act 2025",
+      "assured tenancy",
+      "assured shorthold tenancy"
+    ],
+    "sender_types": [
+      "landlord",
+      "letting agent",
+      "solicitors"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "A notice from a private landlord saying they want the home back. The law changed on 1 May 2026: for private (not social housing) tenancies in England, assured shorthold tenancies were abolished, which removed 'no-fault' section 21 possession (Renters' Rights Act 2025 s. 2(b), in force from 1 May 2026 by reg. 2 of S.I. 2026/421). A landlord now needs one of the grounds for possession in the Housing Act 1988. A notice is not an order to leave: a landlord may not make you leave without court proceedings (s. 3 Protection from Eviction Act 1977).",
+  "what_it_wants": "Usually that you leave by a date in the notice. Whether the notice is valid, and the notice period for the ground used, depend on the ground and the date it was served; this pack does not compute them yet.",
+  "typical_consequences_of_ignoring": "After the notice period the landlord can apply to court for a possession order. Only after an order, and then enforcement by the court, can you be required to leave.",
+  "deadlines": [],
+  "check_list": [
+    "Which form and which section the notice uses; a section 21 notice dated on or after 1 May 2026 for a private tenancy in England should be questioned.",
+    "Which ground or grounds are named, and the date the notice says the landlord may apply to court.",
+    "The date and the way the notice was given to you.",
+    "Whether the property is in England: the 2026 changes were made for England (S.I. 2026/421), and this pack does not cover Wales."
+  ],
+  "common_errors": [
+    "Using the old section 21 form after it was abolished.",
+    "No ground named, or a ground that does not fit the facts."
+  ],
+  "documents_to_request": [
+    "The tenancy agreement and any rent statement the notice relies on."
+  ],
+  "documents_to_send": [],
+  "reply_options": [],
+  "refer_to": [
+    "citizens_advice"
+  ],
+  "risk_flags": [
+    "Your home is at risk: get advice early, before the date in the notice.",
+    "The landlord changes the locks, removes belongings or cuts off services without a court order.",
+    "Court papers for possession have arrived."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official revised legislation, up to date to 2026-12-13)"
+}

@@ -22,3 +22,17 @@ Rules here are deliberately NOT in any pack, because they were not verified agai
 - **Municipal and water board taxes** (gemeentelijke belastingen, WOZ, waterschapsbelasting): their objection rules run through other laws and were not verified; letters of that kind are not covered by `belastingaanslag`.
 - **Wet kwaliteit incassodienstverlening** (registration of collection agencies): not verified, not used.
 - **Not yet covered doctypes:** rent increase (huurverhoging), service charges (servicekosten), energy or insurance letters, CAK contributions in detail, DUO repayment, immigration (IND), court judgments and bailiff seizure notices.
+
+## United Kingdom (uk)
+
+- **Scotland and Northern Ireland:** different law and bank holidays; not covered (generic mode).
+- **Wales:** council tax reminders and tenancies (Renting Homes (Wales) Act 2016) follow different rules; the council tax and landlord doctypes are for England.
+- **"Within one month of":** computed as the same day number in the next month (the corresponding-date reading from case law, not checked for this pack).
+- **When a DWP decision is "notified"** if it is sent as an online journal message: not verified; the date on the decision is used.
+- **Tribunal appeal after a mandatory reconsideration** (First-tier Tribunal, Social Entitlement Chamber rules): period not verified, not computed.
+- **The discount period of a council PCN** (14 or 21 days in practice): not verified; the date printed in the notice is used.
+- **Private parking appeal limits** (operator appeals, POPLA, the Independent Appeals Service) and any code of practice: not verified; the notice's own dates apply.
+- **Posting date of a county court claim form:** the issue date is used as the earliest posting date; whether the court posts on the issue date was not verified. Periods for an admission or a request for time to pay (Part 14) were not computed.
+- **Notice periods under the new section 8 grounds** (Housing Act 1988 after the Renters' Rights Act 2025) and the transitional rules for section 21 notices served before 1 May 2026: not verified; the landlord doctype computes no dates.
+- **Consumer Credit Act requests** for a copy of a credit agreement: not verified, not used.
+- **Not yet covered doctypes:** HMRC tax calculations (P800), PAYE coding notices, Child Benefit and tax credits, TV licence, energy debt, bailiff (enforcement agent) notices, magistrates' court summons for council tax, employment tribunal letters.

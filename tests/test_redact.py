@@ -37,6 +37,12 @@ class Validators(unittest.TestCase):
         self.assertFalse(R.tax_id_de_ok(bad))
         self.assertFalse(R.tax_id_de_ok("0" + FAKE_TAX_ID[1:]))
 
+    def test_uk_identifiers(self):
+        out, _ = R.redact("NI number QQ 12 34 56 C, also QQ123456C; UTR 12345 67890 and 1234567890; dated 28/04/2026")
+        for s in ("QQ 12 34 56 C", "QQ123456C", "12345 67890", "1234567890"):
+            self.assertNotIn(s, out)
+        self.assertIn("28/04/2026", out)
+
     def test_bsn(self):
         self.assertTrue(R.bsn_nl_ok("111222333"))  # well-known test number, passes the eleven test
         self.assertFalse(R.bsn_nl_ok("111222334"))

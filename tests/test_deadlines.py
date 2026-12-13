@@ -46,6 +46,24 @@ class Calendar(unittest.TestCase):
         self.assertIsNone(hol.holiday(date(2026, 5, 1)))
         self.assertEqual(hol.warnings, [])  # national list only: no region needed
 
+    def test_uk_dated_holidays_and_coverage(self):
+        with open(os.path.join(D.PACKS, "uk", "holidays.json"), encoding="utf-8") as f:
+            hol = D.Holidays(__import__("json").load(f))
+        self.assertEqual(hol.holiday(date(2026, 12, 28)), "Boxing Day (substitute day)")
+        self.assertEqual(hol.holiday(date(2027, 3, 29)), "Easter Monday")
+        self.assertIsNone(hol.holiday(date(2026, 12, 26)))  # Saturday: the substitute day counts instead
+        self.assertEqual(hol.warnings, [])
+        hol.holiday(date(2031, 1, 1))  # outside the listed years: warn, never guess
+        self.assertTrue(any("2031" in w for w in hol.warnings))
+
+    def test_uk_counting(self):
+        out = D.compute("uk", "council_tax_reminder", {"document_date": "2026-11-10"})
+        self.assertEqual(one(out, "pay_instalments")["date"], "2026-11-16")  # "7 days beginning with"
+        out = D.compute("uk", "county_court_claim", {"document_date": "2027-03-11"})
+        self.assertIn("2 working days", one(out, "response")["how"][0])
+        out = D.compute("uk", "county_court_claim", {"document_date": "2031-01-02"})
+        self.assertTrue(one(out, "response")["warnings"])  # year outside the holiday list
+
     def test_unknown_state_warns(self):
         hol = D.Holidays({"federal": [], "states": {"BE": {"holidays": []}}}, "XX")
         self.assertTrue(hol.warnings)

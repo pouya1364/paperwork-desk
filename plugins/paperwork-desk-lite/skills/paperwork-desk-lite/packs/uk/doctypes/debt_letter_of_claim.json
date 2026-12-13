@@ -1,0 +1,84 @@
+{
+  "id": "debt_letter_of_claim",
+  "name": "Letter of claim for a debt from a business, under the Pre-Action Protocol for Debt Claims (with a Reply Form)",
+  "recognize": {
+    "phrases": [
+      "Letter of Claim",
+      "Pre-Action Protocol for Debt Claims",
+      "Reply Form",
+      "Information Sheet",
+      "Financial Statement",
+      "court proceedings",
+      "30 days",
+      "debt collection",
+      "outstanding balance"
+    ],
+    "sender_types": [
+      "creditor",
+      "debt collection agency",
+      "solicitors",
+      "debt purchaser"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "The letter a business (including a sole trader or a public body) must send to an individual before suing for a debt (para. 1.1 Pre-Action Protocol for Debt Claims). It must say how much is owed, whether interest or charges continue, and how to pay, and enclose an Information Sheet, a Reply Form and a Financial Statement (para. 3.1). It is not a court claim; a court claim comes from the court.",
+  "what_it_wants": "Reply on the Reply Form within 30 days of the date at the top of the letter: say whether you agree, ask for documents, propose payment, or say you are getting debt advice.",
+  "typical_consequences_of_ignoring": "If you do not reply within 30 days of the date at the top of the letter, the creditor may start court proceedings (para. 3.4). If you do reply, the creditor should not start proceedings less than 30 days after receiving your Reply Form, or after providing documents you asked for, whichever is later (para. 4.2).",
+  "deadlines": [
+    {
+      "name": "reply_form",
+      "label": "Reply Form should reach the creditor by",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 30,
+      "rollover": "none",
+      "legal_basis": "para. 3.4 Pre-Action Protocol for Debt Claims (Civil Procedure Rules)",
+      "notes": "Counted from the date at the top of the letter, which should be the day it was posted or the day before (para. 3.2). The Information Sheet tells you to allow time for posting. If you ask for documents, the creditor must provide them or explain why it cannot within 30 days of receiving your request (para. 5.2). If you say you are getting debt advice, the creditor must allow a reasonable time for it (para. 4.2, 4.3).",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Who the creditor is now, and, if the debt was sold, the original creditor and when it was assigned (para. 3.1(a)(v)).",
+    "The amount, and how much of it is interest and charges (para. 3.1(b)).",
+    "Whether you recognise the debt and the agreement it comes from; you can ask for a copy of a written agreement (para. 3.1(a)(iv)).",
+    "Payments you made that are not shown.",
+    "How long ago the last payment or written acknowledgment was: a claim on a simple contract cannot be brought more than six years after the cause of action accrued (s. 5 Limitation Act 1980), and a payment or a signed written acknowledgment of the debt starts the six years again (ss. 29(5), 30(1)). Writing that you owe the debt can therefore matter."
+  ],
+  "common_errors": [
+    "A debt already paid, or paid in part.",
+    "Interest or charges added that the agreement does not allow.",
+    "A debt that belongs to someone else with a similar name.",
+    "A debt sold on without the assignment details."
+  ],
+  "documents_to_request": [
+    "A copy of the written agreement (para. 3.1(a)(iv)).",
+    "An up-to-date statement of account with interest and charges (para. 3.1(b)).",
+    "Details of the assignment, if the debt was sold (para. 3.1(a)(v))."
+  ],
+  "documents_to_send": [
+    "The completed Reply Form from the letter (para. 4.1).",
+    "The Financial Statement, if you are proposing instalments (para. 4.4).",
+    "Copies of documents that show payments made or other relevant facts (para. 4.1)."
+  ],
+  "reply_options": [
+    {
+      "id": "reply_cover",
+      "label": "Short covering letter to go with the Reply Form (documents request, instalment offer)",
+      "template": "debt_reply_cover"
+    }
+  ],
+  "refer_to": [
+    "moneyhelper",
+    "citizens_advice"
+  ],
+  "risk_flags": [
+    "Court papers (a claim form) have arrived: those have a shorter deadline, see the county court claim type.",
+    "Several debts at once, or priority debts such as council tax, rent or energy.",
+    "Threats that sound like criminal action, bailiffs without a court order, or contacting your employer."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official text of the protocol and the revised legislation, 2026-12-13)"
+}

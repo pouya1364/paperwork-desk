@@ -66,6 +66,7 @@ class Holidays:
 
     def __init__(self, data, state=None):
         self.rules = list(data.get("federal", []))
+        self.years = data.get("years")  # [first, last] for packs that list dated holidays
         self.state = None
         self.warnings = []
         states = data.get("states", {})
@@ -87,9 +88,18 @@ class Holidays:
 
     def names(self, year):
         if year not in self._cache:
+            if self.years and not self.years[0] <= year <= self.years[1]:
+                self.warnings.append(
+                    "The verified holiday list covers %d-%d only; holidays in %d were not skipped, so a "
+                    "deadline that year could be one or more working days later, never earlier."
+                    % (self.years[0], self.years[1], year))
             out = {}
             for r in self.rules:
-                if r["rule"] == "fixed":
+                if r["rule"] == "dated":  # one-off date, e.g. a UK bank holiday set by proclamation
+                    d = date.fromisoformat(r["date"])
+                    if d.year != year:
+                        continue
+                elif r["rule"] == "fixed":
                     d = date(year, r["month"], r["day"])
                 elif r["rule"] == "easter":
                     d = easter(year) + timedelta(days=r["offset"])
@@ -159,7 +169,15 @@ def _d(s):
         raise InputError("Bad date %r: use YYYY-MM-DD" % s)
 
 
-def start_candidates(dl, inputs):
+def add_working_days(d, n, hol):
+    while n:
+        d += timedelta(days=1)
+        if is_working_day(d, hol):
+            n -= 1
+    return d
+
+
+def start_candidates(dl, inputs, hol):
     """Return (list of (date, explanation)), warnings. Several dates = receipt unknown."""
     warnings = []
     fic = dl.get("fiction")
@@ -167,9 +185,12 @@ def start_candidates(dl, inputs):
         base = _d(inputs.get(fic["from"]))
         if base is None:
             raise InputError("'%s' needs the %s." % (dl["label"], EVENT_LABEL[fic["from"]]))
-        deemed = base + timedelta(days=fic["days"])
-        expl = "deemed notification on %s (%s %s + %d days, %s)" % (
-            deemed, EVENT_LABEL[fic["from"]], base, fic["days"], fic["legal_basis"])
+        if "working_days" in fic:
+            deemed, step = add_working_days(base, fic["working_days"], hol), "%d working days" % fic["working_days"]
+        else:
+            deemed, step = base + timedelta(days=fic["days"]), "%d days" % fic["days"]
+        expl = "deemed notification on %s (%s %s + %s, %s)" % (
+            deemed, EVENT_LABEL[fic["from"]], base, step, fic["legal_basis"])
         actual = _d(inputs.get("receipt"))
         if actual and actual > deemed:
             warnings.append(
@@ -202,18 +223,15 @@ def apply_rule(dl, start, inputs, hol, computed):
     rule, n = dl["rule"], dl.get("amount")
     p = dl.get("params", {})
     if rule == "days":
+        if p.get("counting") == "beginning_with":  # UK wording: "period of n days beginning with" day 1
+            return start + timedelta(days=n - 1), "period of %d days beginning with %s" % (n, start)
         return start + timedelta(days=n), "%d days after %s" % (n, start)
     if rule == "weeks":
         return start + timedelta(weeks=n), "%d week(s) after %s" % (n, start)
     if rule == "months":
         return add_months(start, n), "%d month(s) after %s (same day number; month end if missing)" % (n, start)
     if rule == "working_days":
-        d, left = start, n
-        while left:
-            d += timedelta(days=1)
-            if is_working_day(d, hol):
-                left -= 1
-        return d, "%d working days after %s" % (n, start)
+        return add_working_days(start, n, hol), "%d working days after %s" % (n, start)
     if rule == "fixed_date":
         return start, "fixed date %s" % start
     if rule == "month_notice":
@@ -275,12 +293,12 @@ def compute(country, doctype, inputs, state=None):
     for dl in doc.get("deadlines", []):
         res = {"name": dl["name"], "label": dl["label"], "legal_basis": dl["legal_basis"],
                "source_url": dl["source_url"], "can_be_extended": dl.get("can_be_extended", False),
-               "notes": dl.get("notes", ""), "warnings": list(hol.warnings)}
+               "notes": dl.get("notes", ""), "warnings": []}
         try:
             if dl["rule"] == "before":
                 cands, w = [(None, "")], []
             else:
-                cands, w = start_candidates(dl, inputs)
+                cands, w = start_candidates(dl, inputs, hol)
             res["warnings"] += w
             outs = []
             for start, expl in cands:
@@ -298,6 +316,7 @@ def compute(country, doctype, inputs, state=None):
         except InputError as e:
             res["date"] = None
             res["missing"] = str(e)
+        res["warnings"] = list(hol.warnings) + res["warnings"]
         results.append(res)
     return {"country": pack["country"], "doctype": doctype, "doctype_name": doc["name"],
             "state": hol.state, "pack_version": pack["version"], "last_verified": doc["last_verified"],

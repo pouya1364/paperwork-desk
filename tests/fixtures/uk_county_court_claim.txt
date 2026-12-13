@@ -1,0 +1,19 @@
+Claim Form
+In the County Court Business Centre (Civil National Business Centre)
+
+Claim number: K00XX123
+Issue date: 11/03/2027
+
+Claimant: Sample Credit Recovery Ltd, 1 Imaginary Way, Testford TE7 7EE
+Defendant: Ms Morgan Example, 3 Pretend Avenue, Testford TE8 2GH
+
+Brief details of claim: The claimant claims the sum of £842.17 due under an agreement for mobile phone services, assigned to the claimant on 01/09/2026.
+
+Particulars of Claim: attached.
+
+Amount claimed £842.17
+Court fee £80.00
+Legal representative's costs £50.00
+Total amount £972.17
+
+Notes for the defendant: You have a limited time to reply. Read the response pack. If you do not respond, judgment may be entered against you. You can file an acknowledgment of service, an admission or a defence.

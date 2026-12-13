@@ -1,0 +1,21 @@
+HM Revenue and Customs
+Self Assessment
+BX9 1AS
+
+Mr Sam Example
+12 Sample Road
+Testford TE1 2ST
+
+Date of issue: 28/04/2026
+Unique Taxpayer Reference: 12345 67890
+National Insurance number: QQ 12 34 56 C
+
+Self Assessment: penalty for a late tax return, tax year 2024 to 2025
+
+We have charged you a penalty of £100 because we did not receive your tax return by the deadline.
+This penalty is charged under Schedule 55 to the Finance Act 2009.
+
+You must pay this penalty within 30 days of the date of this notice.
+
+If you disagree, you can appeal. You must appeal within 30 days of the date of this notice.
+If you had a reasonable excuse for sending your return late, tell us in your appeal.

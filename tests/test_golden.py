@@ -15,7 +15,8 @@ with open(os.path.join(FIX, "golden.json"), encoding="utf-8") as f:
 
 SENSITIVE = ["DE89 3704 0044 0532 0130 00", "4111 1111 1111 1111", "65095742711", "27/815/08154",
              "T22000129", "12345678", "98765432", "abrechnung@hausverwaltung.example", "96301//0012345",
-             "111222333", "1112.22.333", "NL91 ABNA 0417 1643 00"]
+             "111222333", "1112.22.333", "NL91 ABNA 0417 1643 00",
+             "QQ 12 34 56 C", "QQ 65 43 21 A", "12345 67890"]
 
 
 def text(case):
@@ -54,7 +55,7 @@ class Golden(unittest.TestCase):
                 # dates must survive redaction so deadlines can still be extracted
                 for v in case["inputs"].values():
                     y, m, d = v.split("-")
-                    for shown in ("%s.%s.%s" % (d, m, y), "%s-%s-%s" % (d, m, y)):
+                    for shown in ("%s.%s.%s" % (d, m, y), "%s-%s-%s" % (d, m, y), "%s/%s/%s" % (d, m, y)):
                         if shown in text(case):
                             self.assertIn(shown, out)
 

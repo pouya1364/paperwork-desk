@@ -22,7 +22,7 @@ DOC_FIELDS = ["id", "name", "recognize", "languages_seen", "what_it_is", "what_i
               "documents_to_request", "documents_to_send", "reply_options", "refer_to", "risk_flags",
               "last_verified", "verified_by"]
 AMOUNT_RULES = {"days", "weeks", "months", "working_days", "month_notice", "before"}
-HOLIDAY_RULES = {"fixed", "easter", "wednesday_before"}
+HOLIDAY_RULES = {"fixed", "easter", "wednesday_before", "dated"}
 ERROR_DAYS, WARN_DAYS = 365, 274  # 12 and 9 months
 
 
@@ -84,8 +84,9 @@ def lint_deadline(rep, where, dl, earlier):
         rep.err(where, "month_notice needs params.karenz_working_days")
     fic = dl.get("fiction")
     if fic is not None:
-        if fic.get("from") not in START_EVENTS or not isinstance(fic.get("days"), int) or not fic.get("legal_basis"):
-            rep.err(where, "fiction needs from, days and legal_basis")
+        steps = fic.get("days", fic.get("working_days"))
+        if fic.get("from") not in START_EVENTS or not isinstance(steps, int) or not fic.get("legal_basis"):
+            rep.err(where, "fiction needs from, days (or working_days) and legal_basis")
         check_https(rep, where + " fiction", fic.get("source_url"))
     ro = dl.get("rollover")
     if ro != "none":
