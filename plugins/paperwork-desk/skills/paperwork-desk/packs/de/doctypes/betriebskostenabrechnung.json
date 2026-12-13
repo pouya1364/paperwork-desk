@@ -1,0 +1,75 @@
+{
+  "id": "betriebskostenabrechnung",
+  "name": "Betriebskostenabrechnung / Nebenkostenabrechnung (annual service charge statement for a rented home)",
+  "recognize": {
+    "phrases": ["Betriebskostenabrechnung", "Nebenkostenabrechnung", "Abrechnungszeitraum", "Vorauszahlungen", "Nachzahlung", "Guthaben", "Umlageschlüssel", "Heizkostenabrechnung"],
+    "sender_types": ["Vermieter", "Hausverwaltung"],
+    "form_numbers": []
+  },
+  "languages_seen": ["de"],
+  "what_it_is": "Your landlord's yearly statement of the running costs of the building (water, heating, rubbish, cleaning, insurance and so on) compared with the advance payments you made.",
+  "what_it_wants": "Pay a back-payment (Nachzahlung) or receive a credit (Guthaben). Often it also changes your monthly advance payments.",
+  "typical_consequences_of_ignoring": "Objections raised more than twelve months after you received the statement are generally lost. An unpaid back-payment can lead to dunning letters and court claims.",
+  "deadlines": [
+    {
+      "name": "einwendungen",
+      "label": "Your objections (Einwendungen) must reach the landlord by",
+      "start_event": "receipt",
+      "rule": "months",
+      "amount": 12,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "§ 193 BGB",
+        "source_url": "https://www.gesetze-im-internet.de/bgb/__193.html"
+      },
+      "legal_basis": "§ 556 Abs. 3 Satz 5 BGB",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+      "notes": "Counted as twelve months from receipt (§§ 187, 188 BGB). Late objections are only possible if the delay was not your fault. A back-payment itself is usually due after a reasonable time to check the statement; that is not computed here.",
+      "can_be_extended": false
+    },
+    {
+      "name": "abrechnungsfrist_vermieter",
+      "label": "Check: the landlord had to deliver this statement by",
+      "start_event": "period_end",
+      "rule": "months",
+      "amount": 12,
+      "rollover": "none",
+      "legal_basis": "§ 556 Abs. 3 Satz 2 und 3 BGB",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__556.html",
+      "notes": "If the statement reached you after this date, the landlord generally cannot claim a back-payment, unless the delay was not the landlord's fault (a credit must still be paid out). If this date is a weekend or holiday it may move to the next working day; ask an adviser before relying on a one-day difference.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "Billing period is 12 months and it states start and end dates.",
+    "Total costs per item, the allocation key (by floor area, persons, consumption) and your share are shown.",
+    "Your advance payments are deducted correctly.",
+    "Only operating costs agreed in your lease are charged; no repairs, maintenance or administration costs.",
+    "Heating and hot water are billed at least partly by consumption.",
+    "Big jumps compared with last year are explained."
+  ],
+  "common_errors": [
+    "Repair or administration costs (Instandhaltung, Verwaltung) included.",
+    "Wrong floor area or number of persons.",
+    "Advance payments missing or too low.",
+    "Costs for vacant flats passed on to the remaining tenants."
+  ],
+  "documents_to_request": [
+    "Inspection of the original invoices and contracts behind the statement (Belegeinsicht, § 259 Abs. 1 BGB)."
+  ],
+  "documents_to_send": [
+    "A written objection listing each disputed item, sent so that you can prove when it arrived."
+  ],
+  "reply_options": [
+    {"id": "belegeinsicht", "label": "Request to inspect invoices (Belegeinsicht)", "template": "belegeinsicht_betriebskosten"},
+    {"id": "einwendungen", "label": "Objection to specific items (Einwendungen)", "template": "einwendungen_betriebskosten"},
+    {"id": "ratenzahlung", "label": "Ask to pay a back-payment in instalments", "template": "ratenzahlung"}
+  ],
+  "refer_to": ["mieterverein", "berliner_mieterverein", "verbraucherzentrale"],
+  "risk_flags": [
+    "The landlord threatens termination over unpaid service charges.",
+    "Very large back-payment (for example several months' rent)."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+}

@@ -5,7 +5,7 @@ import os
 import unittest
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-SCRIPTS = glob.glob(os.path.join(ROOT, "skills", "paperwork-desk", "scripts", "**", "*.py"), recursive=True)
+SCRIPTS = glob.glob(os.path.join(ROOT, "plugins", "paperwork-desk", "skills", "paperwork-desk", "scripts", "**", "*.py"), recursive=True)
 BANNED_MODULES = {"socket", "urllib", "http", "requests", "ftplib", "smtplib", "ssl", "asyncio", "subprocess",
                   "webbrowser", "xmlrpc", "telnetlib", "importlib", "ctypes", "multiprocessing"}
 BANNED_CALLS = {"__import__", "eval", "exec"}

@@ -1,0 +1,28 @@
+{
+  "name": "paperwork-desk",
+  "displayName": "Paperwork Desk",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.0",
+  "description": "Understand official, financial and contractual letters: plain-language explanation, extracted amounts and obligations, deadlines computed by a script from verified country rules with sources, blank reply templates explained, and a local deadline ledger with calendar export. Germany pack included; generic mode elsewhere. Information produced with AI, not advice.",
+  "author": {
+    "name": "pouya1364",
+    "url": "https://github.com/pouya1364"
+  },
+  "homepage": "https://github.com/pouya1364/paperwork-desk",
+  "repository": "https://github.com/pouya1364/paperwork-desk",
+  "license": "MIT",
+  "keywords": [
+    "letters",
+    "bills",
+    "deadlines",
+    "germany",
+    "behoerdenbrief",
+    "bescheid",
+    "tenant",
+    "tax",
+    "life-admin"
+  ],
+  "documentationUrl": "https://github.com/pouya1364/paperwork-desk/tree/main/plugins/paperwork-desk#readme",
+  "supportUrl": "https://github.com/pouya1364/paperwork-desk/issues",
+  "privacyPolicyUrl": "https://github.com/pouya1364/paperwork-desk/blob/main/plugins/paperwork-desk/PRIVACY.md"
+}

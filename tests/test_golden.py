@@ -5,7 +5,7 @@ import sys
 import unittest
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-sys.path.insert(0, os.path.join(ROOT, "skills", "paperwork-desk", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "plugins", "paperwork-desk", "skills", "paperwork-desk", "scripts"))
 import deadlines as D  # noqa: E402
 import redact as R  # noqa: E402
 

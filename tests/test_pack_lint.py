@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from datetime import date
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "skills", "paperwork-desk", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "plugins", "paperwork-desk", "skills", "paperwork-desk", "scripts"))
 import pack_lint as P  # noqa: E402
 
 DE = os.path.join(P.PACKS, "de")

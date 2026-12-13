@@ -4,14 +4,14 @@ Contributions of new country packs, new document types and fixes are welcome thr
 
 ## The one rule: every rule needs an official source
 
-A deadline or legal statement goes into a pack only if you verified it yourself against an **official source**: the law text (an official legal database), a ministry or the authority's own site. Not a blog, not a law firm's article, not memory, not an AI answer. If you cannot verify something, leave it out and list it in `skills/paperwork-desk/references/unverified.md`.
+A deadline or legal statement goes into a pack only if you verified it yourself against an **official source**: the law text (an official legal database), a ministry or the authority's own site. Not a blog, not a law firm's article, not memory, not an AI answer. If you cannot verify something, leave it out and list it in `plugins/paperwork-desk/skills/paperwork-desk/references/unverified.md`.
 
 Every deadline must carry `legal_basis` and `source_url`, and so must every deemed-receipt (`fiction`) and weekend rollover rule. Set `last_verified` (date you checked) and `verified_by` (your handle and the source you checked against).
 
 ## Add a country
 
-1. Copy `skills/paperwork-desk/packs/_template/` to `skills/paperwork-desk/packs/<cc>/` (ISO 3166-1 alpha-2, lowercase).
-2. Fill in `pack.json`: languages, currency, date format, how periods are counted and how they move on weekends/holidays (with the provision), free or low-cost help with URLs, and a `disclaimer.md` in English and the local language. Check the country's rules on legal services first (see `references/legal-framing-de.md` for how Germany was handled) and phrase the disclaimer accordingly.
+1. Copy `plugins/paperwork-desk/skills/paperwork-desk/packs/_template/` to `plugins/paperwork-desk/skills/paperwork-desk/packs/<cc>/` (ISO 3166-1 alpha-2, lowercase).
+2. Fill in `pack.json`: languages, currency, date format, how periods are counted and how they move on weekends/holidays (with the provision), free or low-cost help with URLs, and a `disclaimer.md` in English and the local language. Check the country's rules on legal services first (see `docs/legal-framing-de.md` for how Germany was handled) and phrase the disclaimer accordingly.
 3. `holidays.json`: national holidays and, where holidays differ by region, a full list per region, each with its official source. Rule types: `fixed`, `easter` (offset in days), `wednesday_before`.
 4. Pick the 5 to 8 most common document types. One file per type in `doctypes/<id>.json`, with reply templates in `templates/`.
 5. Add synthetic fixtures (invented names and numbers only) and expected results to `tests/fixtures/golden.json`. Compute the expected dates **by hand** from the law, and write the reasoning in `hand_check`.
@@ -32,9 +32,12 @@ Start events: `receipt`, `service`, `document_date`, `period_end`, `stated_date`
 ## Quality gate (CI-equivalent; run before opening a PR)
 
 ```
-python3 skills/paperwork-desk/scripts/pack_lint.py <cc>
+python3 plugins/paperwork-desk/skills/paperwork-desk/scripts/pack_lint.py <cc>
+python3 tools/build_lite.py            # regenerate the directory edition
 python3 -m unittest discover -s tests
 claude plugin validate .
+claude plugin validate plugins/paperwork-desk
+claude plugin validate plugins/paperwork-desk-lite
 ```
 
 `pack_lint.py` fails when a deadline has no `source_url` or `legal_basis`, a rule type or start event is unknown, a rollover or deemed-receipt rule has no source, `last_verified` is older than 12 months (warns at 9), the disclaimer is missing, a reply template file is missing, or a `refer_to` id is not in `free_help`.

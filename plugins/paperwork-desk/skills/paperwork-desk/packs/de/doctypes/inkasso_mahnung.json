@@ -1,0 +1,57 @@
+{
+  "id": "inkasso_mahnung",
+  "name": "Mahnung or Inkasso letter (payment reminder from a creditor or a debt collection agency)",
+  "recognize": {
+    "phrases": ["Mahnung", "Zahlungserinnerung", "Inkasso", "Forderung", "Hauptforderung", "Inkassokosten", "Verzugszinsen", "letzte Mahnung", "gerichtliches Mahnverfahren"],
+    "sender_types": ["company you have a contract with", "Inkassounternehmen", "lawyer collecting a debt"],
+    "form_numbers": []
+  },
+  "languages_seen": ["de"],
+  "what_it_is": "A private letter asking you to pay. It is not a court document and no court has checked the claim. A debt collection agency must say who the creditor is, what the claim is for and how interest is calculated (§ 13a RDG).",
+  "what_it_wants": "Payment by the date stated in the letter, or a reaction if you dispute the claim.",
+  "typical_consequences_of_ignoring": "The creditor may apply for a court Mahnbescheid or sue, adding costs and interest. A payment date in the letter is the creditor's request, not a statutory deadline, but after a Mahnung you are usually in default (§ 286 Abs. 1 BGB).",
+  "deadlines": [
+    {
+      "name": "zahlungsziel",
+      "label": "Payment date requested in the letter",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "Date set by the sender (not a statutory deadline); default rules: § 286 BGB",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__286.html",
+      "notes": "Only computed if the letter states a date. Missing it is not itself fatal, but costs and interest can grow; reply before it if you dispute the claim.",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Do you know the creditor and the contract? Is the original creditor named?",
+    "Is the reason for the claim stated with contract date or invoice number (§ 13a Abs. 1 Nr. 2 RDG)?",
+    "Main claim, interest and fees listed separately; interest calculation shown.",
+    "Have you already paid or cancelled the contract?",
+    "Could the claim be time-barred (§§ 195, 199 BGB: usually three years from the end of the year it arose)?",
+    "Is the sender a real, registered collection agency or lawyer? Scam letters exist: check contact details independently."
+  ],
+  "common_errors": [
+    "Collection fees higher than the creditor's actual damage.",
+    "Claims for contracts that were cancelled or never concluded (for example subscription traps).",
+    "Payments not credited."
+  ],
+  "documents_to_request": [
+    "Proof of the claim: contract, invoices, statement of account, and proof that the agency acts for the creditor."
+  ],
+  "documents_to_send": [
+    "A written dispute of the claim (if you dispute it), or payment of the undisputed part."
+  ],
+  "reply_options": [
+    {"id": "forderungsnachweis", "label": "Dispute the claim and ask for proof", "template": "forderungsnachweis"},
+    {"id": "ratenzahlung", "label": "Offer to pay in instalments", "template": "ratenzahlung"}
+  ],
+  "refer_to": ["verbraucherzentrale", "beratungshilfe"],
+  "risk_flags": [
+    "Several debts at once or you cannot pay: contact debt advice (Schuldnerberatung) via the Verbraucherzentrale before agreeing to anything.",
+    "Threats of criminal charges, house visits or SCHUFA entries that seem exaggerated: ask the Verbraucherzentrale.",
+    "Do not sign an acknowledgement of debt (Schuldanerkenntnis) without advice."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against gesetze-im-internet.de)"
+}

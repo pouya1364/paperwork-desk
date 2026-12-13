@@ -4,19 +4,21 @@
     "name": "pouya1364",
     "url": "https://github.com/pouya1364"
   },
-  "description": "Paperwork Desk: understand official letters, compute deadlines from verified country rules, see blank reply templates, track deadlines locally.",
+  "description": "Paperwork Desk: understand official letters, deadline rules from verified country sources, blank reply templates.",
   "plugins": [
     {
       "name": "paperwork-desk",
-      "source": "./",
-      "description": "Explains official, financial and contractual letters, computes deadlines from verified country rules (Germany first), explains blank reply templates and keeps a local deadline ledger.",
+      "source": "./plugins/paperwork-desk",
+      "description": "Full edition: explains official letters, computes exact deadlines with local Python scripts from verified country rules (Germany first), redacts identifiers, explains blank reply templates and keeps a local deadline ledger.",
       "category": "productivity",
-      "tags": [
-        "letters",
-        "deadlines",
-        "germany",
-        "life-admin"
-      ]
+      "tags": ["letters", "deadlines", "germany", "life-admin"]
+    },
+    {
+      "name": "paperwork-desk-lite",
+      "source": "./plugins/paperwork-desk-lite",
+      "description": "Directory edition (no code): explains official letters, shows verified deadline rules with sources and explains blank reply templates.",
+      "category": "productivity",
+      "tags": ["letters", "deadlines", "germany", "life-admin"]
     }
   ]
 }
