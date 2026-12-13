@@ -1,0 +1,8 @@
+{
+  "last_verified": "YYYY-MM-DD",
+  "notes": "Rules: fixed (month, day), easter (offset in days from Easter Sunday), wednesday_before (month, day). Every entry group needs an official source_url.",
+  "federal": [
+    {"name": "National holiday", "rule": "fixed", "month": 1, "day": 1, "source_url": "https://example.org/law", "legal_basis": "Act, section"}
+  ],
+  "states": {}
+}

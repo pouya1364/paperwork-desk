@@ -1,0 +1,18 @@
+{
+  "country": "xx",
+  "name": "Country name",
+  "languages": ["xx", "en"],
+  "version": "0.1.0",
+  "last_verified": "YYYY-MM-DD",
+  "maintainers": ["your-github-handle"],
+  "currency": "XXX",
+  "date_format": "DD.MM.YYYY",
+  "holiday_file": "holidays.json",
+  "weekend_rule": ["saturday", "sunday"],
+  "deadline_rollover": "Describe, with the provision, what happens when a period ends on a weekend or holiday.",
+  "period_counting": "Describe how periods are counted (is the event day counted? how do month periods end?).",
+  "disclaimer_key": "disclaimer",
+  "free_help": [
+    {"id": "example_help", "name": "Free advice organisation", "topics": ["topic"], "cost": "free", "url": "https://example.org/"}
+  ]
+}

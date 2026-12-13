@@ -1,0 +1,32 @@
+{
+  "id": "example_notice",
+  "name": "Example notice (replace)",
+  "recognize": {"phrases": ["phrase on the letter"], "sender_types": ["authority"], "form_numbers": []},
+  "languages_seen": ["xx"],
+  "what_it_is": "Plain-language description.",
+  "what_it_wants": "What the recipient is asked to do.",
+  "typical_consequences_of_ignoring": "What happens if nothing is done.",
+  "deadlines": [
+    {
+      "name": "objection",
+      "label": "Objection must arrive by",
+      "start_event": "receipt",
+      "rule": "months",
+      "amount": 1,
+      "rollover": {"type": "next_working_day", "legal_basis": "Act, section", "source_url": "https://example.org/law"},
+      "legal_basis": "Act, section",
+      "source_url": "https://example.org/law",
+      "notes": "Anything that changes the period.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": ["Thing to verify in the document."],
+  "common_errors": ["Typical mistake by the sender."],
+  "documents_to_request": ["Document to ask for."],
+  "documents_to_send": ["Document to send."],
+  "reply_options": [{"id": "objection", "label": "Objection", "template": "objection"}],
+  "refer_to": ["example_help"],
+  "risk_flags": ["Situation where professional help is needed before acting."],
+  "last_verified": "YYYY-MM-DD",
+  "verified_by": "your-github-handle (against <official source>)"
+}

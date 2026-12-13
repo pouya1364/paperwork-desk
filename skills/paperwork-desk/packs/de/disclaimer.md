@@ -1,0 +1,5 @@
+# Disclaimer (Germany)
+
+**English:** This is general information to help you understand your letter and prepare your own reply. It is not legal, tax or financial advice, and it does not check your individual case. Deadlines are computed from the dates you gave and the general rules cited; check them against the letter itself (the date on the envelope, the Rechtsbehelfsbelehrung). If a lot is at stake, or the matter involves a court, eviction, enforcement or a criminal charge, get advice from a lawyer or one of the advice services listed.
+
+**Deutsch:** Dies ist eine allgemeine Information, die Ihnen hilft, Ihr Schreiben zu verstehen und eine eigene Antwort vorzubereiten. Sie ist keine Rechts-, Steuer- oder Finanzberatung und keine Prüfung Ihres Einzelfalls. Die Fristen sind aus den von Ihnen genannten Daten und den zitierten allgemeinen Regeln berechnet; prüfen Sie sie anhand des Schreibens selbst (Datum auf dem Umschlag, Rechtsbehelfsbelehrung). Wenn viel auf dem Spiel steht oder es um ein Gericht, eine Räumung, eine Vollstreckung oder ein Strafverfahren geht, lassen Sie sich von einer Anwältin, einem Anwalt oder einer der genannten Beratungsstellen beraten.
