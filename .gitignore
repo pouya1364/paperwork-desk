@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+paperwork-desk-ledger.json
+*.ics
+*.tmp
+graphify-out/
