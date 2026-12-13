@@ -1,10 +1,10 @@
 ---
 name: paperwork-desk
 description: >-
-  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, Nebenkostenabrechnung), computes deadlines by script from verified rules with sources, shows blank reply templates, tracks deadlines. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "help me reply to", "check my contract", "track my deadlines". Not advice.
+  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanslag, aanmaning), computes deadlines by script from verified, sourced rules, shows blank reply templates, tracks deadlines. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "help me reply to", "check my contract", "track my deadlines". Not advice.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Paperwork desk
@@ -17,15 +17,15 @@ Help a person understand one document: what it says, what it wants, by when, and
 
 1. **Intake.** Read the attachment (PDF, photo, pasted text). If a scan is unreadable, say which parts and ask for a better photo or the key lines typed out. Identify: country, document type, sender, document date, and **date of receipt** (or for court and fine notices, the delivery date written on the envelope). If the receipt date is unknown, ask once; if still unknown, use a range (see failure modes).
 2. **Redact.** Before quoting or saving anything, put the text through `python3 SKILL_DIR/scripts/redact.py <file>` (or pipe stdin). Work from the redacted text from then on, and never repeat raw IBANs, tax IDs, insurance or ID numbers back. Never save the document or its text to disk; if you must pass text to the script via a file, use a temp file and delete it right after.
-3. **Classify.** List doctypes with `python3 SKILL_DIR/scripts/deadlines.py --country de --list-doctypes`, then read only the one matching `packs/<cc>/doctypes/<id>.json` (match its `recognize` phrases and sender types). Read `packs/<cc>/pack.json` for free help and the disclaimer. Do not load other packs or doctypes.
+3. **Classify.** List doctypes with `python3 SKILL_DIR/scripts/deadlines.py --country <cc> --list-doctypes`, then read only the one matching `packs/<cc>/doctypes/<id>.json` (match its `recognize` phrases and sender types). Read `packs/<cc>/pack.json` for free help and the disclaimer. Do not load other packs or doctypes.
 4. **Explain** in the user's language, following `references/explain-style.md`: what it is, what it wants, what happens if ignored. Keep official terms in the original language with a translation, e.g. "Einspruch (objection)".
 5. **Extract** amounts, dates, reference numbers (redacted placeholders), and obligations into a short table.
 6. **Compute deadlines with the script.** Never compute or guess a legal deadline yourself.
-   `python3 SKILL_DIR/scripts/deadlines.py --country de --doctype <id> --state <BE|...> --document-date YYYY-MM-DD [--receipt | --service | --receipt-earliest/--receipt-latest | --period-end | --stated-date | --tenancy-start YYYY-MM-DD]`
+   `python3 SKILL_DIR/scripts/deadlines.py --country <cc> --doctype <id> [--state <BE|...>] --document-date YYYY-MM-DD [--receipt | --service | --receipt-earliest/--receipt-latest | --period-end | --stated-date | --tenancy-start YYYY-MM-DD]`
    Present each date with its legal basis, source link and the "how" lines, plus every warning and note. If a deadline says NOT COMPUTED, ask for the missing input. If the letter itself states a different date, show both and state the general rule: the earlier date is the safe one.
 7. **Checklist.** From the doctype: points people commonly check in this kind of letter (`check_list`, `common_errors`), documents that can be requested, documents usually sent with a reply. Present them as general points ("the law also provides file access, § 49 OWiG"), never as suggestions ("you may want to", "worth", "I recommend").
 8. **Reply options and blank template** (only if the user asks how to reply): list the `reply_options` with their legal basis. Show the matching template from `packs/<cc>/templates/` **unchanged, with its placeholders**, and explain what each part is for and where such information is usually found on a letter, following `references/draft-style.md`. Do not fill the template or map its placeholders to the user's values: never write `[Aktenzeichen] → 501.98765.4` or name the recipient, date or amount from their letter next to a placeholder; describe the placeholder in general terms only ("[Aktenzeichen]: the reference number, usually near the top of the notice"). Do not write the reasons, do not comment on which optional lines suit their case, and do not say which option to choose. The user completes, signs and sends it themselves or with an adviser.
-9. **Ledger** (only when the user asks for it or accepts an offer): `python3 SKILL_DIR/scripts/ledger.py --ledger <path> add --title "<short label>" --deadline YYYY-MM-DD --deadline-name <name> --doctype <id> --country de --sender-category <cat> --amount-category <cat>`. Ask where to keep the ledger (a folder of their choice); never put document text in the title. `list` shows days left; `ics --out <file>` exports a calendar file.
+9. **Ledger** (only when the user asks for it or accepts an offer): `python3 SKILL_DIR/scripts/ledger.py --ledger <path> add --title "<short label>" --deadline YYYY-MM-DD --deadline-name <name> --doctype <id> --country <cc> --sender-category <cat> --amount-category <cat>`. Ask where to keep the ledger (a folder of their choice); never put document text in the title. `list` shows days left; `ics --out <file>` exports a calendar file.
 10. **Close** with the pack disclaimer (it says the explanation was produced with AI) (`packs/<cc>/<disclaimer_key>.md`, in the user's language) and the matching free-help contacts (`refer_to`).
 
 ## Generic mode (no pack for the country, or doctype unknown)
@@ -73,4 +73,4 @@ Output: explanation, amounts and the date printed in the letter, questions for t
 - Information about what a document says and what the general rules are, applied by a script to the dates the user gives. Not an assessment of whether the user will win, owes the money, or should object.
 - Never fill in, send, upload, file or sign a document for the user. This holds even when the user asks you to write their letter: explain that the skill shows blank templates only, and name free help that can assist. Never contact anyone. All scripts run locally without network access.
 - Never invent law. If a rule is not in the pack, say it is not covered (`references/unverified.md` lists known gaps).
-- Reply in the user's language; keep official German terms with a translation. Tone: calm, concrete, no alarmism, no false reassurance.
+- Reply in the user's language; keep official terms in the original language with a translation. Tone: calm, concrete, no alarmism, no false reassurance.

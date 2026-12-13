@@ -8,7 +8,7 @@ The placeholder-to-original mapping stays in memory and is never written anywher
   python3 redact.py --skip phone,email < letter.txt
   python3 redact.py --list
 
-Categories: iban, card, tax_id_de, tax_number_de, svnr_de, bg_number_de, kvnr_de, ssn_us, id_document, phone, email.
+Categories: iban, card, tax_id_de, tax_number_de, svnr_de, bg_number_de, kvnr_de, bsn_nl, ssn_us, id_document, phone, email.
 """
 import argparse
 import re
@@ -48,6 +48,14 @@ def tax_id_de_ok(s):
     return (0 if check == 10 else check) == int(d[10])
 
 
+def bsn_nl_ok(s):
+    """Dutch citizen service number: 9 digits passing the eleven test (weights 9..2, last digit -1)."""
+    d = [int(c) for c in re.sub(r"\D", "", s)]
+    if len(d) != 9 or not any(d):
+        return False
+    return (sum(w * x for w, x in zip(range(9, 1, -1), d)) - d[8]) % 11 == 0
+
+
 # (category, compiled regex, optional validator). Order matters: specific before generic.
 PATTERNS = [
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), None),
@@ -58,6 +66,8 @@ PATTERNS = [
     ("svnr_de", re.compile(r"\b\d{2} ?\d{6} ?[A-Z] ?\d{3}\b"), None),
     ("bg_number_de", re.compile(r"\b\d{5}//\d{7}\b"), None),  # Jobcenter Bedarfsgemeinschaft number
     ("kvnr_de", re.compile(r"\b[A-Z]\d{9}\b"), None),
+    # Also catches the BSN at the start of a Dutch tax assessment number (1234.56.789.H.01).
+    ("bsn_nl", re.compile(r"\b\d{4}[ .]?\d{2}[ .]?\d{3}\b"), bsn_nl_ok),
     ("ssn_us", re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b"), None),
     # Passport / ID card numbers look like ordinary codes, so only mask them after a keyword.
     ("id_document", re.compile(

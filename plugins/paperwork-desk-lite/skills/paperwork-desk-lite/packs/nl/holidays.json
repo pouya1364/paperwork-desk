@@ -1,0 +1,65 @@
+{
+  "last_verified": "2026-12-13",
+  "notes": "Generally recognised public holidays for statutory periods, from art. 3 Algemene termijnenwet: the national list applies everywhere in the Netherlands (no regional holidays). Good Friday counts for this law (art. 3 lid 2) and 5 May counts every year. Koningsdag is 27 April (Besluit vaststelling en aanduiding zevenentwintigste april als Koningsdag, art. 1); the decree makes exceptions for Sundays, and the day used instead is then a Saturday, which never counts as a working day, so the calculation is the same. Days designated by a separate decree under art. 3 lid 3 are not included.",
+  "federal": [
+    {
+      "name": "Nieuwjaarsdag",
+      "rule": "fixed",
+      "month": 1,
+      "day": 1,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    },
+    {
+      "name": "Goede Vrijdag",
+      "rule": "easter",
+      "offset": -2,
+      "legal_basis": "art. 3 lid 2 Algemene termijnenwet"
+    },
+    {
+      "name": "Tweede Paasdag",
+      "rule": "easter",
+      "offset": 1,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    },
+    {
+      "name": "Koningsdag",
+      "rule": "fixed",
+      "month": 4,
+      "day": 27,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet; art. 1 Besluit vaststelling en aanduiding zevenentwintigste april als Koningsdag"
+    },
+    {
+      "name": "Bevrijdingsdag (5 mei)",
+      "rule": "fixed",
+      "month": 5,
+      "day": 5,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    },
+    {
+      "name": "Hemelvaartsdag",
+      "rule": "easter",
+      "offset": 39,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    },
+    {
+      "name": "Tweede Pinksterdag",
+      "rule": "easter",
+      "offset": 50,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    },
+    {
+      "name": "Eerste Kerstdag",
+      "rule": "fixed",
+      "month": 12,
+      "day": 25,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    },
+    {
+      "name": "Tweede Kerstdag",
+      "rule": "fixed",
+      "month": 12,
+      "day": 26,
+      "legal_basis": "art. 3 lid 1 Algemene termijnenwet"
+    }
+  ]
+}

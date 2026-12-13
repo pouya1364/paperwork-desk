@@ -1,0 +1,90 @@
+{
+  "id": "toeslagen_beschikking",
+  "name": "Beschikking van Dienst Toeslagen (decision on an allowance: zorgtoeslag, huurtoeslag, kinderopvangtoeslag, kindgebonden budget)",
+  "recognize": {
+    "phrases": [
+      "Dienst Toeslagen",
+      "toeslag",
+      "zorgtoeslag",
+      "huurtoeslag",
+      "kinderopvangtoeslag",
+      "kindgebonden budget",
+      "voorschot",
+      "definitieve berekening",
+      "terugbetalen"
+    ],
+    "sender_types": [
+      "Dienst Toeslagen",
+      "Belastingdienst/Toeslagen"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "nl"
+  ],
+  "what_it_is": "A decision on an income-related allowance: an advance (voorschot), a change, or the final calculation for a year, often with an amount to pay back or to receive.",
+  "what_it_wants": "Check the income and household data it is based on. Pay back any amount due as stated, or receive the amount. If it is wrong you can object (bezwaar) within six weeks.",
+  "typical_consequences_of_ignoring": "After six weeks the decision is final. Amounts to pay back are collected, and wrong data can carry over into the next year's advances. An objection does not suspend the decision (art. 6:16 Awb).",
+  "deadlines": [
+    {
+      "name": "bezwaar",
+      "label": "Bezwaar (objection) must reach Dienst Toeslagen by",
+      "start_event": "document_date",
+      "rule": "weeks",
+      "amount": 6,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "art. 1 lid 1 Algemene termijnenwet"
+      },
+      "legal_basis": "art. 6:7 and 6:8 lid 1 Awb",
+      "notes": "The six weeks start on the day after the decision was sent (art. 6:8 lid 1 and art. 3:41 Awb). The date on the decision is used as the safe (earlier) start. A posted objection is on time if posted before the end and received within a week after it (art. 6:9 lid 2 Awb). A late objection can still be accepted if the delay is excusable (art. 6:11 Awb).",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The income used (yours and your partner's) matches your real income for that year.",
+    "Household data: partner, co-residents, children, and the dates they lived with you.",
+    "For huurtoeslag: rent and service costs; for kinderopvangtoeslag: hours and hourly rate.",
+    "Whether this is an advance, a change or the final calculation, and for which year.",
+    "The amount to pay back or to receive, and how and when it is paid."
+  ],
+  "common_errors": [
+    "An estimated income that is too high or too low.",
+    "A partner or co-resident counted for the wrong months.",
+    "A change reported earlier was not processed.",
+    "Advances and the final calculation for the same year do not match."
+  ],
+  "documents_to_request": [
+    "A calculation showing the income and household data used.",
+    "The case documents (available for inspection before a hearing, art. 7:4 Awb)."
+  ],
+  "documents_to_send": [
+    "Your objection, signed, with name, address, date, a description of the decision and your reasons (art. 6:5 Awb).",
+    "Proof of income, rent, childcare hours or household changes."
+  ],
+  "reply_options": [
+    {
+      "id": "bezwaar",
+      "label": "Objection (bezwaar), art. 6:7 Awb",
+      "template": "bezwaarschrift"
+    },
+    {
+      "id": "betalingsregeling",
+      "label": "Request for a payment arrangement for an amount to pay back",
+      "template": "betalingsregeling"
+    }
+  ],
+  "refer_to": [
+    "juridisch_loket",
+    "geldfit",
+    "nationale_ombudsman"
+  ],
+  "risk_flags": [
+    "A large amount to pay back, or several years at once.",
+    "Allowances stopped entirely, or no money left for rent or food.",
+    "Any mention of fraud or intent.",
+    "The deadline is very close or already passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official law texts, version in force on 2026-12-13)"
+}

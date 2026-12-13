@@ -1,0 +1,97 @@
+{
+  "id": "cjib_verkeersboete",
+  "name": "Verkeersboete onder de Wet Mulder (CJIB traffic fine decision, for example speeding or parking on the motorway)",
+  "recognize": {
+    "phrases": [
+      "CJIB",
+      "Centraal Justitieel Incassobureau",
+      "beschikking",
+      "administratieve sanctie",
+      "Wet administratiefrechtelijke handhaving verkeersvoorschriften",
+      "WAHV",
+      "beschikkingsnummer",
+      "kenteken",
+      "officier van justitie"
+    ],
+    "sender_types": [
+      "CJIB",
+      "Centraal Justitieel Incassobureau"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "nl"
+  ],
+  "what_it_is": "An administrative traffic fine (administratieve sanctie) under the Wet Mulder, sent to the driver or the registered keeper of the vehicle. It is a dated decision (art. 4 lid 1 WAHV), not a criminal conviction. If the driver was not identified on the spot, the fine is imposed on the person in whose name the registration was recorded at the time (art. 5 lid 1 WAHV).",
+  "what_it_wants": "Pay the fine and administration costs by the date printed on the decision, or appeal (beroep) to the officier van justitie within six weeks.",
+  "typical_consequences_of_ignoring": "The fine is increased by fifty percent by law if it is not paid on time (art. 23 lid 3 WAHV), with further increases and collection from wages, benefits or a bank account possible later (art. 27 WAHV).",
+  "deadlines": [
+    {
+      "name": "beroep_ovj",
+      "label": "Beroep (appeal) must reach the officier van justitie by",
+      "start_event": "document_date",
+      "rule": "weeks",
+      "amount": 6,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "art. 1 lid 1 Algemene termijnenwet"
+      },
+      "legal_basis": "art. 6 lid 1 WAHV; art. 6:7 and 6:8 Awb",
+      "notes": "The six weeks start on the day after the decision was sent (art. 6:8 Awb; the decision is announced by sending it, art. 4 lid 2 WAHV). The date on the decision is used as the safe (earlier) start. Besides the usual contents, the appeal states the date and place of birth, the bank account number if any, and the beschikkingsnummer (art. 6 lid 2 WAHV). A posted appeal is on time if posted before the end and received within a week after it (art. 6:9 lid 2 Awb). For a later appeal to the kantonrechter, security must be paid (at most € 225 plus administration costs) within two weeks of being told to (art. 11 WAHV).",
+      "can_be_extended": false
+    },
+    {
+      "name": "betaling",
+      "label": "Payment date printed on the decision",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "art. 4 lid 5 and art. 23 WAHV",
+      "notes": "The decision states the last day for payment (art. 4 lid 5 WAHV). If the amount is not paid in time, the fine is increased by fifty percent by law (art. 23 lid 3). For fines of at least € 225 the minister can allow deferral or instalments (art. 23 lid 2).",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Date, time and place of the offence, and the registration number (kenteken), are correct.",
+    "The offence described matches what happened and the amount matches the offence code.",
+    "If the fine was imposed on you as the registered keeper (art. 5 lid 1 WAHV): the law lists when the officier van justitie annuls it: the vehicle was used against your will and you could not reasonably prevent it, a written business rental of at most three months shows who rented it, or a vrijwaringsbewijs or Kentekenreglement statement shows you were not owner or keeper at the time (art. 8 WAHV). Not having been the driver is not one of these grounds by itself.",
+    "The decision was sent within four months after the offence, or after the keeper's details became known (art. 4 lid 2 WAHV).",
+    "The payment date and the beschikkingsnummer printed on the decision."
+  ],
+  "common_errors": [
+    "Wrong registration number or a misread number plate.",
+    "The vehicle was sold or registered to someone else on the date of the offence.",
+    "Signs or road markings were missing or unclear.",
+    "A second decision for the same offence."
+  ],
+  "documents_to_request": [
+    "The photos and measurement data the decision is based on.",
+    "The case documents, which can be inspected once an appeal is before the kantonrechter (art. 11 lid 5 WAHV)."
+  ],
+  "documents_to_send": [
+    "Your appeal, signed, with name, address, date, a description of the decision and your reasons (art. 6:5 Awb), plus date and place of birth, bank account number and beschikkingsnummer (art. 6 lid 2 WAHV).",
+    "Proof for your reasons, for example photos of the location; in the cases of art. 8 WAHV, the rental contract, the vrijwaringsbewijs or evidence that the vehicle was used against your will."
+  ],
+  "reply_options": [
+    {
+      "id": "beroep",
+      "label": "Appeal (beroep) to the officier van justitie, art. 6 WAHV",
+      "template": "beroep_wahv"
+    },
+    {
+      "id": "betalingsregeling",
+      "label": "Request for deferral or instalments, for fines of at least € 225 (art. 23 lid 2 WAHV)",
+      "template": "betalingsregeling"
+    }
+  ],
+  "refer_to": [
+    "juridisch_loket"
+  ],
+  "risk_flags": [
+    "A driving ban, a criminal case or a summons to court instead of an administrative fine.",
+    "Collection from wages, benefits or a bank account has already started.",
+    "The deadline is very close or already passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official law texts, version in force on 2026-12-13)"
+}

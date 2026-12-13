@@ -1,0 +1,77 @@
+{
+  "id": "belastingaanslag",
+  "name": "Aanslag van de Belastingdienst (tax assessment, for example inkomstenbelasting)",
+  "recognize": {
+    "phrases": ["aanslag", "aanslagbiljet", "Belastingdienst", "inkomstenbelasting", "dagtekening", "aanslagnummer", "bezwaar maken", "te betalen"],
+    "sender_types": ["Belastingdienst", "inspecteur", "ontvanger"],
+    "form_numbers": []
+  },
+  "languages_seen": ["nl"],
+  "what_it_is": "The tax authority's decision on how much tax you owe for a year, or how much you get back. It is a decision you can object to (bezwaar); after the objection period it becomes final.",
+  "what_it_wants": "Pay any amount due by the date on the assessment, or receive a refund. Nothing to do if it matches your return. If it is wrong you can object (bezwaar) to the inspecteur within six weeks.",
+  "typical_consequences_of_ignoring": "After six weeks the assessment is final and hard to change. Unpaid amounts can be collected by force (dwanginvordering), with extra costs. An objection does not stop the payment obligation (art. 9 lid 12 Invorderingswet 1990).",
+  "deadlines": [
+    {
+      "name": "bezwaar",
+      "label": "Bezwaar (objection) must reach the inspecteur by",
+      "start_event": "document_date",
+      "rule": "weeks",
+      "amount": 6,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "art. 1 lid 1 Algemene termijnenwet",
+        "source_url": "https://wetten.overheid.nl/jci1.3:c:BWBR0002448&artikel=1"
+      },
+      "legal_basis": "art. 6:7 Awb; art. 22j onderdeel a AWR",
+      "source_url": "https://wetten.overheid.nl/jci1.3:c:BWBR0002320&artikel=22j",
+      "notes": "The six weeks start on the day after the date on the assessment (dagtekening), unless that date is before the day it was sent; then they start later, so a date computed from the dagtekening is the safe (earlier) one (art. 22j AWR). A posted objection is on time if it was posted before the end and arrives within a week after it (art. 6:9 lid 2 Awb). A late objection can still be accepted if the delay is excusable (art. 6:11 Awb).",
+      "can_be_extended": false
+    },
+    {
+      "name": "betaling",
+      "label": "Payment date stated on the assessment",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "art. 9 Invorderingswet 1990",
+      "source_url": "https://wetten.overheid.nl/jci1.3:c:BWBR0004770&artikel=9",
+      "notes": "By law a final assessment is payable six weeks after its date, an additional assessment (navorderingsaanslag) one month after, a supplementary assessment (naheffingsaanslag) fourteen days after, and a provisional assessment in monthly instalments (art. 9 leden 1, 2 and 5). The Algemene termijnenwet does not apply to these payment periods (art. 9 lid 10). Use the date or instalments printed on the assessment. Objecting does not stop the payment obligation (art. 9 lid 12); the ontvanger can grant a deferral (uitstel van betaling, art. 25 lid 1).",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Name, citizen service number and year are yours and correct.",
+    "Compare each amount with your tax return: income, deductions, allowances.",
+    "Read the explanation: this is where the inspecteur says what was changed compared with your return.",
+    "Check the kind of assessment (voorlopige, definitieve, navorderings- or naheffingsaanslag): it decides how and when payment is due.",
+    "Check the amount to pay or to receive and the payment date or instalments.",
+    "Check the date on the assessment (dagtekening): the objection period counts from the day after it."
+  ],
+  "common_errors": [
+    "Deductions from the return were not taken over or were cut without explanation.",
+    "Income was counted twice, or a benefit was counted as income by mistake.",
+    "An estimated assessment because the return was not received.",
+    "Wrong partner or household data."
+  ],
+  "documents_to_request": [
+    "A written explanation of each change compared with your return.",
+    "The documents the inspecteur relied on (the case file is available for inspection before a hearing, art. 7:4 Awb)."
+  ],
+  "documents_to_send": [
+    "Your objection, signed, with your name and address, the date, a description of the assessment (for example the aanslagnummer) and your reasons (art. 6:5 Awb).",
+    "Proof for any deduction that was not accepted."
+  ],
+  "reply_options": [
+    {"id": "bezwaar", "label": "Objection (bezwaar) to the inspecteur, art. 6:7 Awb", "template": "bezwaar_belastingaanslag"},
+    {"id": "uitstel", "label": "Request for deferral of payment or a payment arrangement (art. 25 lid 1 Invorderingswet 1990)", "template": "betalingsregeling"}
+  ],
+  "refer_to": ["juridisch_loket", "geldfit"],
+  "risk_flags": [
+    "A large back-payment, an additional assessment after an audit, or a penalty (vergrijpboete).",
+    "Any mention of a criminal investigation (FIOD): stop and get a tax adviser or lawyer.",
+    "Business, self-employment or foreign income.",
+    "The deadline is very close or already passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official law texts, version in force on 2026-12-13)"
+}

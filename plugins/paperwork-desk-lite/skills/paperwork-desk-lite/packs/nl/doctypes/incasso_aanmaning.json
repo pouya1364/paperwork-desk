@@ -1,0 +1,88 @@
+{
+  "id": "incasso_aanmaning",
+  "name": "Aanmaning of incassobrief (payment reminder or debt collection letter, including the 14-day letter)",
+  "recognize": {
+    "phrases": [
+      "aanmaning",
+      "herinnering",
+      "incasso",
+      "incassokosten",
+      "veertien dagen",
+      "14 dagen",
+      "wettelijke rente",
+      "openstaand bedrag",
+      "deurwaarder"
+    ],
+    "sender_types": [
+      "incassobureau",
+      "deurwaarderskantoor",
+      "creditor"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "nl"
+  ],
+  "what_it_is": "A private reminder or collection letter from a company or a collection agency. It is not a court decision. For consumers, collection costs can only be charged after a reminder giving fourteen days to pay that states the costs that will follow (art. 6:96 lid 6 BW).",
+  "what_it_wants": "Pay the amount, or respond if you dispute it. If it is the fourteen-day letter, paying the main amount within the fourteen days avoids the collection costs.",
+  "typical_consequences_of_ignoring": "Collection costs within the legal maximum and statutory interest (art. 6:119 BW) can be added, and the creditor can go to court. Only a court decision allows seizure of wages or goods.",
+  "deadlines": [
+    {
+      "name": "betaaltermijn",
+      "label": "Fourteen-day period of the reminder ends on",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 14,
+      "rollover": "none",
+      "legal_basis": "art. 6:96 lid 6 BW",
+      "notes": "The fourteen days begin on the day after the reminder (art. 6:96 lid 6 BW); this calculation counts from the date on the letter and does not move a weekend or holiday end, so the date shown is the safe (earliest) one. Applies to consumers. Collection costs are capped by the Besluit vergoeding voor buitengerechtelijke incassokosten (art. 2): 15% of the first € 2,500 of the principal, 10% of the next € 2,500, 5% of the next € 5,000, 1% of the next € 190,000, 0.5% above that, at least € 40 and at most € 6,775, plus VAT only if the creditor cannot reclaim it and says so. If the letter states a later payment date, that is the sender's own date.",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Who the original creditor is, and what the claim is for (contract, invoice number, period).",
+    "Whether you already paid or disputed it.",
+    "The principal amount, separate from interest and collection costs.",
+    "Whether the collection costs stay within the legal maximum for the principal amount (art. 2 Besluit vergoeding voor buitengerechtelijke incassokosten).",
+    "Whether an earlier reminder gave fourteen days to pay and named the costs (art. 6:96 lid 6 BW); without it, collection costs cannot be charged to a consumer.",
+    "How old the claim is: claims for performance of a contract prescribe after five years from the day after they became due (art. 3:307 BW), unless the period was interrupted."
+  ],
+  "common_errors": [
+    "Collection costs above the legal maximum, or charged without a correct fourteen-day letter.",
+    "Payments already made not deducted.",
+    "Costs charged twice, by the creditor and by the agency.",
+    "A claim for a contract that was cancelled."
+  ],
+  "documents_to_request": [
+    "A specification: original invoice, principal, interest, costs, payments received.",
+    "The contract or order the claim is based on.",
+    "If an agency writes: proof that it acts for the creditor."
+  ],
+  "documents_to_send": [
+    "A written dispute or request for specification, sent so that you can prove when it arrived.",
+    "Proof of payment or of cancellation."
+  ],
+  "reply_options": [
+    {
+      "id": "specificatie",
+      "label": "Dispute the claim or ask for a specification",
+      "template": "incasso_specificatie"
+    },
+    {
+      "id": "betalingsregeling",
+      "label": "Offer to pay in instalments",
+      "template": "betalingsregeling"
+    }
+  ],
+  "refer_to": [
+    "geldfit",
+    "juridisch_loket"
+  ],
+  "risk_flags": [
+    "A court summons (dagvaarding) or a bailiff's (deurwaarder) letter announcing seizure.",
+    "Several debts at once, or no money left for rent or food.",
+    "The letter threatens criminal charges or contacting your employer."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official law texts, version in force on 2026-12-13)"
+}

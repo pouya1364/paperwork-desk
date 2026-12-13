@@ -1,0 +1,53 @@
+{
+  "id": "dagvaarding_kantonrechter",
+  "name": "Dagvaarding voor de kantonrechter (court summons in a civil case before the kantonrechter, for example a debt or rent claim)",
+  "recognize": {
+    "phrases": ["dagvaarding", "exploot", "kantonrechter", "rechtbank", "roldatum", "verstek", "eiser", "gedaagde", "deurwaarder"],
+    "sender_types": ["gerechtsdeurwaarder", "rechtbank, sector kanton"],
+    "form_numbers": []
+  },
+  "languages_seen": ["nl"],
+  "what_it_is": "A summons served by a bailiff (deurwaarder) starting a court case against you. It states the claim, the court, the date you must appear (roldatum) and what happens if you do not (art. 111 Rv).",
+  "what_it_wants": "Respond to the court by the roldatum: in person or through a representative, in writing before that date or orally at the hearing (art. 79, 80 and 82 Rv).",
+  "typical_consequences_of_ignoring": "If you do not appear, the court gives judgment in default (verstek) and grants the claim unless it seems unlawful or unfounded (art. 139 Rv). The judgment can then be enforced, for example by seizure.",
+  "deadlines": [
+    {
+      "name": "roldatum",
+      "label": "Date to appear or respond to the court (roldatum), as stated in the summons",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "art. 111 lid 2 onder f Rv",
+      "source_url": "https://wetten.overheid.nl/jci1.3:c:BWBR0001827&artikel=111",
+      "notes": "The summons must state the roldatum and, if there is a hearing, its time (art. 111 lid 2 onder f Rv), at least one week after the summons (art. 114 Rv). Before the kantonrechter you may act in person (art. 79 lid 1 Rv), or be assisted or represented by someone you authorise (art. 80 lid 1 Rv). A written answer is filed at the court registry before the roldatum, or given orally at the hearing (art. 82 Rv). If judgment was given in default, an opposition (verzet) is possible, generally within four weeks after the judgment was served on you in person (art. 143 Rv).",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The court and the address of the hearing location.",
+    "The roldatum and, if a hearing takes place, the time.",
+    "The claim: amount, principal, interest, costs, and what it is based on.",
+    "Who the claimant is and who represents them.",
+    "Whether a court fee (griffierecht) will be charged when you respond, and by when (art. 111 lid 2 onder k Rv)."
+  ],
+  "common_errors": [
+    "The claim includes costs or interest that were not owed.",
+    "Payments already made are missing.",
+    "The claim is old or was already settled."
+  ],
+  "documents_to_request": [
+    "The documents the claim is based on (contract, invoices, reminders)."
+  ],
+  "documents_to_send": [
+    "Your answer to the court (written before the roldatum, or orally at the hearing), with proof."
+  ],
+  "reply_options": [],
+  "refer_to": ["juridisch_loket"],
+  "risk_flags": [
+    "Any summons: this is a court case; get advice now.",
+    "Eviction (ontruiming) or termination of a tenancy is claimed.",
+    "The roldatum is within a few days or already passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official law texts, version in force on 2026-12-13)"
+}

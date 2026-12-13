@@ -1,10 +1,10 @@
 ---
 name: paperwork-desk-lite
 description: >-
-  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, Nebenkostenabrechnung) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
+  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanslag, aanmaning) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Paperwork desk (lite)
@@ -73,4 +73,4 @@ Output: explanation, amounts and the date printed in the letter, questions for t
 - Information about what a document says and what the general rules are. Not an assessment of whether the user will win, owes the money, or should object.
 - Never fill in, send, file or sign a document for the user, even when asked; never contact anyone; never compute a deadline date.
 - Never invent law. If a rule is not in the pack, say it is not covered (`references/unverified.md` lists known gaps).
-- Reply in the user's language; keep official German terms with a translation. Tone: calm, concrete, no alarmism, no false reassurance.
+- Reply in the user's language; keep official terms in the original language with a translation. Tone: calm, concrete, no alarmism, no false reassurance.

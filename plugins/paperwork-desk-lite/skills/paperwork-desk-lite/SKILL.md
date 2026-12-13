@@ -1,10 +1,10 @@
 ---
 name: paperwork-desk-lite
 description: >-
-  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, Nebenkostenabrechnung) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
+  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanslag, aanmaning) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Paperwork desk (lite)
@@ -23,6 +23,12 @@ Help a person understand one document: what it says, what it wants, which deadli
 - `de/sozialbescheid`: Bescheid from a social insurance or benefits body (gesetzliche Krankenkasse, Jobcenter, Agentur für Arbeit, Deutsche Rentenversicherung, Pflegekasse). Look for: Bescheid, Widerspruch, Rechtsbehelfsbelehrung, Bürgergeld.
 - `de/steuerbescheid`: Steuerbescheid (tax assessment notice from the Finanzamt). Look for: Bescheid für, Einkommensteuer, Festsetzung, Erläuterungen zur Festsetzung.
 - `de/vollstreckungsbescheid`: Vollstreckungsbescheid (enforcement order after a Mahnbescheid). Look for: Vollstreckungsbescheid, Einspruch, Zwangsvollstreckung, Mahngericht.
+- `nl/belastingaanslag`: Aanslag van de Belastingdienst (tax assessment, for example inkomstenbelasting). Look for: aanslag, aanslagbiljet, Belastingdienst, inkomstenbelasting.
+- `nl/bestuursbesluit`: Besluit van een overheidsorgaan (decision of a government body: UWV, SVB, gemeente, DUO, CAK). Look for: besluit, beschikking, bezwaar maken, binnen zes weken.
+- `nl/cjib_verkeersboete`: Verkeersboete onder de Wet Mulder (CJIB traffic fine decision, for example speeding or parking on the motorway). Look for: CJIB, Centraal Justitieel Incassobureau, beschikking, administratieve sanctie.
+- `nl/dagvaarding_kantonrechter`: Dagvaarding voor de kantonrechter (court summons in a civil case before the kantonrechter, for example a debt or rent claim). Look for: dagvaarding, exploot, kantonrechter, rechtbank.
+- `nl/incasso_aanmaning`: Aanmaning of incassobrief (payment reminder or debt collection letter, including the 14-day letter). Look for: aanmaning, herinnering, incasso, incassokosten.
+- `nl/toeslagen_beschikking`: Beschikking van Dienst Toeslagen (decision on an allowance: zorgtoeslag, huurtoeslag, kinderopvangtoeslag, kindgebonden budget). Look for: Dienst Toeslagen, toeslag, zorgtoeslag, huurtoeslag.
 
 ## Flow
 
@@ -80,4 +86,4 @@ Output: explanation, amounts and the date printed in the letter, questions for t
 - Information about what a document says and what the general rules are. Not an assessment of whether the user will win, owes the money, or should object.
 - Never fill in, send, file or sign a document for the user, even when asked; never contact anyone; never compute a deadline date.
 - Never invent law. If a rule is not in the pack, say it is not covered (`references/unverified.md` lists known gaps).
-- Reply in the user's language; keep official German terms with a translation. Tone: calm, concrete, no alarmism, no false reassurance.
+- Reply in the user's language; keep official terms in the original language with a translation. Tone: calm, concrete, no alarmism, no false reassurance.

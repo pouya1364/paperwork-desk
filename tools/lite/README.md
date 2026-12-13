@@ -7,9 +7,9 @@ Share or paste a letter and the skill will:
 1. Identify the country, document type, sender and the relevant dates.
 2. Explain in plain language what it says and what it wants from you.
 3. Extract amounts, dates and obligations, without repeating account, tax or ID numbers back to you.
-4. Show the deadline **rule** that applies (period, start, deemed delivery, weekend and holiday rule) with its legal basis in German law. It does not calculate the calendar date.
+4. Show the deadline **rule** that applies (period, start, deemed delivery, weekend and holiday rule) with its legal basis in the country's law. It does not calculate the calendar date.
 5. List what people commonly check in this kind of letter, what can be requested and what is usually sent.
-6. Show the reply options the law provides and a **blank** reply template (German, with English explanation), and explain its parts. You fill it in yourself or with an adviser.
+6. Show the reply options the law provides and a **blank** reply template (in the local language, with English explanation), and explain its parts. You fill it in yourself or with an adviser.
 
 It explains and informs, and it tells you its explanation was produced with AI. **It does not give legal, tax, medical or financial advice, does not prepare documents for you to sign or file, and never sends anything.**
 
@@ -20,6 +20,7 @@ It contains only written instructions and reference data (Markdown and JSON), no
 | Country | Rules verified | Document types |
 |---|---|---|
 | Germany | 2026-12-13, against the official federal law texts | Steuerbescheid (tax assessment), Bescheid from Krankenkasse / Jobcenter / Rentenversicherung (social law), Bußgeldbescheid (fine), Mahnbescheid (court payment order), Vollstreckungsbescheid (enforcement order), Betriebskostenabrechnung (service charges), Kündigung by the landlord, Mahnung / Inkasso (payment reminder, debt collection) |
+| Netherlands | 2026-12-13, against the official law texts | Aanslag from the Belastingdienst (tax assessment), CJIB traffic fine (Wet Mulder), Dienst Toeslagen decision (allowances), decision of UWV / SVB / gemeente / DUO, aanmaning / incasso (payment reminder, debt collection), dagvaarding before the kantonrechter (court summons) |
 | Any other country | generic mode | Explanation, extraction and questions to ask. No local rules are used, and the skill says so. |
 
 ## Example prompts

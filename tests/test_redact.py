@@ -37,6 +37,16 @@ class Validators(unittest.TestCase):
         self.assertFalse(R.tax_id_de_ok(bad))
         self.assertFalse(R.tax_id_de_ok("0" + FAKE_TAX_ID[1:]))
 
+    def test_bsn(self):
+        self.assertTrue(R.bsn_nl_ok("111222333"))  # well-known test number, passes the eleven test
+        self.assertFalse(R.bsn_nl_ok("111222334"))
+        self.assertFalse(R.bsn_nl_ok("000000000"))
+        out, _ = R.redact("BSN 111222333, aanslagnummer 1112.22.333.H.46.01, datum 20-02-2026, kenmerk 111222334")
+        self.assertNotIn("111222333", out)
+        self.assertNotIn("1112.22.333", out)
+        self.assertIn("20-02-2026", out)
+        self.assertIn("111222334", out)
+
 
 class Redaction(unittest.TestCase):
     def test_masks_everything(self):

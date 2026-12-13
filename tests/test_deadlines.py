@@ -36,6 +36,16 @@ class Calendar(unittest.TestCase):
         self.assertIsNone(hol.holiday(date(2026, 10, 31)))  # Reformationstag is not a Berlin holiday
         self.assertEqual(hol.warnings, [])
 
+    def test_dutch_holidays(self):
+        with open(os.path.join(D.PACKS, "nl", "holidays.json"), encoding="utf-8") as f:
+            hol = D.Holidays(__import__("json").load(f))
+        self.assertEqual(hol.holiday(date(2026, 4, 3)), "Goede Vrijdag")
+        self.assertEqual(hol.holiday(date(2026, 4, 27)), "Koningsdag")
+        self.assertEqual(hol.holiday(date(2027, 5, 5)), "Bevrijdingsdag (5 mei)")  # every year, not only lustrum years
+        self.assertEqual(hol.holiday(date(2026, 5, 25)), "Tweede Pinksterdag")
+        self.assertIsNone(hol.holiday(date(2026, 5, 1)))
+        self.assertEqual(hol.warnings, [])  # national list only: no region needed
+
     def test_unknown_state_warns(self):
         hol = D.Holidays({"federal": [], "states": {"BE": {"holidays": []}}}, "XX")
         self.assertTrue(hol.warnings)

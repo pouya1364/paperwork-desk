@@ -1,0 +1,93 @@
+{
+  "id": "bestuursbesluit",
+  "name": "Besluit van een overheidsorgaan (decision of a government body: UWV, SVB, gemeente, DUO, CAK)",
+  "recognize": {
+    "phrases": [
+      "besluit",
+      "beschikking",
+      "bezwaar maken",
+      "binnen zes weken",
+      "UWV",
+      "SVB",
+      "gemeente",
+      "DUO",
+      "uitkering",
+      "Participatiewet"
+    ],
+    "sender_types": [
+      "UWV",
+      "Sociale Verzekeringsbank",
+      "SVB",
+      "gemeente",
+      "DUO",
+      "CAK"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "nl"
+  ],
+  "what_it_is": "A written decision by a government body about you, for example on a benefit, a student grant, a permit or a contribution. Most such decisions can be challenged with an objection (bezwaar) to the same body.",
+  "what_it_wants": "Usually nothing if you agree. If it is wrong you can object (bezwaar) within six weeks. The information at the end of the letter says where to send it.",
+  "typical_consequences_of_ignoring": "After six weeks the decision is final and hard to change. An objection does not suspend the decision (art. 6:16 Awb); in urgent cases a judge can be asked for a provisional measure (voorlopige voorziening, art. 8:81 Awb).",
+  "deadlines": [
+    {
+      "name": "bezwaar",
+      "label": "Bezwaar (objection) must reach the government body by",
+      "start_event": "document_date",
+      "rule": "weeks",
+      "amount": 6,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "art. 1 lid 1 Algemene termijnenwet"
+      },
+      "legal_basis": "art. 6:7 and 6:8 lid 1 Awb",
+      "notes": "The six weeks start on the day after the decision was sent or handed over (art. 6:8 lid 1 and art. 3:41 Awb). The date on the decision is used as the safe (earlier) start. A posted objection is on time if posted before the end and received within a week after it (art. 6:9 lid 2 Awb). A late objection can still be accepted if the delay is excusable (art. 6:11 Awb). Some laws set other rules; the appeal information at the end of the letter names the period that applies.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "Your name and details are correct and the decision is about you.",
+    "What exactly was decided, from which date, and on which facts it is based.",
+    "The reasons given: they should explain why the facts lead to this decision.",
+    "The appeal information at the end: where to send an objection and within which period.",
+    "The general right to be heard before the body decides on an objection (art. 7:2 Awb) and to see the case documents before the hearing (art. 7:4 Awb)."
+  ],
+  "common_errors": [
+    "Facts or dates that are wrong or out of date.",
+    "Income, hours or household data that do not match your situation.",
+    "A decision without reasons, or reasons that do not fit the facts.",
+    "Information you sent earlier was not taken into account."
+  ],
+  "documents_to_request": [
+    "The case file the decision is based on (available for inspection before a hearing, art. 7:4 lid 2 Awb; copies at cost, lid 4)."
+  ],
+  "documents_to_send": [
+    "Your objection, signed, with name, address, date, a description of the decision and your reasons (art. 6:5 Awb).",
+    "Proof supporting your reasons."
+  ],
+  "reply_options": [
+    {
+      "id": "bezwaar",
+      "label": "Objection (bezwaar), art. 6:7 Awb",
+      "template": "bezwaarschrift"
+    },
+    {
+      "id": "betalingsregeling",
+      "label": "Request for a payment arrangement for an amount to pay back",
+      "template": "betalingsregeling"
+    }
+  ],
+  "refer_to": [
+    "juridisch_loket",
+    "nationale_ombudsman"
+  ],
+  "risk_flags": [
+    "A benefit stopped entirely, or no money left for rent or food.",
+    "A large amount to pay back, or a fine (bestuurlijke boete).",
+    "Any mention of fraud or a criminal investigation.",
+    "The deadline is very close or already passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official law texts, version in force on 2026-12-13)"
+}

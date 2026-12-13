@@ -4,7 +4,7 @@ The skill does not write reply letters for the user. Under Anthropic's Usage Pol
 
 ## What to do
 1. List the `reply_options` of the doctype with their legal basis, as general information ("The law provides an Einspruch, § 355 AO").
-2. Show the template from `packs/<cc>/templates/<id>.md` exactly as it is, placeholders included. The English part above the line explains the letter; the German part below is the blank template.
+2. Show the template from `packs/<cc>/templates/<id>.md` exactly as it is, placeholders included. The English part above the line explains the letter; the part below, in the local language, is the blank template.
 3. Explain each part of the template in general terms:
    - Sender and recipient block: the recipient is the office or court named in the letter (the issuing office for objections, the court for court documents).
    - Subject line: reference number and date of the letter being answered.

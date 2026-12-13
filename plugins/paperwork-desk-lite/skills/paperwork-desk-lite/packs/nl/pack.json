@@ -1,0 +1,56 @@
+{
+  "country": "nl",
+  "name": "Netherlands",
+  "languages": [
+    "nl",
+    "en"
+  ],
+  "version": "1.0.0",
+  "last_verified": "2026-12-13",
+  "maintainers": [
+    "pouya1364"
+  ],
+  "currency": "EUR",
+  "date_format": "DD-MM-YYYY",
+  "holiday_file": "holidays.json",
+  "weekend_rule": [
+    "saturday",
+    "sunday"
+  ],
+  "deadline_rollover": "A period set by law that ends on a Saturday, Sunday or generally recognised public holiday is extended to the next day that is none of these (art. 1 lid 1 Algemene termijnenwet). Periods counted backwards do not move (art. 1 lid 2). A period of at least three days always includes at least two working days (art. 2). The law does not apply to periods of more than twelve weeks, more than three months or one or more years (art. 4), nor to the tax payment periods of art. 9 Invorderingswet 1990 (art. 9 lid 10 of that law).",
+  "period_counting": "An objection or appeal period of six weeks (art. 6:7 Awb) starts on the day after the decision was announced by sending or handing it over (art. 6:8 lid 1 and art. 3:41 lid 1 Awb); for tax assessments, on the day after the date on the assessment, unless that date is before the day it was sent (art. 22j AWR). The period ends on the same weekday six weeks later. A posted objection is on time if it was posted before the end of the period and arrives within a week after it (art. 6:9 Awb).",
+  "disclaimer_key": "disclaimer",
+  "free_help": [
+    {
+      "id": "juridisch_loket",
+      "name": "Het Juridisch Loket (free legal information; personal advice for people with a low income and little savings)",
+      "topics": [
+        "any legal question",
+        "objections",
+        "fines",
+        "debt collection",
+        "court summons"
+      ],
+      "cost": "free phone line and information; advice for people with a low income"
+    },
+    {
+      "id": "geldfit",
+      "name": "Geldfit (free help with money questions and debts, by phone, chat or WhatsApp)",
+      "topics": [
+        "debts",
+        "payment arrangements",
+        "benefits and allowances",
+        "tax"
+      ],
+      "cost": "free"
+    },
+    {
+      "id": "nationale_ombudsman",
+      "name": "Nationale ombudsman (helps when things go wrong between you and a government body)",
+      "topics": [
+        "complaints about how a government body treated you"
+      ],
+      "cost": "free phone line"
+    }
+  ]
+}
