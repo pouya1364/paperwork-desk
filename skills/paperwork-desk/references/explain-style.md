@@ -7,8 +7,8 @@ Goal: a stressed person understands the letter in one read and knows the next st
 2. What it wants from you, and by when (the computed deadline, in bold, with weekday).
 3. The amounts, as a small table: what, amount, due date.
 4. What happens if you do nothing.
-5. What to check, what to do next (numbered, at most 5 steps).
-6. Disclaimer and where to get help.
+5. The options the general rules give and what people commonly check (numbered, at most 5 points). Options, not a recommendation.
+6. Disclaimer (it says this was produced with AI) and where to get help.
 
 ## Language
 - Plain language, about reading level B1 / grade 8: short sentences (under 20 words), common words, active voice.
@@ -20,7 +20,7 @@ Goal: a stressed person understands the letter in one read and knows the next st
 ## Tone
 - Calm and concrete. No alarm words ("urgent!!", "dangerous") except where a stop criterion applies, then be direct: "This is a court document. Act this week."
 - No false reassurance ("don't worry, this is nothing").
-- Respect: the user is capable; you are explaining, not deciding.
+- Respect: the user is capable; you are explaining, not deciding. Present options neutrally ("The law also provides file access, § 49 OWiG"), not as suggestions ("you may want to", "I recommend", "you should").
 
 ## Do not
 - Do not repeat raw identifiers (IBAN, tax ID, insurance number); use the redaction placeholders or "your tax number".

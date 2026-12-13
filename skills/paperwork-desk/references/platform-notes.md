@@ -17,7 +17,7 @@ Sources: code.claude.com/docs/en/plugins-reference, code.claude.com/docs/en/skil
 ## Attachments (intake design)
 - In all surfaces Claude sees an attached PDF or image directly (vision), and pasted text inline. In code-execution surfaces (claude.ai with code execution, Cowork, Claude Code) the file is also on disk, so scripts can read it.
 - Therefore intake = Claude reads the document; for redaction, Claude passes the extracted text to `redact.py` via stdin or a temporary file that it deletes. The original file is never copied or modified.
-- Honest limit: the document is already in the user's own Claude session when attached. Redaction protects what is quoted back, drafted, stored in the ledger, or exported, not what Claude has already seen.
+- Honest limit: the document is already in the user's own Claude session when attached. Redaction protects what is quoted back, stored in the ledger, or exported, not what Claude has already seen.
 
 ## Storage
 - `${CLAUDE_PLUGIN_ROOT}` changes on update, so never write state there. The ledger path is chosen by the user (`--ledger` or `PAPERWORK_LEDGER`); default `./paperwork-desk-ledger.json` in the current folder. On claude.ai the sandbox is per conversation, so the ledger lives only as long as the session unless the user downloads it or the `.ics` file.

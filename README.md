@@ -2,7 +2,7 @@
 
 ![Paperwork Desk icon](icon.png)
 
-A Claude plugin that helps you understand and act on official, financial and contractual paperwork: tax notices, benefit decisions, fines, court payment orders, service charge statements, a landlord's notice, debt collection letters.
+A Claude plugin that helps you understand official, financial and contractual paperwork: tax notices, benefit decisions, fines, court payment orders, service charge statements, a landlord's notice, debt collection letters.
 
 Attach or paste a letter and the skill will:
 
@@ -10,11 +10,11 @@ Attach or paste a letter and the skill will:
 2. Explain in plain language what it says and what it wants from you.
 3. Extract amounts, dates and obligations.
 4. Compute deadlines **with a script, not by guessing**, citing the legal basis and an official source link.
-5. List what to check, what to request and what to send.
-6. Draft a reply or objection from a template for you to review, sign and send yourself.
-7. Add the deadline to a local ledger and export it as an `.ics` calendar file, if you want.
+5. List what people commonly check in this kind of letter, what can be requested and what is usually sent.
+6. Show the reply options the law provides and a **blank** reply template (German, with English explanation), and explain its parts. You fill it in yourself or with an adviser; the skill does not write your reply.
+7. On request, add the deadline to a local ledger and export it as an `.ics` calendar file.
 
-It explains and prepares. **It does not give legal, tax, medical or financial advice, and it never sends anything.**
+It explains and informs, and it tells you its explanation was produced with AI. **It does not give legal, tax, medical or financial advice, does not prepare documents for you to sign or file, and never sends anything.**
 
 ## Supported countries and document types
 
@@ -27,9 +27,12 @@ German public holidays are verified for **Berlin** plus the national holiday on 
 
 ## Privacy and data handling
 
+Full text: [PRIVACY.md](PRIVACY.md).
+
+
 - **Everything runs locally.** The scripts (`redact.py`, `deadlines.py`, `ledger.py`, `pack_lint.py`) use the Python standard library only and make **no network calls**. The plugin sends nothing anywhere and fetches nothing.
 - Your document is processed only inside your own Claude session.
-- **Redaction:** before quoting, drafting or saving anything, the skill masks IBANs (mod-97 check), card numbers (Luhn check), German tax IDs (checksum), tax numbers, social insurance and health insurance numbers, Jobcenter case numbers, US SSNs, passport or ID card numbers (after a keyword), phone numbers and email addresses. The mapping from placeholder to original stays in memory only. Note: once you attach a document, Claude has already seen it; redaction protects what gets repeated, drafted, stored or exported.
+- **Redaction:** before quoting or saving anything, the skill masks IBANs (mod-97 check), card numbers (Luhn check), German tax IDs (checksum), tax numbers, social insurance and health insurance numbers, Jobcenter case numbers, US SSNs, passport or ID card numbers (after a keyword), phone numbers and email addresses. The mapping from placeholder to original stays in memory only. Note: once you attach a document, Claude has already seen it; redaction protects what gets repeated, stored or exported.
 - **The original document is never written to disk** by the plugin.
 - **The ledger** stores only a short title (max 80 characters), country, document type, sender category, document date, deadline name and date, amount category and status. Never document text. It is a JSON file in a folder you choose (`--ledger PATH` or the `PAPERWORK_LEDGER` variable; default `./paperwork-desk-ledger.json`). On claude.ai the sandbox is per conversation, so download the ledger or the `.ics` file if you want to keep it.
 
@@ -58,9 +61,32 @@ python3 skills/paperwork-desk/scripts/deadlines.py --country de --doctype steuer
 
 Copy `skills/paperwork-desk/packs/_template/` to `packs/<country code>/`, fill in `pack.json`, `holidays.json`, the disclaimer and one JSON file per document type, verify every rule against an official source, add golden tests, and run `python3 skills/paperwork-desk/scripts/pack_lint.py <cc>`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Example prompts
+
+The `tests/fixtures/` folder holds synthetic German letters (invented names and numbers) you can attach to try these:
+
+1. Attach `de_steuerbescheid.txt`: "I live in Berlin and got this letter on 05.03.2026. What does it mean and what is my deadline?" → explanation, Einspruch deadline Tuesday 07.04.2026 with § 355 / § 122 / § 108 AO and source link.
+2. Attach `de_bussgeldbescheid.txt`: "What happens if I ignore this? How would I object?" → explanation, Einspruch deadline Monday 28.12.2026 (two weeks from service, moved past Christmas and the weekend), the blank Einspruch template with its parts explained.
+3. Attach `de_kuendigung_vermieter.txt`: "My landlord gave me notice. When do I have to move out and by when can I object?" → earliest end of tenancy 30.06.2026, hardship objection by 30.04.2026, and a clear pointer to the Mieterverein.
+4. Attach `de_betriebskostenabrechnung.txt`: "Track the deadline for objecting to this in a ledger in this folder." → objection deadline 09.03.2026 added to the local ledger; `.ics` export on request.
+5. Paste any non-German letter: "What does this mean?" → generic mode: explanation and questions to ask, with a clear note that no deadline was computed.
+
+## For reviewers
+
+No account or credentials are needed. The sample data are the synthetic letters in `tests/fixtures/` with hand-computed expected deadlines in `tests/fixtures/golden.json`. `python3 -m unittest discover -s tests` runs all checks, including that no script imports network or subprocess modules and that only the ledger writes files.
+
+## Troubleshooting
+
+- **A deadline says "NOT COMPUTED":** an input is missing (for example the delivery date on the envelope, or for a landlord's notice the date you moved in). Give it and ask again.
+- **Warning about the state:** for Germany, tell the skill which state you live in. Only Berlin's holidays are verified so far; elsewhere the date may be one working day too early, never too late.
+- **"python3: command not found":** the scripts need Python 3.9 or later. On claude.ai, enable code execution so the skill can run them.
+- **Wrong document type:** say what the letter is (for example "this is a Bescheid from the Jobcenter"), and the skill uses that type.
+- **The ledger is empty in a new chat on claude.ai:** the claude.ai sandbox is per conversation. Download the ledger file or the `.ics` export to keep it.
+- **Questions or bugs:** open an issue at https://github.com/pouya1364/paperwork-desk/issues. Security issues: see [SECURITY.md](SECURITY.md).
+
 ## Limitations
 
-- **Not advice.** General information applied to the dates you provide. It does not judge whether you are right, whether you owe money, or what you should decide. For court papers, eviction, enforcement, criminal matters or large sums, get professional help; the skill names free and low-cost advice services.
+- **Not advice.** General information, produced with AI, applied to the dates you provide. It does not judge whether you are right, whether you owe money, or what you should decide. For court papers, eviction, enforcement, criminal matters or large sums, get professional help; the skill names free and low-cost advice services.
 - **Check the dates on the document itself:** the delivery date on the envelope, the date of the letter, the Rechtsbehelfsbelehrung. Wrong inputs give wrong deadlines.
 - **Rules change.** Each pack has a `last_verified` date; the linter fails a pack whose rules were not re-verified within 12 months. Known gaps are listed in `skills/paperwork-desk/references/unverified.md`.
 - Some edge cases are computed on the safe (earlier) side and say so, for example deemed receipt falling on a weekend.
