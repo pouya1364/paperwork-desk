@@ -34,7 +34,7 @@ class Lite(unittest.TestCase):
                 self.assertEqual(p, os.path.join(B.LITE, ".claude-plugin", "icon.png"))
 
     def test_text_is_utf8_without_shebang_or_commands(self):
-        command = re.compile(r"\b(python3?|bash|sh|node|npx|uvx|pip)\s+\S|\.py\b|^\s*!`", re.M | re.I)
+        command = re.compile(r"\b(python3?|bash|sh|node|npx|uvx|pip)\s+\S|\.py\b|^\s*!`|```|~~~", re.M | re.I)
         total = 0
         for p in files(B.LITE):
             if p.endswith(".png"):

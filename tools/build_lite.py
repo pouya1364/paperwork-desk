@@ -60,7 +60,8 @@ def build(out):
         with open(os.path.join(ROOT, "tests", "fixtures", "de_%s.txt" % name), encoding="utf-8") as f:
             letter = f.read()
         with open(os.path.join(out, "examples", name + ".md"), "w", encoding="utf-8") as f:
-            f.write("Sample letter, invented names and numbers.\n\n```text\n%s```\n" % letter)
+            quoted = "\n".join(("> " + l).rstrip() for l in letter.rstrip("\n").split("\n"))
+            f.write("Sample letter, invented names and numbers.\n\n%s\n" % quoted)
     for fn in REFERENCES:
         shutil.copy(os.path.join(FULL_SKILL, "references", fn), os.path.join(skill, "references", fn))
     shutil.copytree(os.path.join(FULL_SKILL, "packs"), os.path.join(skill, "packs"),
