@@ -1,10 +1,10 @@
 ---
 name: paperwork-desk-lite
 description: >-
-  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
+  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN, IRS) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Paperwork desk (lite)
@@ -36,9 +36,9 @@ Explain, extract, list questions to ask the sender, and suggest where to find of
 ## Stop and tell the user to get help now
 
 Say this before anything else if any of these apply:
-- Court papers: Mahnbescheid, Vollstreckungsbescheid, a lawsuit, a court summons, a county court claim form.
+- Court papers: Mahnbescheid, Vollstreckungsbescheid, a lawsuit, a court summons, a county court claim form, an IRS notice of deficiency.
 - Losing a home: termination of a tenancy, a notice seeking possession, eviction (Räumung).
-- Enforcement: bailiff (Gerichtsvollzieher, enforcement agent), garnishment, blocked account, liability order.
+- Enforcement: bailiff (Gerichtsvollzieher, enforcement agent), garnishment, levy, blocked account, liability order.
 - Criminal matters: police or prosecutor letters, accusations of fraud, tax evasion.
 - Benefits stopped entirely, or no money for rent or food.
 - The letter is weeks old, or the period in the rule is short (two weeks).
@@ -50,7 +50,7 @@ Name the matching free-help contacts and the deadline rule. Where the doctype no
 - **Unreadable scan:** say what is unreadable; do not fill gaps by guessing numbers or dates.
 - **Unknown receipt date:** explain that the period starts at receipt (or delivery), that the earliest possible start is the safe assumption, and where the date can be found (envelope, delivery slip).
 - **Unknown document type:** say so, run generic mode, and ask one question that would decide it (e.g. "Is there a Rechtsbehelfsbelehrung at the end?").
-- **No pack for the country:** generic mode, as above. The `uk` pack covers England and Wales only; for Scotland or Northern Ireland use generic mode.
+- **No pack for the country:** generic mode, as above. The `uk` pack covers England and Wales only; for Scotland or Northern Ireland use generic mode. The `us` pack covers federal letters only (IRS, Social Security, debt collectors); for state letters use generic mode.
 - **Conflicting dates** (letter date vs. envelope vs. user's memory): list them and say the earliest is the safe starting point.
 - **User asks you to calculate or write the letter:** explain that this edition shows rules and blank templates only, and name free help that can assist.
 

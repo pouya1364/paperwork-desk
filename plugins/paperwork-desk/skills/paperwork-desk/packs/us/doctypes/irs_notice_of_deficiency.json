@@ -1,0 +1,87 @@
+{
+  "id": "irs_notice_of_deficiency",
+  "name": "IRS notice of deficiency (sometimes called the 90-day letter)",
+  "recognize": {
+    "phrases": [
+      "Notice of Deficiency",
+      "notice of deficiency",
+      "United States Tax Court",
+      "Tax Court",
+      "last day to file a petition",
+      "90 days",
+      "deficiency",
+      "Internal Revenue Service",
+      "Department of the Treasury"
+    ],
+    "sender_types": [
+      "IRS",
+      "Internal Revenue Service"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "The IRS's formal notice that it has determined you owe more tax. It opens your right to ask the United States Tax Court to redetermine the amount before you pay it. Until the period has run out, or the Tax Court's decision is final if you file, the IRS may not assess the tax or levy to collect it (26 U.S.C. § 6213(a)).",
+  "what_it_wants": "Agree and pay, or file a petition with the Tax Court within 90 days after the notice was mailed (150 days if it was addressed to you outside the United States). The Tax Court has a standard petition form and a guide for people who file without a lawyer.",
+  "typical_consequences_of_ignoring": "If no petition is filed in time, the deficiency is assessed and must be paid on notice and demand (26 U.S.C. § 6213(c)); the Tax Court route to dispute it before paying is then closed.",
+  "deadlines": [
+    {
+      "name": "tax_court_petition",
+      "label": "Petition must be filed with the United States Tax Court by",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 90,
+      "rollover": {
+        "type": "next_working_day",
+        "legal_basis": "26 U.S.C. § 6213(a): Saturday, Sunday or a legal holiday in the District of Columbia is not counted as the last day",
+        "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap63-subchapB-sec6213.htm"
+      },
+      "legal_basis": "26 U.S.C. § 6213(a)",
+      "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap63-subchapB-sec6213.htm",
+      "notes": "Counted from the day the notice was mailed; the date on the notice is used as that day. If the notice was addressed to a person outside the United States the period is 150 days, which this calculation does not apply. A petition filed on or before the last date the IRS printed in the notice is treated as timely (§ 6213(a)), so if the printed date is later than the computed one, a petition filed by the printed date still counts.",
+      "can_be_extended": false
+    },
+    {
+      "name": "date_in_notice",
+      "label": "Last day to petition as printed in the notice (a petition filed by this date is treated as timely)",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "26 U.S.C. § 6213(a), last sentence",
+      "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap63-subchapB-sec6213.htm",
+      "notes": "Use the date exactly as printed in the notice.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The tax year or years and the amounts: tax, penalties and interest.",
+    "The date of the notice and the last day to petition printed in it.",
+    "Whether the income or deductions the IRS changed match your records (for example forms W-2 and 1099).",
+    "Whether the notice was addressed to you outside the United States (150 days instead of 90)."
+  ],
+  "common_errors": [
+    "Income reported twice, or income that belongs to someone else.",
+    "Payments or withholding not credited.",
+    "Deductions or credits disallowed because documents were not received."
+  ],
+  "documents_to_request": [
+    "Your account and wage and income transcripts from the IRS."
+  ],
+  "documents_to_send": [
+    "A petition to the Tax Court, filed with the court (not with the IRS), if you dispute the amount. The court has a standard Petition form (T.C. Form 2), a guide for people who represent themselves, and electronic filing; the filing fee is $60, which the court may waive for a petitioner who shows an inability to pay (United States Tax Court, guidance for petitioners: starting a case).",
+    "Records that support your position, for the IRS or the court."
+  ],
+  "reply_options": [],
+  "refer_to": [
+    "litc",
+    "taxpayer_advocate"
+  ],
+  "risk_flags": [
+    "This is the last step before the tax is assessed, and the 90-day limit is set by law.",
+    "The amount is large, or several years are involved.",
+    "The last day is close or has passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official US Code and Code of Federal Regulations, 2026-12-13)"
+}

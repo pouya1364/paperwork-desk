@@ -22,7 +22,7 @@ DOC_FIELDS = ["id", "name", "recognize", "languages_seen", "what_it_is", "what_i
               "documents_to_request", "documents_to_send", "reply_options", "refer_to", "risk_flags",
               "last_verified", "verified_by"]
 AMOUNT_RULES = {"days", "weeks", "months", "working_days", "month_notice", "before"}
-HOLIDAY_RULES = {"fixed", "easter", "wednesday_before", "dated"}
+HOLIDAY_RULES = {"fixed", "easter", "wednesday_before", "dated", "nth_weekday"}
 ERROR_DAYS, WARN_DAYS = 365, 274  # 12 and 9 months
 
 

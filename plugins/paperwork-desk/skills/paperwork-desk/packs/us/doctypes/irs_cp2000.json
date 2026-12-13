@@ -1,0 +1,54 @@
+{
+  "id": "irs_cp2000",
+  "name": "IRS CP2000 notice: proposed changes to your tax return (income or payments reported by others do not match the return)",
+  "recognize": {
+    "phrases": ["CP2000", "Proposed changes to your", "proposed changes", "doesn't match", "response form", "Internal Revenue Service"],
+    "sender_types": ["IRS", "Internal Revenue Service"],
+    "form_numbers": ["CP2000", "CP2000A", "CP2000B", "CP2000C", "CP2000D", "CP2000E"]
+  },
+  "languages_seen": ["en"],
+  "what_it_is": "A notice that the income or payment information the IRS received from third parties, such as employers or financial institutions, does not match your tax return. It proposes changes, which may increase, decrease or not change your tax. It is not a bill (IRS: Understanding your CP2000 notice).",
+  "what_it_wants": "Reply by the date listed in the notice, using the response form if one is enclosed: say whether you agree or disagree, and send supporting documents.",
+  "typical_consequences_of_ignoring": "If you do not reply, or the difference cannot be resolved, the IRS may send another notice and a bill (IRS: Understanding your CP2000 notice).",
+  "deadlines": [
+    {
+      "name": "response",
+      "label": "Reply to the IRS by the date listed in the notice",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "IRS instructions for the CP2000 notice ('Reply to the notice by the date listed')",
+      "source_url": "https://www.irs.gov/individuals/understanding-your-cp2000-notice",
+      "notes": "The response date is set by the notice, not by a statute in this pack. You can ask for more time by sending an extension request with a reply option (IRS CP2000 page). If you agree and have nothing else to report, you do not need to amend your return; if the notice is correct but you have other income, credits or expenses to report, the IRS page describes sending a Form 1040-X marked CP2000 with the response form.",
+      "can_be_extended": true
+    }
+  ],
+  "check_list": [
+    "Each income or payment item the IRS lists, against your own forms (W-2, 1099 and similar) and your return.",
+    "Whether an item was reported on the return under a different line or name.",
+    "Whether the same income was counted twice, or belongs to someone else.",
+    "The response date printed in the notice."
+  ],
+  "common_errors": [
+    "Income already reported on another line of the return.",
+    "A form issued under your number for someone else's account."
+  ],
+  "documents_to_request": [
+    "Your wage and income transcript from the IRS, to see which forms were reported under your number."
+  ],
+  "documents_to_send": [
+    "The signed response form, saying whether you agree or disagree.",
+    "Supporting documents, for example corrected forms or proof the income was reported."
+  ],
+  "reply_options": [
+    {"id": "response_statement", "label": "Statement to go with the CP2000 response form", "template": "cp2000_response_statement"}
+  ],
+  "refer_to": ["litc", "taxpayer_advocate"],
+  "risk_flags": [
+    "A notice of deficiency (90-day letter) has followed: that has a deadline set by law.",
+    "The proposed amount is large, or the same issue affects other years.",
+    "The response date has passed."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the IRS page for the CP2000 notice, 2026-12-13)"
+}

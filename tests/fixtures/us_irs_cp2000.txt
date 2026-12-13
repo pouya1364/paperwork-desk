@@ -1,0 +1,18 @@
+Internal Revenue Service
+Notice CP2000
+Tax year 2024
+Notice date: 09/21/2026
+Taxpayer ID number: 912-70-1234
+
+Jordan Sample
+8 Placeholder Avenue
+Testville, TX 75000
+
+Proposed changes to your 2024 Form 1040
+
+The income and payment information we have on file doesn't match the information you reported on your tax return.
+Payer: Example Brokerage LLC (EIN 12-3456789), Form 1099-INT, interest income $1,250.00, not reported.
+
+Proposed amount due: $312.00
+
+This is not a bill. Please complete and return the enclosed response form by 10/21/2026.

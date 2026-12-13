@@ -1,0 +1,23 @@
+Example Recovery Services, LLC
+PO Box 1000, Testville, NV 89000
+
+Example Recovery Services, LLC is a debt collector. We are trying to collect a debt that you owe to Sample Bank N.A. We will use any information you give us to help collect the debt.
+
+Notice date: 11/02/2026
+
+Taylor Example
+9 Imaginary Lane
+Testville, NV 89001
+
+Our information shows:
+As of 06/30/2026, you owed: $1,760.00
+Between 06/30/2026 and today:
+ You were charged this amount in interest: + $0.00
+ You were charged this amount in fees: + $35.00
+ You paid or were credited this amount toward the debt: - $0.00
+Total amount of the debt now: $1,795.00
+
+How can you dispute the debt?
+Call or write to us by 12/14/2026 to dispute all or part of the debt. If you do not, we will assume that our information is correct.
+If you write to us by 12/14/2026, we must stop collection on any amount you dispute until we send you information that shows you owe the debt.
+You may also request the name and address of the original creditor, if different from the current creditor.

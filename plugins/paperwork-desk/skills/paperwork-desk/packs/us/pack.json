@@ -1,0 +1,38 @@
+{
+  "country": "us",
+  "name": "United States: federal letters",
+  "languages": ["en"],
+  "version": "1.0.0",
+  "last_verified": "2026-12-13",
+  "maintainers": ["pouya1364"],
+  "currency": "USD",
+  "date_format": "MM/DD/YYYY",
+  "holiday_file": "holidays.json",
+  "weekend_rule": ["saturday", "sunday"],
+  "deadline_rollover": "Federal tax: when the last day for an act under the tax laws falls on a Saturday, Sunday or legal holiday in the District of Columbia, the act is timely on the next day that is none of these (26 U.S.C. § 7503); a Tax Court petition follows the same rule (26 U.S.C. § 6213(a)). Other federal rules in this pack (Social Security, debt collection) have no rollover rule here; their dates are not moved.",
+  "period_counting": "Read the words of each rule. 'Within 90 days after' a notice is mailed ends 90 days later. Social Security counts 60 days after the date you receive a notice, and treats the notice as received 5 days after its date unless you show otherwise (20 C.F.R. § 404.901). Many letters print their own deadline; where the law makes that printed date binding, it is shown as well.",
+  "disclaimer_key": "disclaimer",
+  "free_help": [
+    {
+      "id": "taxpayer_advocate",
+      "name": "Taxpayer Advocate Service (an independent organization within the IRS that helps with tax problems you cannot resolve on your own)",
+      "topics": ["IRS notices", "tax problems", "collection"],
+      "cost": "an IRS office; no fee is mentioned on its own page",
+      "url": "https://www.taxpayeradvocate.irs.gov/"
+    },
+    {
+      "id": "litc",
+      "name": "Low Income Taxpayer Clinics (independent clinics that can represent low-income taxpayers before the IRS or in court)",
+      "topics": ["tax disputes", "audits", "Tax Court", "collection"],
+      "cost": "free or a small fee, for people under the income limits",
+      "url": "https://www.irs.gov/advocate/low-income-taxpayer-clinics"
+    },
+    {
+      "id": "legal_aid",
+      "name": "Legal aid organizations funded by the Legal Services Corporation (civil legal help for low-income people, searchable by address)",
+      "topics": ["Social Security", "debt collection", "housing", "benefits", "any civil legal problem"],
+      "cost": "civil legal aid for low-income people",
+      "url": "https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help"
+    }
+  ]
+}

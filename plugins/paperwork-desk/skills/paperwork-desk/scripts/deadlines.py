@@ -97,21 +97,42 @@ class Holidays:
             for r in self.rules:
                 if r["rule"] == "dated":  # one-off date, e.g. a UK bank holiday set by proclamation
                     d = date.fromisoformat(r["date"])
-                    if d.year != year:
-                        continue
-                elif r["rule"] == "fixed":
-                    d = date(year, r["month"], r["day"])
-                elif r["rule"] == "easter":
-                    d = easter(year) + timedelta(days=r["offset"])
-                elif r["rule"] == "wednesday_before":  # e.g. Buss- und Bettag: Wednesday before 23 Nov
-                    d = date(year, r["month"], r["day"]) - timedelta(days=1)
-                    while d.weekday() != 2:
-                        d -= timedelta(days=1)
-                else:
-                    raise ValueError("unknown holiday rule %r" % r["rule"])
-                out[d] = r["name"]
+                    if d.year == year:
+                        out[d] = r["name"]
+                    continue
+                # Observed holidays can cross the year line (1 January on a Saturday is observed on
+                # 31 December), so look at the neighbouring years too.
+                for y in (year - 1, year, year + 1) if r.get("observed") else (year,):
+                    d = self._date(r, y)
+                    if r.get("observed") and d.weekday() >= 5:
+                        obs = d - timedelta(days=1) if d.weekday() == 5 else d + timedelta(days=1)
+                        if obs.year == year:
+                            out.setdefault(obs, r["name"] + " (observed)")
+                    if d.year == year:
+                        out[d] = r["name"]
             self._cache[year] = out
         return self._cache[year]
+
+    @staticmethod
+    def _date(r, year):
+        if r["rule"] == "fixed":
+            return date(year, r["month"], r["day"])
+        if r["rule"] == "easter":
+            return easter(year) + timedelta(days=r["offset"])
+        if r["rule"] == "wednesday_before":  # e.g. Buss- und Bettag: Wednesday before 23 Nov
+            d = date(year, r["month"], r["day"]) - timedelta(days=1)
+            while d.weekday() != 2:
+                d -= timedelta(days=1)
+            return d
+        if r["rule"] == "nth_weekday":  # e.g. third Monday in January; n = -1 for the last one
+            if r["n"] > 0:
+                d = date(year, r["month"], 1)
+                d += timedelta(days=(r["weekday"] - d.weekday()) % 7 + 7 * (r["n"] - 1))
+            else:
+                d = month_end(year, r["month"])
+                d -= timedelta(days=(d.weekday() - r["weekday"]) % 7)
+            return d
+        raise ValueError("unknown holiday rule %r" % r["rule"])
 
     def holiday(self, d):
         return self.names(d.year).get(d)

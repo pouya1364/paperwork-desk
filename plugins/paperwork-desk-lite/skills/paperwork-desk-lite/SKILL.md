@@ -1,10 +1,10 @@
 ---
 name: paperwork-desk-lite
 description: >-
-  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
+  Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN, IRS) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Paperwork desk (lite)
@@ -37,6 +37,11 @@ Help a person understand one document: what it says, what it wants, which deadli
 - `uk/hmrc_penalty`: HMRC penalty notice for a late Self Assessment tax return (also covers the appeal rule for HMRC assessments and amendments). Look for: HM Revenue and Customs, HMRC, Self Assessment, penalty.
 - `uk/landlord_possession_notice`: Landlord's notice seeking possession of a rented home in England (private tenancy). Look for: notice seeking possession, section 8, section 21, Housing Act 1988.
 - `uk/private_parking_charge`: Parking charge notice from a private car park operator (notice to keeper). Look for: Parking Charge Notice, parking charge, Notice to Keeper, Protection of Freedoms Act 2012.
+- `us/debt_validation_notice`: Debt collector's validation notice (first letter from a debt collector, under the Fair Debt Collection Practices Act and Regulation F). Look for: debt collector, is a debt collector, validation, dispute.
+- `us/irs_balance_due`: IRS balance due notice (for example CP14: you owe money on unpaid taxes). Look for: CP14, Balance due, amount you owe, Amount due.
+- `us/irs_cp2000`: IRS CP2000 notice: proposed changes to your tax return (income or payments reported by others do not match the return). Look for: CP2000, Proposed changes to your, proposed changes, doesn't match.
+- `us/irs_notice_of_deficiency`: IRS notice of deficiency (sometimes called the 90-day letter). Look for: Notice of Deficiency, notice of deficiency, United States Tax Court, Tax Court.
+- `us/ssa_decision`: Social Security Administration decision (Social Security benefits or Supplemental Security Income), with appeal rights. Look for: Social Security Administration, Supplemental Security Income, SSI, reconsideration.
 
 ## Flow
 
@@ -57,9 +62,9 @@ Explain, extract, list questions to ask the sender, and suggest where to find of
 ## Stop and tell the user to get help now
 
 Say this before anything else if any of these apply:
-- Court papers: Mahnbescheid, Vollstreckungsbescheid, a lawsuit, a court summons, a county court claim form.
+- Court papers: Mahnbescheid, Vollstreckungsbescheid, a lawsuit, a court summons, a county court claim form, an IRS notice of deficiency.
 - Losing a home: termination of a tenancy, a notice seeking possession, eviction (Räumung).
-- Enforcement: bailiff (Gerichtsvollzieher, enforcement agent), garnishment, blocked account, liability order.
+- Enforcement: bailiff (Gerichtsvollzieher, enforcement agent), garnishment, levy, blocked account, liability order.
 - Criminal matters: police or prosecutor letters, accusations of fraud, tax evasion.
 - Benefits stopped entirely, or no money for rent or food.
 - The letter is weeks old, or the period in the rule is short (two weeks).
@@ -71,7 +76,7 @@ Name the matching free-help contacts and the deadline rule. Where the doctype no
 - **Unreadable scan:** say what is unreadable; do not fill gaps by guessing numbers or dates.
 - **Unknown receipt date:** explain that the period starts at receipt (or delivery), that the earliest possible start is the safe assumption, and where the date can be found (envelope, delivery slip).
 - **Unknown document type:** say so, run generic mode, and ask one question that would decide it (e.g. "Is there a Rechtsbehelfsbelehrung at the end?").
-- **No pack for the country:** generic mode, as above. The `uk` pack covers England and Wales only; for Scotland or Northern Ireland use generic mode.
+- **No pack for the country:** generic mode, as above. The `uk` pack covers England and Wales only; for Scotland or Northern Ireland use generic mode. The `us` pack covers federal letters only (IRS, Social Security, debt collectors); for state letters use generic mode.
 - **Conflicting dates** (letter date vs. envelope vs. user's memory): list them and say the earliest is the safe starting point.
 - **User asks you to calculate or write the letter:** explain that this edition shows rules and blank templates only, and name free help that can assist.
 

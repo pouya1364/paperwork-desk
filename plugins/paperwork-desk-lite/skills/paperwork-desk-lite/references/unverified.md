@@ -36,3 +36,15 @@ Rules here are deliberately NOT in any pack, because they were not verified agai
 - **Notice periods under the new section 8 grounds** (Housing Act 1988 after the Renters' Rights Act 2025) and the transitional rules for section 21 notices served before 1 May 2026: not verified; the landlord doctype computes no dates.
 - **Consumer Credit Act requests** for a copy of a credit agreement: not verified, not used.
 - **Not yet covered doctypes:** HMRC tax calculations (P800), PAYE coding notices, Child Benefit and tax credits, TV licence, energy debt, bailiff (enforcement agent) notices, magistrates' court summons for council tax, employment tribunal letters.
+
+## United States (us)
+
+- **State law:** not covered. State tax letters, state court lawsuits (including debt lawsuits), evictions, traffic tickets, unemployment benefits and state-specific debt collection rules use generic mode.
+- **150-day Tax Court period** for notices addressed outside the United States: stated, not computed.
+- **Statewide holidays** that 26 U.S.C. § 7503 adds for acts done at an IRS office outside DC, and days the President appoints as days of public feasting or thanksgiving: not included.
+- **Whether § 7503 extends the 21-day interest window** of 26 U.S.C. § 6601(e)(3): not verified; that date is not moved.
+- **Weekend and holiday rule for Social Security appeal periods:** not verified; the dates are not moved.
+- **Social Security hearing and Appeals Council steps:** periods named in notes only, not computed.
+- **Federal legal public holidays (5 U.S.C. § 6103(a))** used by Regulation F for the assumed receipt date: not loaded separately; the debt notice uses the end date stated in the notice.
+- **CP2000 and CP14 response dates** come from the notices and IRS instructions, not from a statute.
+- **Not yet covered doctypes:** IRS notices of intent to levy (CP504, LT11), liens, audit letters, Medicare and Medicaid notices, student loan letters, immigration notices, medical bills, credit report disputes.

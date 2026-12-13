@@ -1,0 +1,80 @@
+{
+  "id": "ssa_decision",
+  "name": "Social Security Administration decision (Social Security benefits or Supplemental Security Income), with appeal rights",
+  "recognize": {
+    "phrases": ["Social Security Administration", "Supplemental Security Income", "SSI", "reconsideration", "appeal", "60 days", "overpayment", "disability"],
+    "sender_types": ["Social Security Administration", "SSA"],
+    "form_numbers": []
+  },
+  "languages_seen": ["en"],
+  "what_it_is": "An initial determination by the Social Security Administration, for example on a claim, the amount of benefits, an overpayment, or whether a disability continues. The first appeal step is a request for reconsideration (20 C.F.R. § 404.909 for Social Security; § 416.1409 for Supplemental Security Income).",
+  "what_it_wants": "If you disagree, file a written request for reconsideration within 60 days after the date you receive the notice. You are treated as receiving it 5 days after the date on it, unless you show otherwise (20 C.F.R. §§ 404.901, 416.1401).",
+  "typical_consequences_of_ignoring": "After 60 days the determination stands unless the SSA extends the time for good cause (20 C.F.R. §§ 404.909(b), 404.911).",
+  "deadlines": [
+    {
+      "name": "reconsideration",
+      "label": "Written request for reconsideration must be filed by",
+      "start_event": "document_date",
+      "fiction": {
+        "from": "document_date",
+        "days": 5,
+        "legal_basis": "20 C.F.R. §§ 404.901 and 416.1401: the date you receive notice means 5 days after the date on the notice, unless you show you did not receive it within that period",
+        "source_url": "https://www.ecfr.gov/current/title-20/section-404.901"
+      },
+      "rule": "days",
+      "amount": 60,
+      "rollover": "none",
+      "legal_basis": "20 C.F.R. § 404.909(a)(1); 20 C.F.R. § 416.1409(a)",
+      "source_url": "https://www.ecfr.gov/current/title-20/section-404.909",
+      "notes": "The request must be in writing and filed at a Social Security office (or one of the other offices named in § 404.909(a)(2)). If you miss the deadline you can ask in writing for more time, giving the reasons; the SSA decides whether you had good cause (§§ 404.909(b), 404.911). No weekend or holiday rule was verified for this period, so the date is not moved. Later steps (hearing, Appeals Council review) also have 60-day limits counted from receipt of each decision (for example § 404.968(a)(1)).",
+      "can_be_extended": true
+    },
+    {
+      "name": "continue_benefits",
+      "label": "Only for benefits being stopped or reduced: appeal by this date to keep payments going during the appeal",
+      "start_event": "document_date",
+      "fiction": {
+        "from": "document_date",
+        "days": 5,
+        "legal_basis": "20 C.F.R. § 404.901; for SSI, receipt is presumed 5 days after the date on the notice (§ 416.1336(b))",
+        "source_url": "https://www.ecfr.gov/current/title-20/section-416.1336"
+      },
+      "rule": "days",
+      "amount": 10,
+      "rollover": "none",
+      "legal_basis": "20 C.F.R. § 404.1597a(f)(1) (disability ending); 20 C.F.R. § 416.1336(b) (SSI payments suspended, reduced or terminated)",
+      "source_url": "https://www.ecfr.gov/current/title-20/section-404.1597a",
+      "notes": "Applies only to a notice that disability benefits are ending because the impairment has ceased, never existed or is no longer disabling (where you must also ask for continued benefits in a statement, § 404.1597a(d), (f)), or to an SSI notice of intent to suspend, reduce or stop payments. A later request is accepted only for good cause. For other notices, ignore this date.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "Which benefit and which decision: award amount, denial, overpayment, or benefits ending.",
+    "The date on the notice, and whether it arrived much later than 5 days after that date.",
+    "The facts the decision relies on: earnings record, income and resources for SSI, medical evidence for disability.",
+    "Whether the notice is about stopping or reducing benefits (10-day rule for continued payments)."
+  ],
+  "common_errors": [
+    "Earnings missing from your record.",
+    "Income or resources counted that you no longer have.",
+    "Medical evidence that was sent but not considered."
+  ],
+  "documents_to_request": [
+    "A copy of your file and the evidence the decision relied on."
+  ],
+  "documents_to_send": [
+    "The written request for reconsideration, filed at a Social Security office.",
+    "New or missing evidence, for example medical records or proof of income."
+  ],
+  "reply_options": [
+    {"id": "reconsideration", "label": "Written request for reconsideration, 20 C.F.R. § 404.909 / § 416.1409", "template": "ssa_reconsideration"}
+  ],
+  "refer_to": ["legal_aid"],
+  "risk_flags": [
+    "Benefits are stopping or being cut: the 10-day rule for continued payments may apply.",
+    "An overpayment is being recovered from your benefits.",
+    "No money for rent or food."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official Code of Federal Regulations, 2026-12-13)"
+}

@@ -43,6 +43,12 @@ class Validators(unittest.TestCase):
             self.assertNotIn(s, out)
         self.assertIn("28/04/2026", out)
 
+    def test_us_identifiers(self):
+        out, _ = R.redact("SSN 123-45-6789, ITIN 912-70-1234, EIN 12-3456789, notice date 07/14/2026")
+        for s in ("123-45-6789", "912-70-1234", "12-3456789"):
+            self.assertNotIn(s, out)
+        self.assertIn("07/14/2026", out)
+
     def test_bsn(self):
         self.assertTrue(R.bsn_nl_ok("111222333"))  # well-known test number, passes the eleven test
         self.assertFalse(R.bsn_nl_ok("111222334"))

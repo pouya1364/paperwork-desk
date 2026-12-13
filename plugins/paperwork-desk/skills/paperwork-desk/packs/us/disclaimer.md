@@ -1,0 +1,3 @@
+# Disclaimer (United States)
+
+This explanation was produced with the help of AI. It is general information to help you understand your letter and the general options for a reply. It does not write your reply for you. It is not legal, tax or financial advice, and it does not check your individual case. Deadline rules come from the federal rules cited, and any computed dates come from the dates you gave; check them against the letter itself (the date on it, any date printed as the last day, and the appeal or response instructions). Only federal rules were used; state law can add to or change them. If a lot is at stake, or the matter involves a court, eviction, garnishment or a criminal charge, get advice from a lawyer or one of the help services listed.

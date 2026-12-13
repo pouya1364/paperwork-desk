@@ -1,0 +1,83 @@
+{
+  "id": "irs_balance_due",
+  "name": "IRS balance due notice (for example CP14: you owe money on unpaid taxes)",
+  "recognize": {
+    "phrases": [
+      "CP14",
+      "Balance due",
+      "amount you owe",
+      "Amount due",
+      "Pay by",
+      "unpaid taxes",
+      "notice and demand",
+      "Internal Revenue Service"
+    ],
+    "sender_types": [
+      "IRS",
+      "Internal Revenue Service"
+    ],
+    "form_numbers": [
+      "CP14"
+    ]
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "A notice and demand for payment: the IRS says you owe money on unpaid taxes and explains how much and how to pay (IRS: Understanding your CP14 notice).",
+  "what_it_wants": "Pay the amount by the due date on the notice, set up a payment plan if you cannot pay in full, or contact the IRS if you disagree.",
+  "typical_consequences_of_ignoring": "If the amount is not paid within 21 calendar days of the notice and demand (10 business days if it is $100,000 or more), interest keeps running for the period after the notice (26 U.S.C. § 6601(e)(3)), and a failure-to-pay addition of 0.5% per month, up to 25%, can apply to tax not shown on the return unless there was reasonable cause (26 U.S.C. § 6651(a)(3)).",
+  "deadlines": [
+    {
+      "name": "pay_without_more_interest",
+      "label": "Pay by this date to stop interest for the period after the notice (amounts under $100,000)",
+      "start_event": "document_date",
+      "rule": "days",
+      "amount": 21,
+      "rollover": "none",
+      "legal_basis": "26 U.S.C. § 6601(e)(3); 26 U.S.C. § 6651(a)(3)",
+      "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap67-subchapA-sec6601.htm",
+      "notes": "21 calendar days after the date of the notice and demand; the date on the notice is used. For $100,000 or more the period is 10 business days, which this calculation does not apply. The due date printed on the notice is the one to follow; if it differs, show both. Whether the weekend and holiday rule of 26 U.S.C. § 7503 extends this interest window was not verified, so the date is not moved.",
+      "can_be_extended": false
+    },
+    {
+      "name": "due_date_in_notice",
+      "label": "Due date printed on the notice",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "IRS instructions for the CP14 notice ('Pay the amount you owe by the due date on the notice')",
+      "source_url": "https://www.irs.gov/individuals/understanding-your-cp14-notice",
+      "notes": "Use the date exactly as printed.",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "The tax year, the tax form, and how the amount splits into tax, penalties and interest.",
+    "Whether payments you made, or a refund from another year, were credited.",
+    "The date of the notice and the due date printed on it.",
+    "Whether the amount is $100,000 or more (10 business days instead of 21 calendar days)."
+  ],
+  "common_errors": [
+    "A payment applied to the wrong year or the wrong tax.",
+    "An estimated tax payment not credited."
+  ],
+  "documents_to_request": [
+    "Your account transcript for the year, showing payments and credits."
+  ],
+  "documents_to_send": [
+    "Proof of payment, if you already paid.",
+    "A payment plan request, if you cannot pay in full."
+  ],
+  "reply_options": [],
+  "refer_to": [
+    "taxpayer_advocate",
+    "litc"
+  ],
+  "risk_flags": [
+    "A notice of intent to levy, a lien, or a final notice has arrived.",
+    "Wages or a bank account are being levied.",
+    "You cannot pay and other debts are also due."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official US Code and the IRS page for the CP14 notice, 2026-12-13)"
+}

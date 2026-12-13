@@ -2,8 +2,8 @@
   "name": "paperwork-desk",
   "displayName": "Paperwork Desk",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.3.0",
-  "description": "Understand official, financial and contractual letters: plain-language explanation, extracted amounts and obligations, deadlines computed by a script from verified country rules with sources, blank reply templates explained, and a local deadline ledger with calendar export. Germany, Netherlands and UK (England and Wales) packs included; generic mode elsewhere. Information produced with AI, not advice.",
+  "version": "0.4.0",
+  "description": "Understand official, financial and contractual letters: plain-language explanation, extracted amounts and obligations, deadlines computed by a script from verified country rules with sources, blank reply templates explained, and a local deadline ledger with calendar export. Germany, Netherlands, UK (England and Wales) and USA (federal) packs included; generic mode elsewhere. Information produced with AI, not advice.",
   "author": {
     "name": "pouya1364",
     "url": "https://github.com/pouya1364"

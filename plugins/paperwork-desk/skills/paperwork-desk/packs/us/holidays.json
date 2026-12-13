@@ -1,0 +1,127 @@
+{
+ "last_verified": "2026-12-13",
+ "notes": "Legal holidays in the District of Columbia (D.C. Code § 28-2701). Federal tax law counts these when a deadline falls on a legal holiday (26 U.S.C. § 7503; 26 C.F.R. § 301.7503-1(b)), and the Tax Court petition rule names them directly (26 U.S.C. § 6213(a)). A holiday on a Saturday is also observed on the Friday before, and one on a Sunday on the Monday after (Inauguration Day excepted). Not included: days the President appoints for public feasting or thanksgiving, and statewide holidays of the state where an IRS office is located, which § 7503 adds for acts done at that office. Other federal rules use their own holiday lists.",
+ "federal": [
+  {
+   "name": "New Year's Day",
+   "rule": "fixed",
+   "month": 1,
+   "day": 1,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Dr. Martin Luther King, Jr.'s Birthday",
+   "rule": "nth_weekday",
+   "month": 1,
+   "weekday": 0,
+   "n": 3,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Washington's Birthday",
+   "rule": "nth_weekday",
+   "month": 2,
+   "weekday": 0,
+   "n": 3,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "District of Columbia Emancipation Day",
+   "rule": "fixed",
+   "month": 4,
+   "day": 16,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Memorial Day",
+   "rule": "nth_weekday",
+   "month": 5,
+   "weekday": 0,
+   "n": -1,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Juneteenth National Independence Day",
+   "rule": "fixed",
+   "month": 6,
+   "day": 19,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Independence Day",
+   "rule": "fixed",
+   "month": 7,
+   "day": 4,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Labor Day",
+   "rule": "nth_weekday",
+   "month": 9,
+   "weekday": 0,
+   "n": 1,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Indigenous Peoples' Day",
+   "rule": "nth_weekday",
+   "month": 10,
+   "weekday": 0,
+   "n": 2,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Veterans Day",
+   "rule": "fixed",
+   "month": 11,
+   "day": 11,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Thanksgiving Day",
+   "rule": "nth_weekday",
+   "month": 11,
+   "weekday": 3,
+   "n": 4,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Christmas Day",
+   "rule": "fixed",
+   "month": 12,
+   "day": 25,
+   "observed": true,
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  },
+  {
+   "name": "Inauguration Day",
+   "rule": "dated",
+   "date": "2029-01-20",
+   "legal_basis": "D.C. Code § 28-2701, used for federal tax deadlines by 26 U.S.C. § 7503 and 26 C.F.R. § 301.7503-1(b) (every fourth year; not moved when it falls on a weekend)",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701"
+  }
+ ]
+}

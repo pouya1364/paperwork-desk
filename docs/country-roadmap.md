@@ -19,9 +19,9 @@ Periods named below are planning notes, not verified law. Each one is checked ag
 |---|---|---|---|---|---|
 | 1 | Netherlands | 0.2.0 | One general administrative law (Awb) covers objections to most government letters; one rollover law (Algemene termijnenwet) | wetten.overheid.nl | None needed (a moved Koningsdag always falls on a Saturday); BSN masking (eleven test). Done in 0.2.0 |
 | 2 | UK (England & Wales first) | 0.3.0 | Large user base, one language; Scotland and Northern Ireland differ in law and bank holidays | legislation.gov.uk, gov.uk | Dated bank-holiday list with a coverage warning (holidays are set by proclamation); deemed service counted in working days; "beginning with" day counting; NI number and UTR masking. `--state` kept, no regions: the pack covers England and Wales only. Done in 0.3.0 |
-| 3 | Austria | 0.4.0 | German-speaking, administrative law close to Germany's; templates carry over | ris.bka.gv.at | Austrian holidays and counting rules (AVG, ZPO) |
-| 4 | France, Spain | 0.5.0+ | Big populations; new languages and counting rules | legifrance.gouv.fr, boe.es | Working-day setting with Saturday excluded (Spain); NIR, DNI/NIE masking |
-| 5 | USA (federal first, then one state) | later | 50 state laws; licensing rules for legal help vary by state | uscode.house.gov, ecfr.gov, irs.gov | Federal plus state holidays; 26 U.S.C. § 7503 rollover; EIN/ITIN masking; separate legal-framing note |
+| 3 | USA (federal first, then one state) | 0.4.0 | Moved ahead of Austria on request; federal letters work the same in every state | govinfo.gov (US Code), ecfr.gov, irs.gov, DC Code | Holidays by weekday rule (third Monday) with Saturday/Sunday observed days, from the DC Code used by 26 U.S.C. § 7503; ITIN and EIN masking; separate legal-framing note. Federal part done in 0.4.0; one state later |
+| 4 | Austria | 0.5.0 | German-speaking, administrative law close to Germany's; templates carry over | ris.bka.gv.at | Austrian holidays and counting rules (AVG, ZPO) |
+| 5 | France, Spain | 0.6.0+ | Big populations; new languages and counting rules | legifrance.gouv.fr, boe.es | Working-day setting with Saturday excluded (Spain); NIR, DNI/NIE masking |
 
 ## Planned document types
 

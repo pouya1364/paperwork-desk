@@ -8,7 +8,7 @@ The placeholder-to-original mapping stays in memory and is never written anywher
   python3 redact.py --skip phone,email < letter.txt
   python3 redact.py --list
 
-Categories: iban, card, tax_id_de, tax_number_de, svnr_de, bg_number_de, kvnr_de, bsn_nl, nino_uk, utr_uk, ssn_us, id_document, phone, email.
+Categories: iban, card, tax_id_de, tax_number_de, svnr_de, bg_number_de, kvnr_de, bsn_nl, nino_uk, utr_uk, itin_us, ein_us, ssn_us, id_document, phone, email.
 """
 import argparse
 import re
@@ -72,6 +72,9 @@ PATTERNS = [
     ("nino_uk", re.compile(r"\b[A-Z]{2} ?\d{2} ?\d{2} ?\d{2} ?[A-D]\b"), None),
     # UK Unique Taxpayer Reference: 10 digits, often written 5 + 5.
     ("utr_uk", re.compile(r"\b\d{5} ?\d{5}\b"), None),
+    # US ITIN (starts with 9, which the SSN pattern excludes) and employer identification number.
+    ("itin_us", re.compile(r"\b9\d{2}-\d{2}-\d{4}\b"), None),
+    ("ein_us", re.compile(r"\b\d{2}-\d{7}\b"), None),
     ("ssn_us", re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b"), None),
     # Passport / ID card numbers look like ordinary codes, so only mask them after a keyword.
     ("id_document", re.compile(

@@ -64,6 +64,16 @@ class Calendar(unittest.TestCase):
         out = D.compute("uk", "county_court_claim", {"document_date": "2031-01-02"})
         self.assertTrue(one(out, "response")["warnings"])  # year outside the holiday list
 
+    def test_us_observed_holidays(self):
+        with open(os.path.join(D.PACKS, "us", "holidays.json"), encoding="utf-8") as f:
+            hol = D.Holidays(__import__("json").load(f))
+        self.assertEqual(hol.holiday(date(2026, 1, 19)), "Dr. Martin Luther King, Jr.'s Birthday")  # 3rd Monday
+        self.assertEqual(hol.holiday(date(2026, 5, 25)), "Memorial Day")  # last Monday
+        self.assertEqual(hol.holiday(date(2026, 7, 3)), "Independence Day (observed)")  # Saturday -> Friday
+        self.assertEqual(hol.holiday(date(2028, 4, 17)), "District of Columbia Emancipation Day (observed)")  # Sunday -> Monday
+        self.assertEqual(hol.holiday(date(2027, 12, 31)), "New Year's Day (observed)")  # crosses the year line
+        self.assertEqual(hol.holiday(date(2026, 11, 26)), "Thanksgiving Day")
+
     def test_unknown_state_warns(self):
         hol = D.Holidays({"federal": [], "states": {"BE": {"holidays": []}}}, "XX")
         self.assertTrue(hol.warnings)

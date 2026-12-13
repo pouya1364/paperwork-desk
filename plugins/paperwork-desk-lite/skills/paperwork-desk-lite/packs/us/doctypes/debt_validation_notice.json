@@ -1,0 +1,78 @@
+{
+  "id": "debt_validation_notice",
+  "name": "Debt collector's validation notice (first letter from a debt collector, under the Fair Debt Collection Practices Act and Regulation F)",
+  "recognize": {
+    "phrases": [
+      "debt collector",
+      "is a debt collector",
+      "validation",
+      "dispute",
+      "original creditor",
+      "Fair Debt Collection Practices Act",
+      "itemization",
+      "end of the validation period"
+    ],
+    "sender_types": [
+      "debt collector",
+      "collection agency",
+      "debt buyer",
+      "law firm collecting debts"
+    ],
+    "form_numbers": []
+  },
+  "languages_seen": [
+    "en"
+  ],
+  "what_it_is": "The validation information a debt collector must give you: who it is, who the creditor is, the debt, an itemization, and your rights to dispute the debt or ask for the original creditor's name and address (12 C.F.R. § 1006.34(c)). It must state the date it treats as the end of the validation period (§ 1006.34(c)(3)(i), (ii)).",
+  "what_it_wants": "Payment of the debt. It also tells you how and by when you can dispute it.",
+  "typical_consequences_of_ignoring": "Collection can continue. Not disputing the debt is not an admission by you that you owe it (15 U.S.C. § 1692g(c)), but disputing in writing within the validation period is what makes the collector stop until it sends verification (§ 1692g(b)).",
+  "deadlines": [
+    {
+      "name": "validation_period_end",
+      "label": "End of the validation period, as stated in the notice (written dispute by this date)",
+      "start_event": "stated_date",
+      "rule": "fixed_date",
+      "rollover": "none",
+      "legal_basis": "12 C.F.R. § 1006.34(b)(5) and (c)(3)(i); 15 U.S.C. § 1692g(b)",
+      "notes": "The validation period ends 30 days after you receive, or are assumed to receive, the validation information; the collector may assume receipt on any date at least five days after it provides the notice, not counting Saturdays, Sundays and federal legal public holidays (§ 1006.34(b)(5)). The notice must state that end date. If you dispute the debt, or ask for the original creditor's name and address, in writing within the period, the collector must stop collecting the debt (or the disputed part) until it mails you verification, a copy of a judgment, or the original creditor's name and address (15 U.S.C. § 1692g(b)).",
+      "can_be_extended": false
+    }
+  ],
+  "check_list": [
+    "Who the debt collector is and who the creditor is, including the creditor at the itemization date if the debt was sold (§ 1006.34(c)(2)).",
+    "The itemization: interest, fees, payments and credits since the itemization date (§ 1006.34(c)(2)).",
+    "The end date of the validation period and the address for disputes.",
+    "Whether you recognize the debt and the amount.",
+    "Whether you already paid, or the debt was settled or discharged."
+  ],
+  "common_errors": [
+    "A debt that belongs to someone else with a similar name.",
+    "A debt already paid or settled.",
+    "Fees or interest added that were not owed."
+  ],
+  "documents_to_request": [
+    "Verification of the debt (15 U.S.C. § 1692g(b)).",
+    "The name and address of the original creditor (§ 1692g(b))."
+  ],
+  "documents_to_send": [
+    "A written dispute or request for the original creditor, by the end of the validation period, to the dispute address in the notice.",
+    "Copies (not originals) of proof of payment or other documents, if you have them."
+  ],
+  "reply_options": [
+    {
+      "id": "dispute",
+      "label": "Written dispute and request for verification, 15 U.S.C. § 1692g(b)",
+      "template": "debt_dispute_letter"
+    }
+  ],
+  "refer_to": [
+    "legal_aid"
+  ],
+  "risk_flags": [
+    "A lawsuit or court papers have arrived: those have their own deadline under state court rules, not covered here.",
+    "Threats of arrest, or calls to your employer or family.",
+    "Wages or a bank account are being garnished."
+  ],
+  "last_verified": "2026-12-13",
+  "verified_by": "pouya1364 (against the official US Code and Code of Federal Regulations, 2026-12-13)"
+}
