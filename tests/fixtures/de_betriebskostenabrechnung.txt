@@ -1,0 +1,13 @@
+Hausverwaltung Beispiel GmbH · Musterstraße 5 · 10999 Berlin
+E-Mail: abrechnung@hausverwaltung.example
+
+Betriebskostenabrechnung für den Abrechnungszeitraum 01.01.2024 – 31.12.2024
+Mieterin: Erika Mustermann, Beispielweg 7, 3. OG links
+
+Gesamtkosten Ihres Anteils: 2.140,55 EUR
+Ihre Vorauszahlungen: 1.800,00 EUR
+Nachzahlung: 340,55 EUR, zahlbar bis 15.04.2025 auf IBAN DE89 3704 0044 0532 0130 00
+
+Position Hauswart: enthält Reparatur der Klingelanlage (412,00 EUR gesamt).
+
+[Notiz der Mieterin: Brief im Briefkasten am 08.03.2025]

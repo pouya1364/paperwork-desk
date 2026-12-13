@@ -8,7 +8,7 @@ The placeholder-to-original mapping stays in memory and is never written anywher
   python3 redact.py --skip phone,email < letter.txt
   python3 redact.py --list
 
-Categories: iban, card, tax_id_de, tax_number_de, svnr_de, kvnr_de, ssn_us, id_document, phone, email.
+Categories: iban, card, tax_id_de, tax_number_de, svnr_de, bg_number_de, kvnr_de, ssn_us, id_document, phone, email.
 """
 import argparse
 import re
@@ -56,6 +56,7 @@ PATTERNS = [
     ("tax_id_de", re.compile(r"\b\d{2} ?\d{3} ?\d{3} ?\d{3}\b"), tax_id_de_ok),
     ("tax_number_de", re.compile(r"\b\d{2,3}/\d{3,4}/\d{4,5}\b"), None),
     ("svnr_de", re.compile(r"\b\d{2} ?\d{6} ?[A-Z] ?\d{3}\b"), None),
+    ("bg_number_de", re.compile(r"\b\d{5}//\d{7}\b"), None),  # Jobcenter Bedarfsgemeinschaft number
     ("kvnr_de", re.compile(r"\b[A-Z]\d{9}\b"), None),
     ("ssn_us", re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b"), None),
     # Passport / ID card numbers look like ordinary codes, so only mask them after a keyword.
