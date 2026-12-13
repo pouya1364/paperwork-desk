@@ -52,7 +52,7 @@ class Lite(unittest.TestCase):
         # The directory's word check refuses these outside link fields of plugin.json.
         flagged = re.compile(
             r"https?://|www\.|\b[\w-]+\.(de|com|org|net|io|eu|dev)\b|[\w.+-]+@[\w-]+\.\w|"
-            r"\b(install\w*|download\w*|upload\w*|npm|pip|curl|wget|brew|marketplace|setup)\b|"
+            r"\b(install\w*|download\w*|upload\w*|npm|pip|curl|wget|brew|marketplace|setup|repository|plugin.s listing)\b|"
             r"\$\{?[A-Za-z_]|settings(\.local)?\.json|\.mcp\.json|CLAUDE\.md|AGENTS\.md|"
             r"SessionStart|PreToolUse|PostToolUse|&#\w+;|(?<![\w-])--[a-z]|/plugin\b", re.I)
         link_fields = {"homepage", "repository", "url", "documentationUrl", "supportUrl", "privacyPolicyUrl"}

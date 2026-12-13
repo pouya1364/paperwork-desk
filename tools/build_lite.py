@@ -18,6 +18,7 @@ FULL_SKILL = os.path.join(FULL, "skills", "paperwork-desk")
 OVERLAY = os.path.join(ROOT, "tools", "lite")
 LITE = os.path.join(ROOT, "plugins", "paperwork-desk-lite")
 REFERENCES = ["explain-style.md", "draft-style.md", "unverified.md"]
+EXAMPLES = ["steuerbescheid", "bussgeldbescheid", "kuendigung_vermieter"]  # synthetic letters for reviewers
 
 
 def doctype_index(packs_dir):
@@ -54,6 +55,12 @@ def build(out):
     shutil.copy(os.path.join(FULL, "LICENSE"), os.path.join(out, "LICENSE"))
     for fn in ("README.md", "PRIVACY.md"):
         shutil.copy(os.path.join(OVERLAY, fn), os.path.join(out, fn))
+    os.makedirs(os.path.join(out, "examples"))
+    for name in EXAMPLES:
+        with open(os.path.join(ROOT, "tests", "fixtures", "de_%s.txt" % name), encoding="utf-8") as f:
+            letter = f.read()
+        with open(os.path.join(out, "examples", name + ".md"), "w", encoding="utf-8") as f:
+            f.write("Sample letter, invented names and numbers.\n\n```text\n%s```\n" % letter)
     for fn in REFERENCES:
         shutil.copy(os.path.join(FULL_SKILL, "references", fn), os.path.join(skill, "references", fn))
     shutil.copytree(os.path.join(FULL_SKILL, "packs"), os.path.join(skill, "packs"),
