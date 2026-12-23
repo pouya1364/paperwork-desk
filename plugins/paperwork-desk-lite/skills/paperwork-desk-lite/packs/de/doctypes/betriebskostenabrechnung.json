@@ -57,13 +57,17 @@
     "Your advance payments are deducted correctly.",
     "Only operating costs agreed in your lease are charged; no repairs, maintenance or administration costs.",
     "Heating and hot water are billed at least partly by consumption.",
+    "Cable TV and broadband (Kabelanschluss, Breitband): fees for an outside antenna or cable network, cable retransmission fees (Urheberrechtsgesetz) and the monthly basic fees for broadband connections count as operating costs only up to 30 June 2024; after that date the running costs of the building's own antenna or distribution system, such as its electricity, remain (§ 2 Nr. 15 BetrKV).",
+    "Where heating or hot water is not billed by consumption although the Heizkostenverordnung requires it, the tenant may cut their share of those costs by 15 percent (§ 12 Abs. 1 Satz 1 HeizkostenV); by 3 percent where remotely readable meters required by § 5 Abs. 2 or 3 are missing, or the consumption information under § 6a is not given (§ 12 Abs. 1 Satz 2 und 3 HeizkostenV).",
     "Big jumps compared with last year are explained."
   ],
   "common_errors": [
     "Repair or administration costs (Instandhaltung, Verwaltung) included.",
     "Wrong floor area or number of persons.",
     "Advance payments missing or too low.",
-    "Costs for vacant flats passed on to the remaining tenants."
+    "Costs for vacant flats passed on to the remaining tenants.",
+    "Cable TV or broadband basic fees charged for months after 30 June 2024.",
+    "Heating costs split by floor area only, with no consumption share."
   ],
   "documents_to_request": [
     "Inspection of the original invoices and contracts behind the statement (Belegeinsicht, § 259 Abs. 1 BGB)."
@@ -97,6 +101,6 @@
     "The landlord threatens termination over unpaid service charges.",
     "Very large back-payment (for example several months' rent)."
   ],
-  "last_verified": "2026-12-13",
+  "last_verified": "2026-12-23",
   "verified_by": "pouya1364 (against the official federal law texts)"
 }

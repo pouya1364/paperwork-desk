@@ -4,7 +4,7 @@ description: >-
   Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN, IRS) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Paperwork desk (lite)

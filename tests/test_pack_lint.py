@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "plugins", "pap
 import pack_lint as P  # noqa: E402
 
 DE = os.path.join(P.PACKS, "de")
-VERIFIED = date(2026, 12, 13)
+VERIFIED = date(2026, 12, 23)  # latest last_verified in the de pack
 
 
 class Lint(unittest.TestCase):
@@ -70,7 +70,7 @@ class Lint(unittest.TestCase):
         self.assertTrue(all("last_verified" in e for e in rep.errors), rep.errors)
 
     def test_cli(self):
-        self.assertEqual(P.main(["de", "--today", "2026-12-13"]), 0)
+        self.assertEqual(P.main(["de", "--today", "2026-12-23"]), 0)
 
 
 if __name__ == "__main__":
