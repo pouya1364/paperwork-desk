@@ -11,6 +11,8 @@ Rules here are deliberately NOT in any pack, because they were not verified agai
 - **Landlord deadline rollover (§ 556 Abs. 3 Satz 2 BGB)** when the 12-month period ends on a weekend: not applied; the doctype notes this.
 - **BGH Smartlaw judgment (I ZR 113/20).** The primary press release of the Bundesgerichtshof could not be fetched during research; it is cited from secondary legal news in the legal framing notes only, not in any deadline.
 - **Not yet covered doctypes:** insurance refusal or termination (Versicherung: Ablehnung / Kündigung), Rundfunkbeitrag, Familienkasse (Kindergeld, AO rules), Ausländerbehörde, VwGO-Widerspruch against other authorities, payment due dates of service charge back-payments, limitation periods (Verjährung) computed as dates, notices served abroad.
+- **Bank account fees as administration costs.** That Kontoführungsgebühren count as Verwaltungskosten (§ 1 Abs. 2 Nr. 1 BetrKV) comes from case law, which was not fetched. The service charge doctype states only that § 2 BetrKV does not name them and that administration costs are excluded.
+- **Sonstige Betriebskosten named in the lease.** Case law requires each "other" operating cost (§ 2 Nr. 17 BetrKV) to be named specifically in the lease before it can be passed on. Not verified; the doctype states only the definition in § 2 Nr. 17.
 - **Rechtsbehelfsbelehrung missing → one-year period** (§ 356 Abs. 2 AO, § 66 Abs. 2 SGG): mentioned in notes, not computed.
 
 ## Netherlands (nl)

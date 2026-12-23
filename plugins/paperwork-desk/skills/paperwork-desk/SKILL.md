@@ -4,7 +4,7 @@ description: >-
   Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN, IRS), computes deadlines by script from verified rules, shows blank reply templates, tracks deadlines. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "help me reply to", "check my contract", "track my deadlines". Not advice.
 license: MIT
 metadata:
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Paperwork desk
