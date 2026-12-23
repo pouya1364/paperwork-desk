@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate plugins/paperwork-desk-lite (the directory edition: Markdown, JSON and the icon only)
+"""Generate plugins/paperwork-desk-lite (the directory edition: Markdown and JSON only)
 from the full edition in plugins/paperwork-desk plus the overlay files in tools/lite/.
 
   python3 tools/build_lite.py           # rebuild the folder
@@ -51,7 +51,6 @@ def build(out):
     os.makedirs(os.path.join(out, ".claude-plugin"))
     os.makedirs(os.path.join(skill, "references"))
     shutil.copy(os.path.join(OVERLAY, "plugin.json"), os.path.join(out, ".claude-plugin", "plugin.json"))
-    shutil.copy(os.path.join(FULL, ".claude-plugin", "icon.png"), os.path.join(out, ".claude-plugin", "icon.png"))
     shutil.copy(os.path.join(FULL, "LICENSE"), os.path.join(out, "LICENSE"))
     for fn in ("README.md", "PRIVACY.md"):
         shutil.copy(os.path.join(OVERLAY, fn), os.path.join(out, fn))
