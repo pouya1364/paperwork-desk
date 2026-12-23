@@ -8,7 +8,7 @@ Attach or paste a letter and the skill will:
 2. Explain in plain language what it says and what it wants from you.
 3. Extract amounts, dates and obligations.
 4. Compute deadlines **with a script, not by guessing**, citing the legal basis and an official source link.
-5. List what people commonly check in this kind of letter, what can be requested and what is usually sent.
+5. List what people commonly check in this kind of letter, what can be requested and what is usually sent. For an itemised statement (for example a Betriebskostenabrechnung), the `line-item-reviewer` agent goes through it line by line: it recomputes each share, the total and the balance, and matches each line to the pack's checks or marks it "not covered by the pack".
 6. Show the reply options the law provides and a **blank** reply template (in the local language, with English explanation), and explain its parts. You fill it in yourself or with an adviser; the skill does not write your reply.
 7. On request, add the deadline to a local ledger and export it as an `.ics` calendar file.
 
