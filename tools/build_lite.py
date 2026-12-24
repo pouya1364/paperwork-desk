@@ -54,6 +54,7 @@ def build(out):
     shutil.copy(os.path.join(FULL, "LICENSE"), os.path.join(out, "LICENSE"))
     for fn in ("README.md", "PRIVACY.md"):
         shutil.copy(os.path.join(OVERLAY, fn), os.path.join(out, fn))
+    shutil.copytree(os.path.join(OVERLAY, "agents"), os.path.join(out, "agents"))  # lite variants: no tools that run code
     os.makedirs(os.path.join(out, "examples"))
     for name in EXAMPLES:
         with open(os.path.join(ROOT, "tests", "fixtures", "de_%s.txt" % name), encoding="utf-8") as f:

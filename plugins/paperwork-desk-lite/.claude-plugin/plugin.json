@@ -1,7 +1,7 @@
 {
   "name": "paperwork-desk-lite",
   "displayName": "Paperwork Desk Lite",
-  "version": "0.5.4",
+  "version": "0.5.8",
   "description": "Understand official, financial and contractual letters: plain-language explanation, extracted amounts and obligations, verified deadline rules with their legal basis, and blank reply templates explained. Germany, Netherlands, UK (England and Wales) and USA (federal) packs included; generic mode elsewhere. Information produced with AI, not advice.",
   "author": {
     "name": "pouya1364",
