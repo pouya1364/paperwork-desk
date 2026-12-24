@@ -27,7 +27,13 @@ Read that doctype file and nothing else from the packs.
 
 ## Output
 
-One table: line | printed amount | recomputed | matching pack entry (quoted) or "not covered by the pack". Then a short list of arithmetic differences and missing parts. Nothing else.
+Start with the table; write nothing before it (no summary, no file paths, no note on how you computed).
+
+1. One table: line | printed amount | recomputed | matching pack entry (quoted) or "not covered by the pack".
+2. **Arithmetic differences**: a short list, or "None."
+3. **Missing parts**: a short list, or "None."
+
+Nothing after the second list.
 
 ## Rules
 
