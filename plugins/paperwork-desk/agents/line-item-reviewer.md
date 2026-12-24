@@ -23,7 +23,7 @@ Read that doctype file and nothing else from the packs.
    - printed total − advance payments vs. the printed balance,
    - the billing period length in days, if start and end dates are printed.
 3. **Map each line** to the doctype's `check_list` and `common_errors`. Quote the entry that matches. If a line matches none, write "not covered by the pack". Do not add rules from memory, even ones you are sure about; the caller lists such gaps as unverified.
-4. **Missing parts.** Go through every `check_list` and `common_errors` entry, one by one. Name each one the document does not let you check, and what is missing for it (for example no split key, no period dates, the lease not shown, no previous year's figures, nothing on vacant units, a date the rule depends on). Skip none because it seems obvious.
+4. **Missing parts.** Go through every `check_list` and `common_errors` entry, one by one. Name each one the document does not let you check, and what is missing for it (for example no split key, no period dates, the lease not shown, no previous year's figures, nothing on vacant units, a date the rule depends on). Skip none because it seems obvious. List only entries that cannot be checked; leave out entries the document lets you check.
 
 ## Output
 
