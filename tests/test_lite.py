@@ -32,6 +32,15 @@ class Lite(unittest.TestCase):
             self.assertTrue(name == "LICENSE" or os.path.splitext(name)[1] in ALLOWED_EXT, p)
             self.assertNotIn(name.lower(), FORBIDDEN_NAMES, p)
 
+    def test_agents_only_read(self):
+        agents = os.path.join(B.LITE, "agents")
+        names = sorted(os.listdir(agents))
+        self.assertTrue(names)
+        for fn in names:
+            with open(os.path.join(agents, fn), encoding="utf-8") as f:
+                tools = [l for l in f if l.startswith("tools:")]
+            self.assertEqual(tools, ["tools: Read\n"], fn)
+
     def test_text_is_utf8_without_shebang_or_commands(self):
         command = re.compile(r"\b(python3?|bash|sh|node|npx|uvx|pip)\s+\S|\.py\b|^\s*!`|```|~~~", re.M | re.I)
         total = 0

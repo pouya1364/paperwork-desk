@@ -4,7 +4,7 @@ description: >-
   Explains official letters, bills and contracts (Bescheid, Mahnung, Kündigung, beschikking, aanmaning, HMRC, PCN, IRS) in plain language, shows the verified deadline rules with their legal basis, lists options and blank reply templates. Use for "what does this letter mean", "explain this bill", "I got a letter from", "is this deadline real", "how can I reply to", "check my contract". Not advice.
 license: MIT
 metadata:
-  version: "0.5.4"
+  version: "0.5.8"
 ---
 
 # Paperwork desk (lite)
@@ -51,7 +51,7 @@ Help a person understand one document: what it says, what it wants, which deadli
 4. **Explain** in the user's language, following `references/explain-style.md`: what it is, what it wants, what happens if ignored. Keep official terms in the original language with a translation, e.g. "Einspruch (objection)".
 5. **Extract** amounts, dates and obligations into a short table (identifiers masked).
 6. **Deadline rules, not dates.** For each entry in `deadlines`, state in words: what must happen, the start event, the period, any deemed-delivery rule (`fiction`), how the end moves on weekends and holidays (`rollover`), the `legal_basis` and the `notes`. Put the relevant dates from the letter next to the rule (for example "letter dated 02.03.2026"). **Do not compute the end date yourself and do not state one.** Say: "This edition does not calculate the calendar date. The deadline is usually also stated in the letter (for example in the Rechtsbehelfsbelehrung or the appeal information); an advice service can confirm it." If the letter states a date, quote it as the letter's own statement.
-7. **Checklist.** From the doctype: points people commonly check in this kind of letter (`check_list`, `common_errors`), documents that can be requested, documents usually sent with a reply. Present them as general points ("the law also provides file access, § 49 OWiG"), never as suggestions ("you may want to", "worth", "I recommend").
+7. **Checklist.** From the doctype: points people commonly check in this kind of letter (`check_list`, `common_errors`), documents that can be requested, documents usually sent with a reply. Present them as general points ("the law also provides file access, § 49 OWiG"), never as suggestions ("you may want to", "worth", "I recommend"). For an itemised statement or bill, hand the redacted text and the doctype file to the `line-item-reviewer` agent if it is available, and include its table; otherwise do the same line-by-line pass yourself, without recalculating any amount.
 8. **Reply options and blank template** (only if the user asks how to reply): list the `reply_options` with their legal basis. Show the matching template from `packs/<cc>/templates/` **unchanged, with its placeholders**, and explain what each part is for and where such information is usually found on a letter, following `references/draft-style.md`. Do not fill the template or map its placeholders to the user's values: never write `[Aktenzeichen] → 501.98765.4`, "(here: 501.98765.4)" or name the recipient, date or amount from their letter next to a placeholder. Do not write the reasons, do not comment on which optional lines suit their case, and do not say which option to choose.
 9. **Close** with the pack disclaimer (`packs/<cc>/<disclaimer_key>.md`, in the user's language; it says the explanation was produced with AI) and the matching free-help contacts (`refer_to`).
 
